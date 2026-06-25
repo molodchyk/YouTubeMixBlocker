@@ -17,14 +17,13 @@ This extension only runs on YouTube pages. It does not collect, sell, or transmi
 
 Open source
 
-Source code:
+Open source under the GPL-3.0 license:
 https://github.com/molodchyk/YouTubeMixBlocker
 
 Feedback is welcome. You can leave a review, open an issue on GitHub, or write to:
 molodchykr@gmail.com
 
-What's new in version 1.5.2
+What's new in version 1.5.3
 
-Removed empty spaces left in the YouTube home grid after Mix cards are blocked.
-Fixed a Chrome watch-sidebar issue where YouTube's loading spinner could remain stuck after scrolling newly loaded sidebar recommendations.
-
+Added Chrome localization coverage for all 66 supported Chrome Web Store visible locales.
+Kept Chrome and Firefox release packages separated so each browser receives only its supported locale set.
