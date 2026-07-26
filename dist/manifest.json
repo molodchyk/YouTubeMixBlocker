@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "__MSG_appName__",
-  "version": "1.5.3",
+  "version": "1.5.4",
+  "version_name": "1.5.4+3059a950766a",
   "default_locale": "en",
   "permissions": [
     "activeTab",
@@ -11,7 +12,8 @@
     "https://www.youtube.com/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "action": {
     "default_title": "__MSG_appName__",

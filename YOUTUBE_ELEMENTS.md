@@ -16,6 +16,13 @@ Non-Mix playlist/course links can contain other list prefixes and must not be bl
 - `/watch?v=VIDEO_ID&list=PL...`
 - `/playlist?list=PL...`
 
+An `RD...` URL remains the Mix URL signal, but its presence anywhere inside a
+renderer is not sufficient by itself to hide that renderer. A visible
+primary/title/thumbnail RD action, a direct RD suggestion anchor, or an
+explicit renderer-level Mix marker is required. This prevents an experimental
+hidden/secondary RD action from removing an otherwise ordinary video card.
+Skipped secondary links are recorded as bounded diagnostic candidates.
+
 ## Home / Recommendations Grid
 
 Observed empty slot after blocking:
@@ -48,6 +55,7 @@ Notes:
 - Only use hydrated rich items as backfill candidates. A `ytd-rich-item-renderer` should have a visible outer box and visible link/thumbnail area before it is treated as a usable card; otherwise it may be an ad-blocker hollow shell or an unhydrated YouTube placeholder.
 - Track extension-applied flex ordering with a private attribute such as `data-ymb-grid-order` and update by diffing desired orders. Rewriting all order values on every observer pass can create unnecessary layout churn.
 - Re-run bounded compaction on later harmless grid mutations. YouTube can hydrate replacement cards after the Mix removal pass, so a one-shot compaction can leave gaps until scroll or another mutation triggers it.
+- YouTube may recycle an existing soft-hidden renderer by changing or replacing its links. Do not skip mutations merely because an ancestor has `data-mix-blocked`; restore the renderer when its selected Mix link becomes non-Mix, and treat a changed `RD...` identity as a new blocking decision.
 - Ad blockers such as AdGuard can leave outer `ytd-rich-item-renderer` slots whose visible card contents are hidden. Treat non-visible/hollow rich items as unavailable rather than deleting them.
 
 Observed non-Mix course card:
@@ -65,6 +73,24 @@ Observed non-Mix course card:
 ```
 
 This is a course/playlist item, not a YouTube Mix, because the list prefix is `PL`, not `RD`.
+
+Observed 2026 home Mix collection shape in a schema-v2 page log:
+
+```html
+<ytd-rich-item-renderer>
+  <yt-lockup-view-model>
+    <div class="ytLockupViewModelCollectionStack2 content-id-RD...">
+      <a href="/watch?v=VIDEO_ID&list=RD...&start_radio=1">
+        <yt-collection-thumbnail-view-model>
+          <yt-collections-stack>Mix</yt-collections-stack>
+        </yt-collection-thumbnail-view-model>
+      </a>
+    </div>
+  </yt-lockup-view-model>
+</ytd-rich-item-renderer>
+```
+
+Manual missed-Mix capture must include this collection/lockup family even when a future variant has not yet exposed an `RD...` anchor. A collection renderer alone is only context because ordinary `PL...` playlists and courses use related collection visuals. An `h3` or user playlist title containing “Mix” is not the same as an exact system Mix badge/stack label.
 
 ## Watch Page Sidebar
 
@@ -97,3 +123,16 @@ Known targeted containers:
 - `yt-lockup-view-model`
 
 These should be preferred over broad ancestor climbing because they represent YouTube item/card boundaries.
+
+## Diagnostic Evidence
+
+Capture evidence before hiding or removing a renderer. The diagnostic snapshot is deliberately bounded but should preserve enough context to distinguish an actual Mix card from an ordinary video that contains a secondary `RD...` link:
+
+- the exact trigger link and whether it is the card's primary or secondary link;
+- the primary link, visible title, channel, badges, and every card link up to the documented cap;
+- the resolved target tag/id/classes and the target-resolution strategy;
+- visibility, viewport-relative position, and a short ancestor chain;
+- a bounded structural snapshot with selected attributes; and
+- the resulting action (`soft-collapse`, `remove`, or URL cleanup) and surface.
+
+Record the total number of links/nodes inspected and explicit truncation flags whenever the snapshot omits data. Do not store raw HTML or an unbounded `outerHTML` dump.

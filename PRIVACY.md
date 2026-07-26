@@ -1,22 +1,37 @@
 # Privacy Policy
 
-YouTube Mix Blocker does not collect, transmit, sell, or share personal data or browsing data while it is installed and running.
+YouTube Mix Blocker processes a limited amount of YouTube page data locally to block Mix recommendations, clean Mix watch URLs, show counters, and provide user-visible diagnostics. It does not transmit, sell, or share that data.
 
 The extension runs only on YouTube pages. It detects and removes YouTube Mix recommendations and cleans YouTube Mix watch URLs locally in the user's browser.
 
 ## Permissions
 
-- `activeTab` - used only when the user opens the extension popup for the current YouTube tab, so the popup can show page-specific counters and status.
-- `storage` - used to save local extension settings and counters, such as whether the badge counter is enabled and how many Mix cards or Mix URLs were handled.
+- `activeTab` - used only after the user opens the extension popup for the current YouTube tab, so the popup can show page-specific status and can request bounded visible-card evidence when the user explicitly reports a missed Mix.
+- `storage` - used to save local extension settings and counters and temporary per-tab diagnostic evidence.
 - `https://www.youtube.com/*` - used because the extension's single purpose is to detect and remove YouTube Mix recommendations and clean Mix watch URLs on YouTube pages.
 
 ## Stored Data
 
-Settings and counters are stored in local browser extension storage. This data stays on the user's device and is used only to provide the extension's features.
+Settings and lifetime counters are stored in `chrome.storage.local`. They remain on the user's device until the user resets them or removes the extension.
+
+For the current YouTube page in each open tab, the extension temporarily stores diagnostic evidence in `chrome.storage.session`. This can include:
+
+- the YouTube page URL, title, route, language, and viewport;
+- the extension build and browser environment;
+- URLs, visible titles, channel names, badges, selected element attributes, visibility and position information, and a bounded structural snapshot for Mix cards the extension handled;
+- scan totals and bounded evidence about possible visible Mix candidates the extension did not handle;
+- when the user presses **A visible Mix was missed**, bounded snapshots of the currently visible YouTube cards needed to identify an otherwise unknown renderer; and
+- issue markers the user adds in the popup, such as "This should not have been hidden" or the result of a missed-Mix capture.
+
+Diagnostic storage is capped at 40 recent events, 20 possible unblocked candidates, and 180,000 serialized bytes per tab. The report records when older or detailed evidence was compacted or omitted. A new YouTube navigation replaces the previous page session, closing a tab removes its diagnostics, and Chrome clears `chrome.storage.session` when the browser session ends. Resetting counters also clears all current diagnostics.
 
 ## Network Behavior
 
 YouTube Mix Blocker does not make network requests while it is installed and running. It does not use analytics, ads, tracking, remote code, external servers, or content scripts on non-YouTube sites.
+
+## Voluntary Diagnostic Export
+
+The popup's **Copy page log** button copies the current local diagnostic report to the clipboard only after the user clicks it. The extension does not upload the report. A copied report can contain YouTube URLs and visible page text, so the popup asks the user to review it before voluntarily sharing it with the developer or anyone else.
 
 ## Optional Uninstall Feedback
 

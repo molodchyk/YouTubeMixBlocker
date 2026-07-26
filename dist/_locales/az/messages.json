@@ -99,6 +99,74 @@
     "message": "Copy page log",
     "description": "Button label for copying the current page debug log."
   },
+  "popupNoPageEvidence": {
+    "message": "No Mix cards have been hidden on this page yet.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "The copied report contains YouTube URLs, visible card text, bounded page structure, browser/build details, counters, and settings. Review it before sharing.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "slot",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Summary",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Breakdown",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Settings",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "This should not have been hidden",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "A visible Mix was missed",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Capturing visible evidence…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupIssueCaptured": {
+    "message": "Evidence captured",
+    "description": "Button label after visible missed-Mix evidence was captured."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Likely Mix evidence was captured for the page log.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Visible card context was captured for the page log.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Evidence capture failed. Try again.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Marked for report",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
   "popupCopied": {
     "message": "Copied",
     "description": "Temporary button label after copying the current page debug log."

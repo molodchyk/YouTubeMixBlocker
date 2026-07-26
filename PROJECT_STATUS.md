@@ -11,26 +11,28 @@ The extension is intended to:
 - Block YouTube Mix cards in the sidebar recommendation column on watch pages.
 - Clean YouTube watch URLs by removing Mix playlist parameters.
 - Show optional popup counters for blocked Mix cards and cleaned Mix URLs.
+- Show bounded local page diagnostics with exact decisions, scan health, issue markers, and voluntary export.
 - Optionally show a per-page badge counter when the user enables it.
 - Let the popup follow system theme by default, with optional light and dark modes.
-- Keep Chrome Web Store listing text and extension metadata localized for the tracked 66 Chrome visible locales.
+- Keep Chrome runtime locale bundles and Chrome Web Store listing files complete for the tracked 66 Chrome visible locales, with human-reviewed translations added incrementally and explicit English fallback where a reviewed translation is unavailable.
 - Open an optional Chrome post-uninstall feedback page without sending identifiers, local counters, settings, YouTube URLs, or browsing data.
 
 ## Feature Matrix
 
 | Feature | Intended | Implemented | Tested | Notes |
 |---|---:|---:|---:|---|
-| Block Mix cards on search results | Yes | Yes | Needs retest | Detects links containing `list=RD`. |
+| Block Mix cards on search results | Yes | Yes | Needs retest | Blocks visible primary `list=RD` actions and explicit YouTube Mix renderers; a lone hidden or secondary RD link is retained and logged for diagnosis. |
 | Block Mix cards on recommendations | Yes | Yes | Chrome manually verified | Soft-collapses the outer `ytd-rich-item-renderer` on the home grid and visually compacts the early feed rows without DOM reordering. |
 | Block Mix cards in watch-page sidebar | Yes | Yes | Chrome manually verified | Soft-collapses sidebar Mix renderers instead of removing them so YouTube continuation loading does not leave stuck spinners. |
 | Remove empty recommendation grid slots | Yes | Yes | Chrome manually verified | On the home page, removes truly empty `ytd-rich-item-renderer` shells and skips hidden/hollow rich items left by Mix blocking or ad blockers during early-row compaction. |
 | Block Mix cards added after page load | Yes | Yes | Needs retest | Uses a `MutationObserver` because YouTube is a SPA. |
 | Clean watch URLs | Yes | Yes | Needs retest | Redirects direct Mix watch URLs to the plain video URL and sanitizes YouTube SPA history writes. |
 | Popup all-time counters | Yes | Yes | Needs retest | Tracks total blocked Mix cards, surface breakdown, and cleaned Mix URLs; updates live while popup is open. |
+| Per-page diagnostic log | Yes | Yes | Automated tests; needs Chrome retest | Schema v2 records build/environment, pre-removal evidence, decisions/actions, URL cleanup, coalesced scan health, active missed-Mix viewport capture, communication health, issue markers, and explicit count/byte truncation in session storage. |
 | Optional current-page badge counter | Yes | Yes | Needs retest | Disabled by default; resets on full page loads and YouTube SPA navigation. |
 | Popup theme mode | Yes | Yes | Needs retest | Supports system, light, and dark modes. |
-| Localized extension name and short description | Yes | Yes | JSON validated | Chrome has 66 runtime locales. |
-| Localized Chrome Web Store long descriptions | Yes | Yes | Needs human review | Plain text files live in `store-listing/chrome-web-store/listing/` for all 66 Chrome locales. |
+| Chrome runtime locale bundles | Yes | Yes | JSON validated | Chrome has 66 tracked locale bundles. Translation completeness varies; missing reviewed strings fall back to English. |
+| Chrome Web Store long-description files | Yes | Yes | Needs human review | Plain text files exist for all 66 Chrome locales; existing reviewed translations are preserved, while detailed diagnostics disclosure stays in the privacy and reviewer documentation. |
 | Optional Chrome uninstall feedback page | Yes | Yes | Syntax checked | Opens `https://molodchyk.com/youtube-mix-blocker/uninstall/` with only source, version, and UI-language parameters. |
 | Chrome build target | Yes | Yes | Syntax checked | `npm run build` outputs `dist/`. |
 
@@ -45,7 +47,9 @@ The extension is intended to:
 - `dist/manifest.json` parses as valid JSON.
 - Locale `messages.json` files parse as valid JSON.
 - `src/chrome/_locales/` is copied into `dist/_locales/` by the build script.
-- `npm run verify:locales` checks Chrome 66-locale coverage and Chrome listing coverage.
+- `npm run verify:locales` checks 66-locale bundle and listing-file coverage; it does not claim every string has a human-reviewed translation.
+- Pure Mix URL and diagnostic-state tests pass with `npm test`.
+- Import-graph and source-structure audits run through `npm run verify:imports` and `npm run audit:structure`.
 
 ## Needs Manual Testing
 
@@ -53,6 +57,8 @@ The extension is intended to:
   - Direct load of `https://www.youtube.com/results?...`.
   - Infinite scroll / newly loaded search result items.
   - YouTube SPA navigation into and away from search results.
+  - Confirm ordinary music videos and non-Mix search results are never removed,
+    even when YouTube associates them with an `RD...` radio playlist.
 
 - Recommendations:
   - Home page recommendations.
@@ -61,6 +67,8 @@ The extension is intended to:
   - Confirm aggressive scrolling to the feed bottom does not cause visible up/down scroll jumps while YouTube loads more items.
   - Confirm behavior with and without common ad blockers such as AdGuard.
   - Confirm non-Mix playlist/course cards with `list=PL...` are not blocked.
+  - Confirm ordinary songs and music videos are not classified as Mix cards
+    merely because a link or renderer contains an `RD...` playlist reference.
 
 - Watch page sidebar recommendations:
   - Sidebar Mix cards rendered as `yt-lockup-view-model`.
@@ -90,22 +98,40 @@ The extension is intended to:
   - Confirm badge counter appears only after enabling it and only when current-page blocked count is greater than 0.
   - Confirm system, light, and dark popup theme modes render correctly.
   - Confirm reset counters asks for confirmation and clears totals.
+  - Confirm the current-page panel is hidden outside `www.youtube.com`.
+  - Confirm the current-page diagnostics remain visible as an explicit empty state when the count is zero on YouTube.
+  - Mark an exact blocked card as incorrect and capture one visible missed Mix; immediately copy the log and verify that copy waits for the capture.
+  - Verify a successful missed-Mix capture contains capture-local fingerprints and visible card evidence.
+  - Repeat the same missed-Mix capture and confirm the same cards keep stable fingerprints rather than creating new unique candidates.
+  - Confirm a normal `PL...` playlist titled “My Mix” remains context unless a separate authoritative Mix signal exists.
+  - Verify an empty capture remains retryable and tells the user to scroll the Mix into view.
+  - During capture, trigger a live counter update and confirm the pending button remains disabled until capture finishes.
+  - Navigate during capture and confirm the result is reported as stale rather than being attached to the destination page.
+  - Confirm a soft-hidden renderer recycled to an ordinary video becomes visible again, while a renderer recycled to a new `RD...` Mix is blocked and recorded.
+  - Verify page logs contain build/session/environment/communication data and explicit dropped-event/candidate/byte-budget counts.
 
-## Known Bugs
+## Open Investigation
 
-- None currently documented.
+- High priority: Chrome 1.5.3 uninstall feedback contains a cluster of reports
+  that ordinary songs and music videos are being blocked. Seven of 17 users
+  selected `blocked_incorrectly`; four written reports explicitly describe
+  broad music-video false positives. One additional report says Mixes remained
+  visible while search results were removed. Schema-v2 page diagnostics are
+  intended to distinguish expected Mix-card blocking from browser/DOM-specific
+  false positives, missed candidates, and target-resolution mistakes before
+  product behavior is changed.
+  See `docs/uninstall-feedback-2026-07-26.md`.
 
 ## Missing / Planned
 
-- Add automated tests for pure URL cleanup and Mix URL detection logic.
-- Consider persisting per-tab current-page counters across background service worker restarts if needed.
-- Consider splitting `dist/background.js` into `src/background/` if background logic grows.
+- Add sanitized DOM fixtures when user-provided page logs reveal a new YouTube renderer shape.
 - Human-review first-pass Chrome Web Store translations before publishing.
 - Keep `CHANGELOG.md` updated when behavior changes.
 
 ## Project Structure Notes
 
-- Edit content-script source in `src/content/`.
+- Compose runtime entry points in `src/app/`; keep behavior in feature-owned modules under `src/features/`.
+- Put Chrome/DOM API boundaries in `src/platform/` and keep pure policy in feature `core/` modules.
 - Edit Chrome extension locale metadata in `src/chrome/_locales/`.
 - Run `npm run sync:chrome-locales` after changing generated Chrome locale additions or Chrome store listing footer shape.
 - Run `npm run build` to regenerate the Chrome build in `dist/`.

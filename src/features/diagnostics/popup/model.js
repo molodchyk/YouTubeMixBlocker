@@ -1,0 +1,103 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2023-2026 Oleksandr Molodchyk
+
+function boundedText(value, limit) {
+  return String(value || "").slice(0, limit);
+}
+
+export function createBoundedActiveTab(activeTab) {
+  if (!activeTab) return null;
+
+  return {
+    title: boundedText(activeTab.title, 240),
+    url: boundedText(activeTab.url, 1000)
+  };
+}
+
+export function createPageLog({
+  state,
+  activeTab,
+  manifest,
+  createdAt = new Date().toISOString()
+}) {
+  const safeState = state || {};
+  const context = safeState.diagnosticContext || {};
+  const byListId = safeState.currentPageBlockedByListId || {};
+  const bySurface = safeState.currentPageBlockedBySurface || {};
+  const events = Array.isArray(safeState.currentPageDiagnosticEvents)
+    ? [...safeState.currentPageDiagnosticEvents]
+    : [];
+
+  events.sort((left, right) => {
+    const leftStorageSequence = Number(left.storageSequence) || 0;
+    const rightStorageSequence = Number(right.storageSequence) || 0;
+    if (leftStorageSequence !== rightStorageSequence) {
+      return leftStorageSequence - rightStorageSequence;
+    }
+
+    const leftSequence = Number(left.sequence) || 0;
+    const rightSequence = Number(right.sequence) || 0;
+
+    if (leftSequence !== rightSequence) return leftSequence - rightSequence;
+    return String(left.observedAt || "").localeCompare(String(right.observedAt || ""));
+  });
+
+  return {
+    schemaVersion: safeState.diagnosticSchemaVersion || 2,
+    createdAt,
+    extension: context.build || {
+      version: manifest?.version || "",
+      versionName: manifest?.version_name || manifest?.version || "",
+      distribution: "unknown"
+    },
+    activeTab: createBoundedActiveTab(activeTab),
+    session: context.session || null,
+    environment: {
+      browser: context.browser || null,
+      page: context.page || null,
+      communication: context.communication || null
+    },
+    summary: {
+      blockedPlacements: safeState.currentPageBlockedPlacements || 0,
+      uniqueMixLists: safeState.currentPageBlocked ||
+        Object.keys(byListId).length,
+      blockedPlacementsBySurface: bySurface,
+      blockedPlacementsByListId: byListId,
+      duplicatePlacements: Object.fromEntries(
+        Object.entries(byListId).filter(([, value]) => value.count > 1)
+      )
+    },
+    scanHealth: safeState.currentPageScanHealth || {},
+    retention: safeState.currentPageRetention || {},
+    userIssues: safeState.currentPageUserIssues || [],
+    events,
+    unblockedCandidates: safeState.currentPageUnblockedCandidates || [],
+    lifetimeStats: safeState.stats || {},
+    settings: safeState.settings || {},
+    privacyNotice: "This voluntary local export can contain YouTube URLs, visible card text, bounded DOM structure, browser/build details, counters, and settings. Review it before sharing."
+  };
+}
+
+export function getEventTitle(event) {
+  return event?.card?.title ||
+    event?.label ||
+    event?.listId ||
+    event?.triggerLink?.ariaLabel ||
+    "Mix";
+}
+
+export function getEventVideoIds(event) {
+  const values = [
+    event?.videoId,
+    event?.card?.primaryVideoId
+  ].filter(Boolean);
+
+  return [...new Set(values)].slice(0, 2);
+}
+
+export function isEventMarked(userIssues, eventId) {
+  return (userIssues || []).some(issue => (
+    issue.type === "incorrectly-blocked" &&
+    issue.targetEventId === eventId
+  ));
+}

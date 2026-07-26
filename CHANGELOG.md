@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+Next Chrome release: 1.5.4.
+
+- Adds schema-v2, local-only page diagnostics with exact build/session context, pre-removal card evidence, decision/action records, URL-cleaning events, scan health, and communication health.
+- Adds per-item possible-false-positive markers with protected target evidence, active bounded capture of up to 20 visible cards for missed-Mix reports, URL/session freshness checks, placement-stable duplicate fingerprints, truthful retry states, and voluntary bounded page-log clipboard export.
+- Coalesces overlapping YouTube mutation roots into one diagnostic scan batch, cancels stale page-session work, avoids duplicate same-URL full scans, and reports batching efficiency/drop counters.
+- Prevents a lone hidden or secondary `RD...` link from hiding an otherwise ordinary video card, while preserving visible primary Mix actions and explicit YouTube Mix markers; skipped links remain visible as bounded diagnostic candidates.
+- Restores soft-hidden renderers when YouTube recycles them into ordinary cards and records a fresh decision when a renderer changes to a different Mix.
+- Keeps the current-page popup panel visible at zero on YouTube and hides it on non-YouTube tabs.
+- Adds page-session isolation, bounded retries, idempotent scan batches, serialized writes, per-tab session storage, count and byte retention limits, and tab-scoped live popup updates.
+- Refactors runtime source into feature-first ES modules with thin app entries, public feature APIs, structural/import audits, and expanded automated tests.
+- Aligns privacy and Chrome Web Store disclosures with locally processed diagnostic URLs and page content.
+
 ## Version 1.5.3
 
 - Adds an optional Chrome post-uninstall feedback page for voluntary issue and feature feedback.

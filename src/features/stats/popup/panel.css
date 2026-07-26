@@ -1,0 +1,39 @@
+.summary,
+.details,
+.settings {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.summary > div:not(.section-label),
+.details > div:not(.section-label) {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 26px;
+}
+
+.summary .section-label,
+.details .section-label {
+  margin-bottom: 6px;
+}
+
+.label,
+.details span {
+  min-width: 0;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.summary strong,
+.details strong {
+  flex: 0 0 auto;
+  font-size: 16px;
+}
+
+.settings {
+  display: grid;
+  gap: 10px;
+}

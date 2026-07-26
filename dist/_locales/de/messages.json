@@ -96,15 +96,83 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Seitenprotokoll kopieren",
     "description": "Button label for copying the current page debug log."
   },
+  "popupNoPageEvidence": {
+    "message": "Auf dieser Seite wurden noch keine Mix-Karten ausgeblendet.",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "Der kopierte Bericht enthält YouTube-URLs, sichtbaren Kartentext, begrenzte Seitenstruktur, Browser-/Build-Angaben, Zähler und Einstellungen. Vor dem Teilen prüfen.",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "Position",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "Zusammenfassung",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "Aufschlüsselung",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "Einstellungen",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "Das hätte nicht ausgeblendet werden sollen",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "Ein sichtbarer Mix wurde übersehen",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "Sichtbare Belege werden erfasst…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupIssueCaptured": {
+    "message": "Belege erfasst",
+    "description": "Button label after visible missed-Mix evidence was captured."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Wahrscheinliche Mix-Belege wurden für das Seitenprotokoll erfasst.",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "Der sichtbare Kartenkontext wurde für das Seitenprotokoll erfasst.",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "Keine sichtbare Karte wurde erfasst. Scrolle den Mix in den sichtbaren Bereich und versuche es erneut.",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "Die Seite konnte nicht untersucht werden. Aktualisiere YouTube und versuche es erneut.",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "Die Belegerfassung ist fehlgeschlagen. Versuche es erneut.",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "Die YouTube-Seite wurde gewechselt. Bringe den Mix in den sichtbaren Bereich und versuche es erneut.",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "Für Bericht markiert",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Kopiert",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Kopieren fehlgeschlagen",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
