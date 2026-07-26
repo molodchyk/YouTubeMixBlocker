@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2023-2026 Oleksandr Molodchyk
+
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  hasReasonableMessageSize,
+  isAllowedContentSender,
+  isAllowedExtensionPageSender,
+  isValidContentMessage,
+  isValidIssue,
+  isValidManualCaptureRequest
+} from "./messageValidation.js";
+
+globalThis.chrome = { runtime: { id: "extension-id" } };
+
+test("separates YouTube content senders from extension-page senders", () => {
+  const contentSender = {
+    id: "extension-id",
+    frameId: 0,
+    url: "https://www.youtube.com/",
+    tab: { id: 7 }
+  };
+  const popupSender = {
+    id: "extension-id",
+    url: "chrome-extension://extension-id/popup/popup.html"
+  };
+
+  assert.equal(isAllowedContentSender(contentSender), true);
+  assert.equal(isAllowedExtensionPageSender(contentSender), false);
+  assert.equal(isAllowedExtensionPageSender(popupSender), true);
+});
+
+test("validates content schemas, issue targets, and payload size", () => {
+  assert.equal(isValidContentMessage({
+    type: "diagnostic-scan",
+    messageId: "message-1",
+    pageSessionId: "session-1",
+    summary: { scanPasses: 1 },
+    candidates: []
+  }), true);
+  assert.equal(isValidContentMessage({
+    type: "diagnostic-scan",
+    messageId: "message-2",
+    pageSessionId: "session-1",
+    summary: {},
+    candidates: Array.from({ length: 101 }, () => ({}))
+  }), false);
+  assert.equal(isValidIssue({
+    type: "incorrectly-blocked",
+    pageSessionId: "session-1",
+    targetEventId: "session-1:2"
+  }), true);
+  assert.equal(isValidIssue({
+    type: "incorrectly-blocked",
+    pageSessionId: "session-1"
+  }), false);
+  assert.equal(isValidIssue({
+    type: "missed-visible-mix",
+    pageSessionId: ""
+  }), false);
+  assert.equal(isValidManualCaptureRequest({
+    type: "capture-missed-visible-mix",
+    tabId: 7,
+    requestId: "capture-1",
+    expectedPageSessionId: "session-1",
+    expectedPageUrl: "https://www.youtube.com/watch?v=abc",
+    createdAt: "2026-07-26T08:00:00.000Z"
+  }), true);
+  assert.equal(isValidManualCaptureRequest({
+    type: "capture-missed-visible-mix",
+    tabId: 7,
+    requestId: "capture-1",
+    expectedPageSessionId: "",
+    expectedPageUrl: "https://www.youtube.com/"
+  }), false);
+  assert.equal(isValidManualCaptureRequest({
+    type: "capture-missed-visible-mix",
+    tabId: 7,
+    requestId: "capture-1",
+    expectedPageSessionId: "session-1",
+    expectedPageUrl: "https://music.youtube.com/",
+    createdAt: "2026-07-26T08:00:00.000Z"
+  }), false);
+  assert.equal(hasReasonableMessageSize({ value: "x".repeat(250000) }), false);
+});

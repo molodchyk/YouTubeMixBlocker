@@ -13,7 +13,7 @@ Features
 
 Privacy
 
-This extension only runs on YouTube pages. It does not collect, sell, or transmit your browsing data.
+This extension only runs on YouTube. Settings, counters, and troubleshooting data stay in your browser; nothing is uploaded or sold.
 
 Feedback is welcome. You can leave a review, open an issue on GitHub, or write to:
 molodchykr@gmail.com

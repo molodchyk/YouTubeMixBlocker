@@ -19,8 +19,9 @@ A small Chrome extension that removes YouTube Mix recommendations from YouTube p
 - Removes empty home-grid spaces left behind after Mix cards are blocked.
 - Cleans Mix watch URLs by removing Mix playlist parameters.
 - Includes an optional popup with counters for blocked Mixes and cleaned URLs.
+- Includes bounded, local-only page diagnostics with explicit visible-card capture for missed Mixes; reports can be copied voluntarily when troubleshooting.
 - Keeps the badge counter disabled by default.
-- Supports 66 localized Chrome extension UI languages.
+- Ships 66 Chrome locale bundles; any string without a human-reviewed translation falls back to English.
 
 ## Install
 
@@ -50,6 +51,9 @@ Useful commands:
 
 ```powershell
 npm run build
+npm test
+npm run audit:structure
+npm run verify:imports
 npm run sync:chrome-locales
 npm run verify:locales
 npm run verify:manifest
@@ -58,18 +62,21 @@ npm run package
 npm run check
 ```
 
-`npm run check` builds the Chrome extension, runs verification, and syntax-checks generated JavaScript files.
-`npm run verify:locales` confirms Chrome has exactly 66 supported locale folders and matching Chrome Web Store listing files.
+`npm run check` runs unit tests, architecture and import-graph audits, builds the Chrome extension, runs release verification, and syntax-checks generated JavaScript files.
+`npm run verify:locales` confirms Chrome has exactly 66 tracked locale bundles and matching Chrome Web Store listing files.
 `npm run verify:manifest` checks generated manifest paths.
 `npm run verify:release` runs release-facing metadata, privacy, and package-shape checks.
 
 ## Project Structure
 
 - `src/` - extension source files.
-- `src/content/` - YouTube page detection, blocking, URL cleanup, and SPA event handling.
-- `src/popup/` - extension popup UI.
+- `src/app/` - thin content-script, background, and popup composition roots.
+- `src/features/` - feature-owned core, content, background, and popup modules.
+- `src/platform/` - Chrome and DOM boundary adapters.
+- `src/shared/` - small cross-feature infrastructure with no feature policy.
 - `src/chrome/_locales/` - Chrome runtime localization messages.
-- `docs/` - Chrome Web Store automation fields, privacy form answers, and release checks.
+- `docs/` - diagnostics, Chrome Web Store automation fields, privacy form answers, and release checks.
+- `docs/storage-ownership.md` - browser-storage keys, owners, schemas, migrations, retention, and quota policy.
 - `dist/` - generated Chrome build.
 - `EXTENSION_SPEC.md` - Chrome behavior notes and release rules.
 - `store-listing/chrome-web-store/` - Chrome Web Store listing text, screenshots, promo images, and review notes.
@@ -85,9 +92,11 @@ https://github.com/molodchyk/YouTubeMixBlockerFirefox
 
 ## Privacy
 
-YouTube Mix Blocker does not collect, transmit, sell, or share personal data or browsing data while installed. Settings and counters are stored locally in the browser and are used only to provide the extension's features.
+YouTube Mix Blocker processes YouTube page data locally to provide blocking, URL cleanup, counters, and bounded page diagnostics. Settings and counters are stored locally; temporary per-tab diagnostic evidence is stored in browser session storage. None of this data is automatically transmitted, sold, or shared.
 
 The extension uses `activeTab`, `storage`, and the `https://www.youtube.com/*` host permission. It does not make network requests while installed and does not use analytics, ads, tracking, content scripts on non-YouTube sites, or remote code.
+
+The popup can copy a diagnostic page log only when the user explicitly clicks **Copy page log**. The user should review that report before voluntarily sharing it because it can contain YouTube URLs and visible card text.
 
 After uninstalling the Chrome version, Chrome may open an optional feedback page at `https://molodchyk.com/youtube-mix-blocker/uninstall/`. The extension passes only generic `source`, `version`, and UI-language parameters to that page.
 

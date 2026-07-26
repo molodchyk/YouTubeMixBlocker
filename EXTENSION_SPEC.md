@@ -7,6 +7,7 @@ This document records Chrome behavior that should stay stable across releases, e
 - Hide YouTube Mix recommendations from supported YouTube surfaces.
 - Clean Mix watch URLs so videos open as regular watch URLs.
 - Avoid breaking YouTube's own lazy loading, navigation, or continuation state.
+- Preserve enough bounded, local evidence to explain every blocking decision and investigate missed or incorrect blocks.
 - Keep Chrome runtime and Chrome Web Store listing localization explicit and reviewable.
 - Open only an optional, privacy-scoped post-uninstall feedback page for Chrome users.
 
@@ -20,8 +21,34 @@ This document records Chrome behavior that should stay stable across releases, e
 ## Mix Detection
 
 - A Mix URL is currently detected by a `list=RD...` query parameter.
+- A renderer is block-eligible only when that URL is a visible primary, title,
+  or thumbnail action; the target is the direct RD anchor; or the renderer has
+  an explicit Mix marker such as a radio renderer, `content-id-RD`,
+  `data-is-mix`, `list-type=mix`, or an exact system Mix label/overlay.
+- A lone hidden or secondary RD link must not remove an otherwise ordinary
+  renderer. It is retained as a bounded unresolved diagnostic candidate with
+  the reason, link role, visibility, target, and compact card evidence.
 - The card/container around the matching link is selected by renderer-level containers when possible.
-- The extension reports blocked Mixes to the background script for local counters.
+- Every handled card produces an explicit decision/action record before the page is modified.
+- A record includes the trigger link, target-resolution strategy, action, surface, Mix/video identifiers, visible card metadata, selected element identity and visibility data, and bounded DOM structure.
+- Non-Mix playlist identifiers such as `PL...` must not be treated as Mixes.
+- The extension reports blocked Mixes to the background script for local counters and per-page diagnostics.
+
+## Diagnostic Contract
+
+- The current diagnostic schema is version 2 and is documented in `docs/diagnostics.md`.
+- A page session records exact extension build metadata, browser/page environment, ordered decision events, URL-cleaning events, scan health, potential missed candidates, retention counts, and user-added issue markers.
+- Page events are sequenced in the content script before asynchronous messaging.
+- Background writes are serialized so simultaneous scan, blocking, and popup actions cannot overwrite each other.
+- Diagnostics are stored only in per-tab `chrome.storage.session` records, capped by count and a 180,000-byte per-tab budget, replaced on YouTube navigation, and deleted when the tab closes or counters are reset.
+- Events and scan batches carry a page-session ID; the background rejects stale-page evidence and deduplicates bounded message retries.
+- Live state is sent only to a popup Port subscribed to the same tab.
+- The popup must show the current-page section only on `www.youtube.com`, including an explicit zero/empty state on YouTube.
+- A user can mark one exact blocked event as a possible false positive or request a fresh, bounded capture of visible cards for a missed Mix.
+- A missed-Mix capture must verify the page session before capture and persistence, use stable cross-capture fingerprints, retain only capture-local fingerprints, include shallow structure for retained generic visible-card context when known Mix signals are absent, and remain retryable after empty/unavailable results.
+- Mutation-driven scans must coalesce overlapping renderer roots, cancel pending roots at a page-session boundary, avoid duplicate same-URL full scans, and report batching/drop counters without delaying relevant `href` or Mix-marker changes.
+- If YouTube recycles a soft-blocked renderer into an ordinary non-Mix card, the extension must restore the element's prior hidden/display state; if it recycles the renderer into a different Mix, that new decision must be scanned and recorded.
+- **Copy page log** is a voluntary clipboard export. It must never upload automatically and must retain a visible review-before-sharing notice.
 
 ## Home Grid Gap Handling
 
@@ -48,6 +75,7 @@ On watch pages, Mix sidebar renderers must be soft-collapsed instead of removed 
 - Set the renderer as hidden.
 - Set `display: none !important`.
 - Do not call `.remove()` for watch-sidebar recommendation renderers.
+- Preserve enough extension-owned state to restore a soft-collapsed renderer if YouTube later reuses it for an ordinary non-Mix recommendation.
 
 Key reason: YouTube's watch sidebar uses continuation items while loading more recommendations. Removing sidebar renderer nodes during continuation loading can leave YouTube's internal list state out of sync, causing an active `ytd-continuation-item-renderer[is-watch-page]` spinner to remain stuck between sidebar videos.
 
@@ -74,4 +102,6 @@ This was observed on:
 - Chrome release packages are built from `dist/`.
 - Build with `npm run package`.
 - Validate with `npm run check`.
-- Bump the manifest version when preparing a new Chrome Web Store release.
+- Keep app entries thin and feature-first module boundaries within the automated size and folder-density budgets.
+- Keep source importable without hidden concatenation or source rewriting.
+- Bump `package.json` when preparing a new Chrome Web Store release; the build, package filename, manifest, and release verifier consume that version as their single source of truth.

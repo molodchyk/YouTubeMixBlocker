@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2023-2026 Oleksandr Molodchyk
+
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import {
+  collectExplicitMixSignals,
+  evaluateBlockEligibility,
+  getBlockEligibility,
+  isPreviouslyHandledMix
+} from "./eligibility.js";
+import {
+  getCardLinkKind,
+  getCandidateRole,
+  getPrimaryCardLink
+} from "../evidence.js";
+
+test("keeps an ordinary renderer with only a hidden secondary RD link", () => {
+  const result = evaluateBlockEligibility({
+    explicitSignals: [],
+    linkKind: "secondary",
+    triggerVisible: false
+  });
+
+  assert.equal(result.eligible, false);
+  assert.equal(result.reason, "hidden-rd-link-without-mix-marker");
+});
+
+test("handles a same-key rescan before hidden-link eligibility is revisited", () => {
+  assert.equal(isPreviouslyHandledMix({
+    blockedMixKey: "video|RDmix",
+    currentMixKey: "video|RDmix",
+    rendererMarked: true,
+    rendererReported: true
+  }), true);
+
+  assert.equal(isPreviouslyHandledMix({
+    blockedMixKey: "video|RDold",
+    currentMixKey: "video|RDnew",
+    rendererMarked: true,
+    rendererReported: true
+  }), false);
+});
+
+test("reuses same-key visibility after a marked renderer counter reset", () => {
+  const link = {
+    href: "https://www.youtube.com/watch?v=a&list=RDa",
+    getBoundingClientRect: () => ({
+      height: 0,
+      width: 0,
+      x: 0,
+      y: 0
+    }),
+    matches: selector => selector.includes(
+      "a.ytLockupMetadataViewModelTitle[href]"
+    )
+  };
+  const card = {
+    matches: () => false,
+    querySelector: selector => (
+      selector.includes("a.ytLockupMetadataViewModelTitle[href]")
+        ? link
+        : null
+    ),
+    querySelectorAll: () => []
+  };
+  const previousWindow = globalThis.window;
+  const previousGetComputedStyle = globalThis.getComputedStyle;
+
+  globalThis.window = {
+    location: { href: "https://www.youtube.com/" }
+  };
+  globalThis.getComputedStyle = () => ({
+    display: "none",
+    opacity: "1",
+    visibility: "visible"
+  });
+
+  try {
+    const result = getBlockEligibility(link, card, {
+      assumeTriggerVisible: true
+    });
+
+    assert.equal(result.eligible, true);
+    assert.equal(result.reason, "visible-primary-rd-action");
+    assert.equal(result.triggerVisible, true);
+  } finally {
+    globalThis.window = previousWindow;
+    globalThis.getComputedStyle = previousGetComputedStyle;
+  }
+});
+
+test("blocks a supplied-style modern visible primary RD action", () => {
+  const card = {
+    matches: () => false,
+    querySelector: selector => (
+      selector.includes("content-id-RD") ? { className: "content-id-RDabc" } : null
+    ),
+    querySelectorAll: () => []
+  };
+  const explicitSignals = collectExplicitMixSignals(card);
+  const result = evaluateBlockEligibility({
+    explicitSignals,
+    linkKind: "primary",
+    triggerVisible: true
+  });
+
+  assert.deepEqual(explicitSignals, ["dom:content-id-RD"]);
+  assert.equal(result.eligible, true);
+  assert.equal(result.reason, "explicit-mix-marker");
+});
+
+test("keeps visible primary, title, and thumbnail RD actions blockable", () => {
+  for (const linkKind of ["primary", "title", "thumbnail"]) {
+    const result = evaluateBlockEligibility({
+      explicitSignals: [],
+      linkKind,
+      triggerVisible: true
+    });
+
+    assert.equal(result.eligible, true, linkKind);
+    assert.equal(result.reason, "visible-primary-rd-action", linkKind);
+  }
+});
+
+test("blocks a secondary RD link with an explicit Mix marker", () => {
+  const systemLabel = {
+    getAttribute: () => "",
+    textContent: "Mix"
+  };
+  const card = {
+    matches: () => false,
+    querySelector: () => null,
+    querySelectorAll: selector => (
+      selector.includes("yt-collections-stack") ? [systemLabel] : []
+    )
+  };
+  const explicitSignals = collectExplicitMixSignals(card);
+  const result = evaluateBlockEligibility({
+    explicitSignals,
+    linkKind: "secondary",
+    triggerVisible: false
+  });
+
+  assert.deepEqual(explicitSignals, ["label:system-mix"]);
+  assert.equal(result.eligible, true);
+  assert.equal(result.reason, "explicit-mix-marker");
+});
+
+test("recognizes current lockup image and title links as primary selectors", () => {
+  const imageLink = {};
+  const titleLink = {};
+  const imageCard = {
+    matches: () => false,
+    querySelector: selector => (
+      selector.includes("a.ytLockupViewModelContentImage[href]")
+        ? imageLink
+        : null
+    )
+  };
+  const titleCard = {
+    matches: () => false,
+    querySelector: selector => (
+      selector.includes("a.ytLockupMetadataViewModelTitle[href]")
+        ? titleLink
+        : null
+    )
+  };
+
+  assert.equal(getPrimaryCardLink(imageCard), imageLink);
+  assert.equal(getPrimaryCardLink(titleCard), titleLink);
+  assert.equal(getCardLinkKind(imageLink, imageLink), "primary");
+  assert.equal(getCardLinkKind(titleLink, titleLink), "primary");
+});
+
+test("prefers a modern title over an earlier generic hidden RD anchor", () => {
+  const hiddenRdLink = { id: "hidden-rd" };
+  const titleLink = { id: "visible-title" };
+  const card = {
+    matches: () => false,
+    querySelector(selector) {
+      if (selector === "a[href*=\"/watch?v=\"]") return hiddenRdLink;
+      if (selector.includes("a.ytLockupMetadataViewModelTitle[href]")) {
+        return titleLink;
+      }
+      return null;
+    }
+  };
+
+  assert.equal(getPrimaryCardLink(card), titleLink);
+  assert.equal(getCardLinkKind(hiddenRdLink, titleLink), "secondary");
+});
+
+test("records a selected modern image action as a thumbnail relation", () => {
+  const titleLink = {
+    matches: selector => selector.includes("ytLockupMetadataViewModelTitle")
+  };
+  const imageLink = {
+    matches: selector => selector.includes("ytLockupViewModelContentImage")
+  };
+  const card = {};
+
+  assert.equal(getCardLinkKind(imageLink, titleLink), "thumbnail");
+  assert.equal(
+    getCandidateRole(imageLink, card, titleLink, imageLink),
+    "thumbnail"
+  );
+});

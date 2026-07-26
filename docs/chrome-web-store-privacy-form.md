@@ -5,10 +5,10 @@ single_purpose:
 YouTube Mix Blocker removes YouTube Mix recommendations from YouTube pages and cleans Mix watch URLs so videos open as regular video links. It does not replace the feed, add recommendations, change search, or modify unrelated websites.
 
 permission.activeTab:
-The activeTab permission is used only when the user opens the extension popup for the current YouTube tab. It lets the popup show page-specific counters and status for the active page.
+The activeTab permission is used only after the user opens the extension popup for the current YouTube tab. It lets the popup show page-specific counters and status and lets an explicit "A visible Mix was missed" action request bounded visible-card evidence from that active YouTube tab.
 
 permission.storage:
-The storage permission saves local extension settings and counters, such as whether the badge counter and detailed breakdown are enabled. This data stays in the browser and is not transmitted.
+The storage permission saves local extension settings and lifetime counters. It also stores bounded per-tab diagnostic evidence in Chrome session storage, including the current YouTube URL, visible card text and links, selected page structure, extension/browser environment, scan totals, and user-added issue markers. Each tab's diagnostics are capped at 180,000 serialized bytes. This data stays on the user's device, is not automatically transmitted, is replaced on navigation, and is removed when the tab or browser session ends.
 
 host_permission:
 The extension needs access to https://www.youtube.com/* because its single purpose is to work on YouTube pages. It detects YouTube Mix recommendations, removes those Mix cards, and cleans Mix playlist parameters from YouTube watch URLs. It does not access non-YouTube websites.
@@ -41,13 +41,19 @@ data_usage.location:
 no
 
 data_usage.web_history:
-no
+yes
 
 data_usage.user_activity:
 no
 
 data_usage.website_content:
-no
+yes
+
+data_usage.web_history_use:
+The current YouTube page URL is processed and temporarily stored only to explain Mix blocking and URL-cleaning behavior in the user-visible page diagnostics. It is not transmitted.
+
+data_usage.website_content_use:
+Visible Mix-card titles, channels, badges, links, selected element attributes, and bounded page structure are processed and temporarily stored only to explain blocking decisions and possible missed Mixes in the user-visible page diagnostics. When the user explicitly reports a missed Mix, the extension also captures bounded evidence for currently visible YouTube cards so an unknown renderer can be identified. This data is not transmitted. The user may voluntarily copy a report to the clipboard and is warned to review it before sharing.
 
 certification.no_sell_or_transfer:
 yes
@@ -57,3 +63,6 @@ yes
 
 certification.no_creditworthiness:
 yes
+
+Policy note:
+Chrome Web Store policy treats locally processed or stored page content as handled user data, even when it never leaves the device. See https://developer.chrome.com/docs/webstore/program-policies/user-data-faq
