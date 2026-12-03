@@ -1,3 +1,60 @@
 @import "../../features/popup-shell/popup/shell.css";
 @import "../../features/diagnostics/popup/panel.css";
 @import "../../features/stats/popup/panel.css";
+
+.blocking-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.blocking-settings-shortcut {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-inline-size: 0;
+  gap: 10px;
+  text-align: start;
+}
+
+#blockingMode {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: end;
+}
+
+#pauseBlocking {
+  inline-size: auto;
+  max-inline-size: 48%;
+  color: var(--accent);
+}
+
+#pauseBlocking[data-paused] {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+#pauseBlocking[data-paused]:hover:not(:disabled) {
+  background: var(--button-background-hover);
+}
+
+.popup-status[data-paused] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.popup-status[data-paused]::before {
+  content: "";
+  flex: 0 0 6px;
+  block-size: 8px;
+  border-inline: 2px solid currentColor;
+}
+
+.pause-error {
+  color: var(--danger);
+}
+
+.page-panel[data-blocking-paused] #reportMissedMix {
+  display: none;
+}

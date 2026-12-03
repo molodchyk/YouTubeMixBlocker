@@ -42,7 +42,6 @@ export function createDiagnosticActions({
     elements.manualCaptureStatus.textContent = getMessage(key);
     elements.manualCaptureStatus.classList.remove("hidden");
     elements.reportMissedMix.disabled = false;
-    elements.reportMissedMix.textContent = getMessage("popupMarkMissed");
   }
 
   async function performCapture() {
@@ -61,7 +60,6 @@ export function createDiagnosticActions({
 
     elements.reportMissedMix.disabled = true;
     elements.copyPageLog.disabled = true;
-    elements.reportMissedMix.textContent = getMessage("popupCapturingEvidence");
     elements.manualCaptureStatus.textContent = getMessage(
       "popupCapturingEvidence"
     );

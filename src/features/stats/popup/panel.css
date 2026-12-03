@@ -1,39 +1,111 @@
 .summary,
-.details,
-.settings {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
+.settings-drawer {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
 }
 
-.summary > div:not(.section-label),
-.details > div:not(.section-label) {
+.summary {
+  padding: 11px 13px;
+}
+
+.lifetime-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 0;
+}
+
+.lifetime-metrics > div {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 26px;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  min-inline-size: 0;
 }
 
-.summary .section-label,
-.details .section-label {
-  margin-bottom: 6px;
+.lifetime-metrics > div + div {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--border);
 }
 
-.label,
-.details span {
-  min-width: 0;
+.lifetime-metrics dt,
+.area-stats dt {
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 
-.summary strong,
-.details strong {
-  flex: 0 0 auto;
-  font-size: 16px;
+.lifetime-metrics dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 690;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  margin-block-start: 11px;
+  padding-block-start: 9px;
+  border-block-start: 1px solid var(--border);
+}
+
+.area-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+  margin: 6px 0 0;
+}
+
+.area-stats > div,
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.area-stats dd {
+  margin: 0;
+  font-weight: 660;
+  font-variant-numeric: tabular-nums;
 }
 
 .settings {
   display: grid;
-  gap: 10px;
+  gap: 7px;
+  padding: 3px 13px 10px;
+}
+
+.setting-row {
+  min-block-size: 32px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.setting-row input {
+  flex: 0 0 17px;
+  block-size: 17px;
+  inline-size: 17px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.setting-row select {
+  max-inline-size: 58%;
+  min-block-size: 32px;
+  padding: 3px 6px;
+  border: 1px solid var(--button-border);
+  border-radius: 7px;
+  color: var(--text-primary);
+  background: var(--control-background);
+}
+
+.reset-button {
+  justify-self: start;
+  inline-size: auto;
+  min-block-size: 34px;
+  border-color: transparent;
+  color: var(--danger);
+  background: transparent;
 }

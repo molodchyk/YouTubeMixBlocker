@@ -65,6 +65,50 @@
     );
   }
 
+  // src/features/blocking-settings/core/model.js
+  var BLOCKING_PREFERENCES_KEY = "blockingPreferences";
+  var STRICT_BLOCKING_RULES = Object.freeze({
+    recommendations: true,
+    search: true,
+    watchSidebar: true,
+    endScreen: true,
+    cleanMixLinks: true
+  });
+  var PAUSED_BLOCKING_RULES = Object.freeze(
+    Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
+  );
+  function readBlockingRulePatch(value) {
+    const patch = {};
+    for (const key of Object.keys(STRICT_BLOCKING_RULES)) {
+      if (typeof value?.[key] === "boolean") patch[key] = value[key];
+    }
+    return patch;
+  }
+  function normalizeBlockingRules(value) {
+    return { ...STRICT_BLOCKING_RULES, ...readBlockingRulePatch(value) };
+  }
+  function sameBlockingRules(first, second) {
+    return Object.keys(STRICT_BLOCKING_RULES).every((key) => first[key] === second[key]);
+  }
+  function blockingSettingsChanged(changes, area) {
+    return area === "local" && Object.hasOwn(changes, BLOCKING_PREFERENCES_KEY) || area === "managed" && (Object.hasOwn(changes, "blockingRules") || Object.hasOwn(changes, "lockBlockingSettings"));
+  }
+
+  // src/features/blocking-settings/core/pause.js
+  var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
+  function getActivePauseDeadline(value, now = Date.now()) {
+    return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
+  }
+  function createPauseTimer(onEnd) {
+    let timer;
+    return (deadline) => {
+      clearTimeout(timer);
+      const now = Date.now();
+      const activeDeadline = getActivePauseDeadline(deadline, now);
+      if (activeDeadline) timer = setTimeout(onEnd, activeDeadline - now);
+    };
+  }
+
   // src/features/diagnostics/content/session.js
   var DIAGNOSTIC_SCHEMA_VERSION = 2;
   var pageState = {
@@ -171,6 +215,7 @@
       scanPasses: 0,
       linksInspected: 0,
       rdLinksSeen: 0,
+      standaloneRdLinks: 0,
       blocked: 0,
       alreadyBlocked: 0,
       unresolved: 0,
@@ -192,6 +237,7 @@
       "scanPasses",
       "linksInspected",
       "rdLinksSeen",
+      "standaloneRdLinks",
       "blocked",
       "alreadyBlocked",
       "unresolved",
@@ -485,265 +531,6 @@
     return parts.join(" > ").slice(0, 1e3);
   }
 
-  // src/features/mix-blocking/content/styles.js
-  var STYLE_ID = "youtube-mix-blocker-player-styles";
-  function installMixBlockingStyles() {
-    if (document.getElementById(STYLE_ID)) return;
-    const style = document.createElement("style");
-    style.id = STYLE_ID;
-    style.textContent = `
-    #movie_player a.ytp-modern-videowall-still[href*="?list=RD"],
-    #movie_player a.ytp-modern-videowall-still[href*="&list=RD"],
-    #movie_player a.ytp-modern-videowall-still[data-mix-blocked="true"],
-    #movie_player a.ytp-videowall-still[href*="?list=RD"],
-    #movie_player a.ytp-videowall-still[href*="&list=RD"],
-    #movie_player a.ytp-videowall-still[data-mix-blocked="true"] {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-    }
-  `;
-    document.documentElement.append(style);
-  }
-  function withMixBlockingStyleDisabled(callback) {
-    const style = document.getElementById(STYLE_ID);
-    const wasDisabled = style?.disabled;
-    if (style) style.disabled = true;
-    try {
-      return callback();
-    } finally {
-      if (style) style.disabled = wasDisabled;
-    }
-  }
-
-  // src/features/mix-blocking/content/surface.js
-  function isWatchPage() {
-    return window.location.pathname === "/watch";
-  }
-  function getCurrentSurface() {
-    if (window.location.pathname === "/results") return "search";
-    if (isWatchPage()) return "watchSidebar";
-    return "recommendations";
-  }
-  function findEndScreenSuggestion(element) {
-    return element?.closest(
-      "a.ytp-modern-videowall-still, a.ytp-videowall-still"
-    ) || null;
-  }
-  function getLinkSurface(link) {
-    return findEndScreenSuggestion(link) ? "endScreen" : getCurrentSurface();
-  }
-  function hideEndScreenSuggestion(element) {
-    element.hidden = true;
-    element.setAttribute("aria-hidden", "true");
-    element.removeAttribute("href");
-    element.removeAttribute("target");
-    element.style.setProperty("display", "none", "important");
-    element.style.setProperty("visibility", "hidden", "important");
-    element.style.setProperty("pointer-events", "none", "important");
-  }
-  function getEndScreenPositionInfo(link) {
-    const suggestion = findEndScreenSuggestion(link);
-    const parent = suggestion?.parentElement;
-    if (!suggestion || !parent) return null;
-    const selector = "a.ytp-modern-videowall-still, a.ytp-videowall-still";
-    const grid = parent.closest(
-      ".ytp-fullscreen-grid, .ytp-endscreen-content, .ytp-videowall, .ytp-modern-videowall"
-    );
-    const moviePlayer = document.getElementById("movie_player");
-    const directSlots = Array.from(parent.children).filter((child) => child.matches?.(selector));
-    const slots = directSlots.length > 0 ? directSlots : Array.from(parent.querySelectorAll(selector));
-    const mixSlots = slots.filter((slot) => isMixUrl(
-      slot.getAttribute("href") || slot.href || "",
-      window.location.href
-    ));
-    const slotIndex = slots.indexOf(suggestion);
-    const mixSlotIndex = mixSlots.indexOf(suggestion);
-    if (slotIndex === -1) return null;
-    const visibility = withMixBlockingStyleDisabled(() => {
-      const visibleSlots = slots.filter(isVisibleBox);
-      const visibleMixSlots = visibleSlots.filter((slot) => isMixUrl(
-        slot.getAttribute("href") || slot.href || "",
-        window.location.href
-      ));
-      return {
-        visibleSlots,
-        visibleMixSlots,
-        visibleSlotIndex: visibleSlots.indexOf(suggestion),
-        visibleMixSlotIndex: visibleMixSlots.indexOf(suggestion),
-        slotVisible: isVisibleBox(suggestion),
-        containerVisible: isVisibleBox(parent),
-        gridVisible: isVisibleBox(grid || parent)
-      };
-    });
-    return {
-      slot: slotIndex + 1,
-      totalSlots: slots.length,
-      visibleSlot: visibility.visibleSlotIndex === -1 ? 0 : visibility.visibleSlotIndex + 1,
-      totalVisibleSlots: visibility.visibleSlots.length,
-      mixSlot: mixSlotIndex === -1 ? 0 : mixSlotIndex + 1,
-      totalMixSlots: mixSlots.length,
-      visibleMixSlot: visibility.visibleMixSlotIndex === -1 ? 0 : visibility.visibleMixSlotIndex + 1,
-      totalVisibleMixSlots: visibility.visibleMixSlots.length,
-      slotVisible: visibility.slotVisible,
-      containerVisible: visibility.containerVisible,
-      gridVisible: visibility.gridVisible,
-      moviePlayerClasses: getTextSummary(moviePlayer?.className, 300)
-    };
-  }
-
-  // src/features/mix-blocking/content/grid/compaction.js
-  function shouldSoftCollapse(element) {
-    const tagName = element.tagName.toLowerCase();
-    if (window.location.pathname === "/" && tagName === "ytd-rich-item-renderer") {
-      return true;
-    }
-    return isWatchPage() && [
-      "ytd-compact-video-renderer",
-      "ytd-video-renderer",
-      "yt-lockup-view-model",
-      "ytd-compact-radio-renderer"
-    ].includes(tagName);
-  }
-  function isEmptyRichGridSlot(element) {
-    if (element?.tagName.toLowerCase() !== "ytd-rich-item-renderer") return false;
-    const content = element.querySelector(":scope > #content");
-    return Boolean(
-      content && content.children.length === 0 && content.querySelectorAll("a[href], img, yt-img-shadow, ytd-thumbnail").length === 0 && content.textContent.trim() === ""
-    );
-  }
-  function normalizeRoots(value) {
-    return Array.isArray(value) ? value : [value];
-  }
-  function removeEmptyRichGridSlots(rootOrRoots = document) {
-    if (window.location.pathname !== "/") return 0;
-    const slots = /* @__PURE__ */ new Set();
-    normalizeRoots(rootOrRoots).forEach((root) => {
-      if (root?.matches?.("ytd-rich-item-renderer")) slots.add(root);
-      root?.querySelectorAll?.("ytd-rich-item-renderer").forEach((slot) => {
-        slots.add(slot);
-      });
-    });
-    let removed = 0;
-    slots.forEach((slot) => {
-      if (isEmptyRichGridSlot(slot)) {
-        slot.remove();
-        removed++;
-      }
-    });
-    if (removed) console.log("Empty Mix slots removed:", removed);
-    return removed;
-  }
-  function getItemsPerRow(gridContents) {
-    const richItem = gridContents.querySelector("ytd-rich-item-renderer[items-per-row]");
-    const renderer = gridContents.closest("ytd-rich-grid-renderer");
-    const itemValue = richItem && Number.parseInt(richItem.getAttribute("items-per-row"), 10);
-    const cssValue = renderer && Number.parseInt(
-      getComputedStyle(renderer).getPropertyValue("--ytd-rich-grid-items-per-row"),
-      10
-    );
-    return Math.max(1, itemValue || cssValue || 1);
-  }
-  function isSoftBlockedItem(element) {
-    return element.tagName.toLowerCase() === "ytd-rich-item-renderer" && element.getAttribute("data-mix-blocked") === "true";
-  }
-  function isReadyItem(element) {
-    if (element.tagName.toLowerCase() !== "ytd-rich-item-renderer") return true;
-    if (!isVisibleBox(element)) return false;
-    const thumbnail = element.querySelector(
-      "a#thumbnail, ytd-thumbnail, yt-image, yt-img-shadow, img"
-    );
-    const titleLink = element.querySelector(
-      "a#video-title-link, a#video-title, h3 a[href], a[href]"
-    );
-    return Boolean(
-      titleLink && isVisibleBox(titleLink) && (!thumbnail || isVisibleBox(thumbnail))
-    );
-  }
-  function isUnavailableItem(element) {
-    return element.tagName.toLowerCase() === "ytd-rich-item-renderer" && (isSoftBlockedItem(element) || !isReadyItem(element));
-  }
-  function clearOrder(gridContents) {
-    gridContents.querySelectorAll("[data-ymb-grid-order]").forEach((child) => {
-      child.style.removeProperty("order");
-      child.removeAttribute("data-ymb-grid-order");
-    });
-  }
-  function setOrder(element, order) {
-    const value = String(order);
-    if (element.style.getPropertyValue("order") !== value) {
-      element.style.setProperty("order", value);
-    }
-    element.setAttribute("data-ymb-grid-order", "true");
-  }
-  function compactGridContents(gridContents) {
-    if (!gridContents) return;
-    const children = Array.from(gridContents.children);
-    const itemsPerRow = getItemsPerRow(gridContents);
-    const maxCompactedItems = itemsPerRow * 3;
-    const topChildren = [];
-    let topItemCount = 0;
-    for (const child of children) {
-      topChildren.push(child);
-      if (child.tagName.toLowerCase() === "ytd-rich-item-renderer" && !isUnavailableItem(child)) {
-        topItemCount++;
-      }
-      if (topItemCount >= maxCompactedItems) break;
-    }
-    if (!topChildren.some(isUnavailableItem)) {
-      clearOrder(gridContents);
-      return;
-    }
-    let visibleItemCount = 0;
-    const baseOrder = -1e4;
-    const desiredOrders = /* @__PURE__ */ new Map();
-    topChildren.forEach((child) => {
-      const tagName = child.tagName.toLowerCase();
-      if (isUnavailableItem(child)) return;
-      if (tagName === "ytd-rich-item-renderer") {
-        desiredOrders.set(child, baseOrder + visibleItemCount * 2);
-        visibleItemCount++;
-        return;
-      }
-      if (tagName === "ytd-continuation-item-renderer") return;
-      const nextBoundary = Math.max(
-        itemsPerRow,
-        Math.ceil(visibleItemCount / itemsPerRow) * itemsPerRow
-      );
-      desiredOrders.set(child, baseOrder + (nextBoundary * 2 - 1));
-    });
-    gridContents.querySelectorAll("[data-ymb-grid-order]").forEach((child) => {
-      if (!desiredOrders.has(child)) {
-        child.style.removeProperty("order");
-        child.removeAttribute("data-ymb-grid-order");
-      }
-    });
-    desiredOrders.forEach((order, child) => setOrder(child, order));
-  }
-  function compactHomeGrids(rootOrRoots = document) {
-    if (window.location.pathname !== "/") return;
-    const grids = /* @__PURE__ */ new Set();
-    normalizeRoots(rootOrRoots).forEach((root) => {
-      const nearestGrid = root?.closest?.("ytd-rich-grid-renderer #contents");
-      if (nearestGrid) {
-        grids.add(nearestGrid);
-        return;
-      }
-      if (root?.matches?.("ytd-rich-grid-renderer #contents")) grids.add(root);
-      root?.querySelectorAll?.("ytd-rich-grid-renderer #contents").forEach((grid) => grids.add(grid));
-    });
-    grids.forEach(compactGridContents);
-  }
-  function maintainHomeGrids(rootOrRoots = document) {
-    if (window.location.pathname !== "/") return;
-    removeEmptyRichGridSlots(rootOrRoots);
-    compactHomeGrids(rootOrRoots);
-    window.requestAnimationFrame(() => {
-      removeEmptyRichGridSlots(rootOrRoots);
-      compactHomeGrids(rootOrRoots);
-    });
-  }
-
   // src/features/mix-blocking/content/evidence.js
   var TITLE_CARD_LINK_SELECTOR = [
     "a#video-title-link[href]",
@@ -866,7 +653,123 @@
     };
   }
 
+  // src/features/mix-blocking/content/styles.js
+  var STYLE_ID = "youtube-mix-blocker-player-styles";
+  function setEndScreenBlockingStyleEnabled(enabled) {
+    const installed = document.getElementById(STYLE_ID);
+    if (installed) {
+      installed.disabled = !enabled;
+      return;
+    }
+    if (!enabled) return;
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `
+    #movie_player a.ytp-modern-videowall-still[href*="?list=RD"],
+    #movie_player a.ytp-modern-videowall-still[href*="&list=RD"],
+    #movie_player a.ytp-modern-videowall-still[data-mix-blocked="true"],
+    #movie_player a.ytp-videowall-still[href*="?list=RD"],
+    #movie_player a.ytp-videowall-still[href*="&list=RD"],
+    #movie_player a.ytp-videowall-still[data-mix-blocked="true"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  `;
+    document.documentElement.append(style);
+  }
+  function withMixBlockingStyleDisabled(callback) {
+    const style = document.getElementById(STYLE_ID);
+    const wasDisabled = style?.disabled;
+    if (style) style.disabled = true;
+    try {
+      return callback();
+    } finally {
+      if (style) style.disabled = wasDisabled;
+    }
+  }
+
+  // src/features/mix-blocking/content/surface.js
+  function isWatchPage() {
+    return window.location.pathname === "/watch";
+  }
+  function getCurrentSurface() {
+    if (window.location.pathname === "/results") return "search";
+    if (isWatchPage()) return "watchSidebar";
+    return "recommendations";
+  }
+  function findEndScreenSuggestion(element) {
+    return element?.closest(
+      "a.ytp-modern-videowall-still, a.ytp-videowall-still"
+    ) || null;
+  }
+  function isInVideoPreview(element) {
+    return Boolean(element.closest("ytd-video-preview, ytd-video-preview-loader"));
+  }
+  function getLinkSurface(link) {
+    return findEndScreenSuggestion(link) ? "endScreen" : getCurrentSurface();
+  }
+  function hideEndScreenSuggestion(element) {
+    element.hidden = true;
+    element.setAttribute("aria-hidden", "true");
+    element.removeAttribute("href");
+    element.removeAttribute("target");
+    element.style.setProperty("display", "none", "important");
+    element.style.setProperty("visibility", "hidden", "important");
+    element.style.setProperty("pointer-events", "none", "important");
+  }
+  function getEndScreenPositionInfo(link) {
+    const suggestion = findEndScreenSuggestion(link);
+    const parent = suggestion?.parentElement;
+    if (!suggestion || !parent) return null;
+    const selector = "a.ytp-modern-videowall-still, a.ytp-videowall-still";
+    const grid = parent.closest(
+      ".ytp-fullscreen-grid, .ytp-endscreen-content, .ytp-videowall, .ytp-modern-videowall"
+    );
+    const moviePlayer = document.getElementById("movie_player");
+    const directSlots = Array.from(parent.children).filter((child) => child.matches?.(selector));
+    const slots = directSlots.length > 0 ? directSlots : Array.from(parent.querySelectorAll(selector));
+    const mixSlots = slots.filter((slot) => isMixUrl(
+      slot.getAttribute("href") || slot.href || "",
+      window.location.href
+    ));
+    const slotIndex = slots.indexOf(suggestion);
+    const mixSlotIndex = mixSlots.indexOf(suggestion);
+    if (slotIndex === -1) return null;
+    const visibility = withMixBlockingStyleDisabled(() => {
+      const visibleSlots = slots.filter(isVisibleBox);
+      const visibleMixSlots = visibleSlots.filter((slot) => isMixUrl(
+        slot.getAttribute("href") || slot.href || "",
+        window.location.href
+      ));
+      return {
+        visibleSlots,
+        visibleMixSlots,
+        visibleSlotIndex: visibleSlots.indexOf(suggestion),
+        visibleMixSlotIndex: visibleMixSlots.indexOf(suggestion),
+        slotVisible: isVisibleBox(suggestion),
+        containerVisible: isVisibleBox(parent),
+        gridVisible: isVisibleBox(grid || parent)
+      };
+    });
+    return {
+      slot: slotIndex + 1,
+      totalSlots: slots.length,
+      visibleSlot: visibility.visibleSlotIndex === -1 ? 0 : visibility.visibleSlotIndex + 1,
+      totalVisibleSlots: visibility.visibleSlots.length,
+      mixSlot: mixSlotIndex === -1 ? 0 : mixSlotIndex + 1,
+      totalMixSlots: mixSlots.length,
+      visibleMixSlot: visibility.visibleMixSlotIndex === -1 ? 0 : visibility.visibleMixSlotIndex + 1,
+      totalVisibleMixSlots: visibility.visibleMixSlots.length,
+      slotVisible: visibility.slotVisible,
+      containerVisible: visibility.containerVisible,
+      gridVisible: visibility.gridVisible,
+      moviePlayerClasses: getTextSummary(moviePlayer?.className, 300)
+    };
+  }
+
   // src/features/mix-blocking/content/decisionRecord.js
+  var BLOCK_RULE_VERSION = 5;
   function createBlockDecisionRecord(link, surface, target, eligibility = null) {
     const details = getMixUrlDetails(link.href, window.location.href);
     const label = getTextSummary(
@@ -916,7 +819,7 @@
       card,
       decision: {
         rule: "rd-playlist-url",
-        ruleVersion: 3,
+        ruleVersion: BLOCK_RULE_VERSION,
         targetResolution: target.resolution,
         target: getElementIdentity(target.element),
         action: target.action,
@@ -956,7 +859,7 @@
       eligibility,
       decision: target ? {
         rule: "rd-playlist-url",
-        ruleVersion: 3,
+        ruleVersion: BLOCK_RULE_VERSION,
         targetResolution: target.resolution,
         target: getElementIdentity(target.element),
         action: "not-applied"
@@ -992,7 +895,16 @@
     "ytd-thumbnail-overlay-bottom-panel-renderer",
     "ytd-thumbnail-overlay-side-panel-renderer"
   ].join(", ");
+  var EXPLICIT_MIX_SIGNAL_SELECTOR = [
+    ...EXPLICIT_ATTRIBUTE_SELECTORS.map(([, selector]) => selector),
+    SYSTEM_MIX_LABEL_SELECTOR
+  ].join(", ");
   var PRIMARY_ACTION_KINDS = /* @__PURE__ */ new Set(["primary", "title", "thumbnail"]);
+  var COLLECTION_THUMBNAIL_SELECTOR = "yt-collection-thumbnail-view-model, yt-collections-stack, .ytLockupViewModelCollectionStack2";
+  var VIDEO_THUMBNAIL_SIGNALS = [
+    ["thumbnail:single-video", "yt-thumbnail-view-model"],
+    ["thumbnail:video-duration", 'ytd-thumbnail-overlay-time-status-renderer[overlay-style="DEFAULT"]']
+  ];
   function isPreviouslyHandledMix({
     blockedMixKey = "",
     currentMixKey = "",
@@ -1023,54 +935,70 @@
     if (hasExactSystemMixLabel(element)) signals.push("label:system-mix");
     return signals;
   }
+  function collectStandaloneVideoSignals(element, radioLink, primaryLink = getPrimaryCardLink(element)) {
+    if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) return [];
+    const signals = VIDEO_THUMBNAIL_SIGNALS.filter(([, selector]) => matchesOrContains(element, selector)).map(([signal]) => signal);
+    if (primaryLink !== radioLink && primaryLink?.matches?.(TITLE_CARD_LINK_SELECTOR) && isVisibleBox(primaryLink)) {
+      const { videoId, listId } = getMixUrlDetails(primaryLink.href);
+      if (videoId && !listId && videoId === getMixUrlDetails(radioLink.href).videoId) {
+        signals.push("link:standalone-title");
+      }
+    }
+    return signals;
+  }
   function evaluateBlockEligibility({
     directTarget = false,
     explicitSignals = [],
+    standaloneSignals = [],
     linkKind = "secondary",
     triggerVisible = false
   } = {}) {
+    const evidence = { explicitSignals, standaloneSignals, linkKind, triggerVisible };
     if (explicitSignals.length > 0) {
       return {
+        ...evidence,
         eligible: true,
-        reason: "explicit-mix-marker",
-        explicitSignals,
-        linkKind,
-        triggerVisible
+        reason: "explicit-mix-marker"
       };
     }
     if (directTarget) {
       return {
+        ...evidence,
         eligible: true,
-        reason: "direct-rd-target",
-        explicitSignals,
-        linkKind,
-        triggerVisible
+        reason: "direct-rd-target"
+      };
+    }
+    if (standaloneSignals.length > 0) {
+      return {
+        ...evidence,
+        eligible: false,
+        reason: "standalone-video-with-rd-link"
       };
     }
     if (triggerVisible && PRIMARY_ACTION_KINDS.has(linkKind)) {
       return {
+        ...evidence,
         eligible: true,
-        reason: "visible-primary-rd-action",
-        explicitSignals,
-        linkKind,
-        triggerVisible
+        reason: "visible-primary-rd-action"
       };
     }
     return {
+      ...evidence,
       eligible: false,
-      reason: triggerVisible ? "secondary-rd-link-without-mix-marker" : "hidden-rd-link-without-mix-marker",
-      explicitSignals,
-      linkKind,
-      triggerVisible
+      reason: triggerVisible ? "secondary-rd-link-without-mix-marker" : "hidden-rd-link-without-mix-marker"
     };
   }
   function getBlockEligibility(link, targetElement, { assumeTriggerVisible = false } = {}) {
     const primaryLink = getPrimaryCardLink(targetElement);
     const linkKind = getCardLinkKind(link, primaryLink);
-    const triggerVisible = assumeTriggerVisible || Boolean(getElementVisibility(link)?.visible);
+    const triggerVisible = assumeTriggerVisible || isVisibleBox(link);
+    const directTarget = link === targetElement && findEndScreenSuggestion(link) === link;
+    const explicitSignals = collectExplicitMixSignals(targetElement);
+    const standaloneSignals = directTarget || explicitSignals.length > 0 ? [] : collectStandaloneVideoSignals(targetElement, link, primaryLink);
     return evaluateBlockEligibility({
-      directTarget: link === targetElement,
-      explicitSignals: collectExplicitMixSignals(targetElement),
+      directTarget,
+      explicitSignals,
+      standaloneSignals,
       linkKind,
       triggerVisible
     });
@@ -1148,10 +1076,12 @@
   function markRendererBlocked(element, {
     action,
     mixKey,
+    surface,
     triggerLink
   }) {
     rememberOriginalState(element, triggerLink);
     const state = originalStates.get(element);
+    state.surface = surface;
     state.triggerLink = triggerLink;
     element.setAttribute("data-mix-blocked", "true");
     element.setAttribute("data-ymb-block-action", action);
@@ -1247,7 +1177,7 @@
     element.removeAttribute("data-ymb-mix-key");
     originalStates.delete(element);
   }
-  function restoreRecycledBlockedRenderers(roots, baseUrl = window.location.href) {
+  function restoreRecycledBlockedRenderers(roots, baseUrl = window.location.href, rules) {
     const blocked = /* @__PURE__ */ new Set();
     roots.forEach((root) => {
       if (root.matches?.(BLOCKED_SELECTOR)) blocked.add(root);
@@ -1257,7 +1187,8 @@
     });
     let restored = 0;
     blocked.forEach((element) => {
-      if (!shouldRestoreSoftRenderer(element, baseUrl) && !shouldRestoreEndScreenSuggestion(element, baseUrl)) {
+      const surface = originalStates.get(element)?.surface;
+      if (rules?.[surface] !== false && !shouldRestoreSoftRenderer(element, baseUrl) && !shouldRestoreEndScreenSuggestion(element, baseUrl)) {
         return;
       }
       restoreRenderer(element);
@@ -1286,36 +1217,24 @@
       "yt-lockup-view-model, ytd-radio-renderer, ytd-compact-radio-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer"
     );
   }
-  function getResolution(element, heuristic) {
-    if (!element) return "unresolved";
-    if (heuristic) return "heuristic-container";
+  function getResolution(element) {
     if (findEndScreenSuggestion(element)) return "end-screen-suggestion";
     if (element.tagName.toLowerCase() === "ytd-rich-item-renderer") {
       return "home-rich-grid-renderer";
     }
     return "known-youtube-renderer";
   }
-  function getAction(element, surface) {
+  function getAction(surface) {
     if (surface === "endScreen") return "hide-end-screen-suggestion";
-    if (shouldSoftCollapse(element)) return "soft-collapse-renderer";
-    return "remove-renderer";
+    return "soft-collapse-renderer";
   }
-  function resolveRemovalTarget(link, surface, allowHeuristic) {
+  function resolveRemovalTarget(link, surface) {
     const renderer = findRendererContainer(link);
-    if (renderer) {
-      return {
-        element: renderer,
-        resolution: getResolution(renderer, false),
-        action: getAction(renderer, surface)
-      };
-    }
-    if (!allowHeuristic) return null;
-    const heuristic = findHeuristicContainer(link);
-    if (!heuristic) return null;
+    if (!renderer) return null;
     return {
-      element: heuristic,
-      resolution: getResolution(heuristic, true),
-      action: getAction(heuristic, surface)
+      element: renderer,
+      resolution: getResolution(renderer),
+      action: getAction(surface)
     };
   }
   function findPotentialCard(element) {
@@ -1324,10 +1243,10 @@
 
   // src/features/mix-blocking/content/blocking/blocker.js
   var blockedMixKeys = /* @__PURE__ */ new Set();
-  var reportedBlockedElements = /* @__PURE__ */ new WeakSet();
+  var reportedPlacements = /* @__PURE__ */ new WeakMap();
   function resetBlockedMixKeys() {
     blockedMixKeys.clear();
-    reportedBlockedElements = /* @__PURE__ */ new WeakSet();
+    reportedPlacements = /* @__PURE__ */ new WeakMap();
   }
   function reportBlocked(surface, event) {
     sendRuntimeMessage({
@@ -1336,45 +1255,51 @@
       details: event
     });
   }
-  function applyBlock(target, event, surface, mixKey, triggerLink) {
+  function applyBlock(target, surface, mixKey, triggerLink, eligibility) {
     const element = target.element;
+    const statsKey = `${surface}|${mixKey}`;
+    const event = reportedPlacements.get(element) === statsKey ? null : createBlockDecisionRecord(triggerLink, surface, target, eligibility);
     markRendererBlocked(element, {
       action: target.action,
       mixKey,
+      surface,
       triggerLink
     });
-    const statsKey = `${surface}|${mixKey}`;
-    const isNewMix = !blockedMixKeys.has(statsKey);
     if (surface === "endScreen") {
       hideEndScreenSuggestion(element);
-    } else if (shouldSoftCollapse(element)) {
+    } else {
       element.hidden = true;
       element.style.setProperty("display", "none", "important");
-    } else {
-      element.remove();
     }
-    event.result = {
-      applied: true,
-      action: target.action,
-      firstReportForPageKey: isNewMix,
-      duplicatePlacement: !isNewMix
-    };
-    if (isNewMix) blockedMixKeys.add(statsKey);
-    reportedBlockedElements.add(element);
-    reportBlocked(surface, event);
-    console.log(isNewMix ? "Mix removed:" : "Duplicate Mix placement removed:", event);
+    const isNewMix = !blockedMixKeys.has(statsKey);
+    if (event) {
+      event.result = {
+        applied: true,
+        action: target.action,
+        firstReportForPageKey: isNewMix,
+        duplicatePlacement: !isNewMix
+      };
+      blockedMixKeys.add(statsKey);
+      reportedPlacements.set(element, statsKey);
+      reportBlocked(surface, event);
+      console.log(isNewMix ? "Mix removed:" : "Duplicate Mix placement removed:", event);
+    }
     return {
       matched: true,
       removed: true,
       alreadyBlocked: false,
       unresolved: false,
       candidate: null,
-      reported: true,
+      reported: Boolean(event),
       countLifetime: isNewMix
     };
   }
-  function handleMixLink(link, { captureCandidate = true } = {}) {
-    if (!isMixUrl(link.href, window.location.href)) {
+  function handleMixLink(link, {
+    captureCandidate = true,
+    rules = STRICT_BLOCKING_RULES
+  } = {}) {
+    const surface = isMixUrl(link.href, window.location.href) && getLinkSurface(link);
+    if (!surface || !rules[surface] || isInVideoPreview(link)) {
       return {
         matched: false,
         removed: false,
@@ -1383,23 +1308,21 @@
         candidate: null
       };
     }
-    const surface = getLinkSurface(link);
-    const target = resolveRemovalTarget(link, surface, !isWatchPage());
+    const target = resolveRemovalTarget(link, surface);
     const mixKey = getMixKey(link.href, window.location.href);
     if (!target) {
-      const reason = isWatchPage() ? "watch-page-no-renderer" : "no-removal-target";
       return {
         matched: true,
         removed: false,
         alreadyBlocked: false,
         unresolved: true,
-        candidate: captureCandidate ? createUnresolvedCandidate(link, surface, reason) : null,
+        candidate: captureCandidate ? createUnresolvedCandidate(link, surface, "no-known-card") : null,
         candidateDropped: !captureCandidate
       };
     }
     const blockedMixKey = getBlockedRendererMixKey(target.element);
     const rendererMarked = target.element.hasAttribute("data-mix-blocked");
-    const rendererReported = reportedBlockedElements.has(target.element);
+    const rendererReported = reportedPlacements.has(target.element);
     if (isPreviouslyHandledMix({
       blockedMixKey,
       currentMixKey: mixKey,
@@ -1419,27 +1342,23 @@
       assumeTriggerVisible: rendererMarked && Boolean(blockedMixKey) && blockedMixKey === mixKey
     });
     if (!eligibility.eligible) {
+      const standaloneRdLink = eligibility.standaloneSignals.length > 0;
       return {
         matched: true,
         removed: false,
         alreadyBlocked: false,
-        unresolved: true,
-        candidate: captureCandidate ? createUnresolvedCandidate(
+        unresolved: !standaloneRdLink,
+        standaloneRdLink,
+        candidate: captureCandidate && !standaloneRdLink ? createUnresolvedCandidate(
           link,
           surface,
           eligibility.reason,
           { eligibility, target }
         ) : null,
-        candidateDropped: !captureCandidate
+        candidateDropped: !captureCandidate && !standaloneRdLink
       };
     }
-    const event = createBlockDecisionRecord(
-      link,
-      surface,
-      target,
-      eligibility
-    );
-    return applyBlock(target, event, surface, mixKey, link);
+    return applyBlock(target, surface, mixKey, link, eligibility);
   }
 
   // src/features/mix-blocking/core/manualCandidate.js
@@ -1452,7 +1371,7 @@
       score += weight;
       evidence.push(label);
     }
-    add(input.hasMixUrl, 100, "url:list=RD");
+    add(input.hasMixUrl, input.hasStandaloneVideoEvidence ? 0 : 100, "url:list=RD");
     add(input.hasRdMarker, 80, "dom:content-id-RD");
     add(input.hasDataMix, 75, "attribute:data-is-mix");
     add(input.hasMixListType, 75, "attribute:list-type=mix");
@@ -1464,7 +1383,7 @@
     add(input.hasPlaylistMarker, 0, "renderer:playlist-context");
     add(input.hasNonRdPlaylistUrl, 0, "url:list=non-RD-context");
     const hasAuthoritativeSignal = Boolean(
-      input.hasMixUrl || input.hasRdMarker || input.hasDataMix || input.hasMixListType || input.hasRadioRenderer || input.hasMixOverlay || input.hasExactSystemMixLabel
+      input.hasMixUrl && !input.hasStandaloneVideoEvidence || input.hasRdMarker || input.hasDataMix || input.hasMixListType || input.hasRadioRenderer || input.hasMixOverlay || input.hasExactSystemMixLabel
     );
     if (input.hasNonRdPlaylistUrl && !hasAuthoritativeSignal) {
       score = Math.min(score, LIKELY_SCORE - 1);
@@ -1634,9 +1553,9 @@
   function findMatch(card, selector) {
     return card.matches?.(selector) ? card : card.querySelector(selector);
   }
-  function collectMatchedSignals(card, links, systemLabel) {
+  function collectMatchedSignals(card, radioLink, systemLabel) {
     const definitions = [
-      ["url:list=RD", links.find((link) => isMixUrl(link.href, window.location.href))],
+      ["url:list=RD", radioLink],
       ["dom:content-id-RD", findMatch(card, '[class*="content-id-RD"]')],
       ["attribute:data-is-mix", findMatch(card, '[data-is-mix="true"]')],
       ["attribute:list-type=mix", findMatch(card, '[list-type="mix" i]')],
@@ -1648,13 +1567,16 @@
   }
   function analyzeManualCard(card) {
     const links = getCardLinks(card);
+    const radioLink = links.find((link) => isMixUrl(link.href, window.location.href));
+    const standaloneSignals = radioLink && !findEndScreenSuggestion(card) ? collectStandaloneVideoSignals(card, radioLink) : [];
     const cardText = getTextSummary(card.textContent, 1200);
     const accessibleText = getAccessibleText(card);
     const identityText = `${card.tagName || ""} ${card.className || ""}`;
     const systemMixLabel = getSystemMixLabelElement(card);
     const listIds = links.map((link) => getListId(link.href)).filter(Boolean);
     const analysis = analyzeManualCandidate({
-      hasMixUrl: links.some((link) => isMixUrl(link.href, window.location.href)),
+      hasMixUrl: Boolean(radioLink),
+      hasStandaloneVideoEvidence: standaloneSignals.length > 0,
       hasRdMarker: matchesOrContains2(card, '[class*="content-id-RD"]'),
       hasDataMix: matchesOrContains2(card, '[data-is-mix="true"]'),
       hasMixListType: matchesOrContains2(card, '[list-type="mix" i]'),
@@ -1668,7 +1590,8 @@
     });
     return {
       ...analysis,
-      matchedSignals: collectMatchedSignals(card, links, systemMixLabel)
+      evidence: [...analysis.evidence, ...standaloneSignals],
+      matchedSignals: collectMatchedSignals(card, radioLink, systemMixLabel)
     };
   }
 
@@ -1698,6 +1621,7 @@
     const cards = /* @__PURE__ */ new Set();
     const records = [];
     sources.forEach((source) => {
+      if (isInVideoPreview(source)) return;
       const card = findPotentialCard(source) || (source.matches?.(MANUAL_CARD_SELECTOR) ? source : null);
       if (!card || cards.has(card) || card.closest?.('[data-mix-blocked="true"]')) {
         return;
@@ -1892,6 +1816,9 @@
     if (attributeName === "href") {
       return Boolean(target.matches?.("a"));
     }
+    if (attributeName === "overlay-style") {
+      return Boolean(target.matches?.("ytd-thumbnail-overlay-time-status-renderer"));
+    }
     if (["data-is-mix", "list-type"].includes(attributeName)) return true;
     if (["aria-label", "title"].includes(attributeName)) {
       const value = target.getAttribute?.(attributeName) || "";
@@ -1930,52 +1857,132 @@
     };
   }
 
+  // src/features/mix-blocking/content/grid/compaction.js
+  function getItemsPerRow(gridContents) {
+    const richItem = gridContents.querySelector("ytd-rich-item-renderer[items-per-row]");
+    const itemValue = Number.parseInt(richItem?.getAttribute("items-per-row"), 10);
+    if (itemValue > 0) return itemValue;
+    const renderer = gridContents.closest("ytd-rich-grid-renderer");
+    const cssValue = renderer && Number.parseInt(
+      getComputedStyle(renderer).getPropertyValue("--ytd-rich-grid-items-per-row"),
+      10
+    );
+    return Math.max(1, cssValue || 1);
+  }
+  function isReadyRichItem(element) {
+    if (element.getAttribute("data-mix-blocked") === "true") return false;
+    const titleLink = element.querySelector(
+      "a#video-title-link, a#video-title, h3 a[href], a[href]"
+    );
+    if (!titleLink || !isVisibleBox(element) || !isVisibleBox(titleLink)) {
+      return false;
+    }
+    const thumbnail = element.querySelector(
+      "a#thumbnail, ytd-thumbnail, yt-image, yt-img-shadow, img"
+    );
+    return !thumbnail || isVisibleBox(thumbnail);
+  }
+  function clearOrder(gridContents) {
+    gridContents.querySelectorAll("[data-ymb-grid-order]").forEach((child) => {
+      child.style.removeProperty("order");
+      child.removeAttribute("data-ymb-grid-order");
+    });
+  }
+  function clearHomeGridOrder() {
+    clearOrder(document);
+  }
+  function setOrder(element, order) {
+    const value = String(order);
+    if (element.style.getPropertyValue("order") !== value) {
+      element.style.setProperty("order", value);
+    }
+    element.setAttribute("data-ymb-grid-order", "true");
+  }
+  function compactGridContents(gridContents) {
+    if (!gridContents) return;
+    const itemsPerRow = getItemsPerRow(gridContents);
+    const maxCompactedItems = itemsPerRow * 3;
+    const topChildren = [];
+    let readyItemCount = 0;
+    let hasUnavailableItems = false;
+    for (const child of gridContents.children) {
+      if (child.tagName.toLowerCase() === "ytd-rich-item-renderer") {
+        if (!isReadyRichItem(child)) {
+          hasUnavailableItems = true;
+          continue;
+        }
+        readyItemCount++;
+      }
+      topChildren.push(child);
+      if (readyItemCount >= maxCompactedItems) break;
+    }
+    if (!hasUnavailableItems) {
+      clearOrder(gridContents);
+      return;
+    }
+    let visibleItemCount = 0;
+    const baseOrder = -1e4;
+    const desiredOrders = /* @__PURE__ */ new Map();
+    topChildren.forEach((child) => {
+      const tagName = child.tagName.toLowerCase();
+      if (tagName === "ytd-rich-item-renderer") {
+        desiredOrders.set(child, baseOrder + visibleItemCount * 2);
+        visibleItemCount++;
+        return;
+      }
+      if (tagName === "ytd-continuation-item-renderer") return;
+      const nextBoundary = Math.max(
+        itemsPerRow,
+        Math.ceil(visibleItemCount / itemsPerRow) * itemsPerRow
+      );
+      desiredOrders.set(child, baseOrder + (nextBoundary * 2 - 1));
+    });
+    gridContents.querySelectorAll("[data-ymb-grid-order]").forEach((child) => {
+      if (!desiredOrders.has(child)) {
+        child.style.removeProperty("order");
+        child.removeAttribute("data-ymb-grid-order");
+      }
+    });
+    desiredOrders.forEach((order, child) => setOrder(child, order));
+  }
+  function compactHomeGrids(rootOrRoots = document) {
+    if (window.location.pathname !== "/") return;
+    const roots = Array.isArray(rootOrRoots) ? rootOrRoots : [rootOrRoots];
+    const grids = /* @__PURE__ */ new Set();
+    roots.forEach((root) => {
+      const nearestGrid = root?.closest?.("ytd-rich-grid-renderer #contents");
+      if (nearestGrid) {
+        grids.add(nearestGrid);
+        return;
+      }
+      if (root?.matches?.("ytd-rich-grid-renderer #contents")) grids.add(root);
+      root?.querySelectorAll?.("ytd-rich-grid-renderer #contents").forEach((grid) => grids.add(grid));
+    });
+    grids.forEach(compactGridContents);
+  }
+  function maintainHomeGrids(rootOrRoots = document, isEnabled = () => true) {
+    if (window.location.pathname !== "/" || !isEnabled()) return;
+    compactHomeGrids(rootOrRoots);
+    window.requestAnimationFrame(() => {
+      if (isEnabled()) compactHomeGrids(rootOrRoots);
+    });
+  }
+
   // src/features/mix-blocking/content/scanner.js
   function findPotentialUnblockedCandidates(roots, budget) {
-    const selector = [
-      "ytd-radio-renderer",
-      "ytd-compact-radio-renderer",
-      '[data-is-mix="true"]',
-      '[list-type="mix" i]',
-      "yt-collection-thumbnail-view-model",
-      "yt-collections-stack",
-      ".ytLockupViewModelCollectionStack2",
-      '[class*="content-id-RD"]',
-      ".ytp-modern-videowall-still-listlabel-mix",
-      ".ytp-videowall-still-listlabel-mix",
-      "yt-thumbnail-overlay-bottom-panel-renderer",
-      "ytd-thumbnail-overlay-bottom-panel-renderer",
-      "ytd-thumbnail-overlay-side-panel-renderer"
-    ].join(", ");
     const elements = /* @__PURE__ */ new Set();
     const cards = /* @__PURE__ */ new Set();
     const candidates = [];
+    const surface = getCurrentSurface();
     let detected = 0;
-    function getSignalEvidence(element, tagName) {
-      if (tagName.includes("radio-renderer")) return "renderer:radio";
-      if (element.getAttribute("data-is-mix") === "true") {
-        return "attribute:data-is-mix";
-      }
-      if (String(element.getAttribute("list-type") || "").toLowerCase() === "mix") {
-        return "attribute:list-type=mix";
-      }
-      if (Array.from(element.classList || []).some((className) => className.includes("content-id-RD"))) {
-        return "dom:content-id-RD";
-      }
-      if (tagName.includes("collection")) return "renderer:collection";
-      return "label-or-overlay:mix";
-    }
     roots.forEach((root) => {
-      if (root.matches?.(selector)) elements.add(root);
-      root.querySelectorAll(selector).forEach((element) => elements.add(element));
+      if (root.matches?.(EXPLICIT_MIX_SIGNAL_SELECTOR)) elements.add(root);
+      root.querySelectorAll(EXPLICIT_MIX_SIGNAL_SELECTOR).forEach((element) => elements.add(element));
     });
     elements.forEach((element) => {
-      const tagName = element.tagName.toLowerCase();
-      const text = getTextSummary(
-        element.getAttribute("aria-label") || element.getAttribute("title") || element.textContent
-      );
-      const hasSignal = tagName.includes("radio-renderer") || tagName === "yt-collection-thumbnail-view-model" || tagName === "yt-collections-stack" || element.getAttribute("data-is-mix") === "true" || String(element.getAttribute("list-type") || "").toLowerCase() === "mix" || Array.from(element.classList || []).some((className) => className.includes("listlabel-mix") || className.includes("content-id-RD") || className.includes("CollectionStack")) || /\bmix\b/i.test(text);
-      if (!hasSignal) return;
+      if (isInVideoPreview(element)) return;
+      const signals = collectExplicitMixSignals(element);
+      if (signals.length === 0) return;
       const card = findPotentialCard(element);
       if (!card || cards.has(card) || card.closest?.('[data-mix-blocked="true"]')) {
         return;
@@ -2000,17 +2007,14 @@
       const candidate = {
         fingerprint: [
           "potential",
-          getCurrentSurface(),
+          surface,
           primaryUrl,
-          snapshot?.title || text
+          snapshot.title || signals[0]
         ].join(":"),
         outcome: "potential-mix-not-blocked",
         observedAt: (/* @__PURE__ */ new Date()).toISOString(),
-        surface: getCurrentSurface(),
-        evidence: [
-          getSignalEvidence(element, tagName),
-          "url:list=RD-absent"
-        ],
+        surface,
+        evidence: [...signals, "url:list=RD-absent"],
         card: snapshot,
         page: getDiagnosticPage()
       };
@@ -2018,17 +2022,24 @@
     });
     return { candidates, detected };
   }
-  function normalizeRoots2(value) {
+  function normalizeRoots(value) {
     const values = Array.isArray(value) ? value : [value];
     return [...new Set(values)].filter((root) => root?.querySelectorAll && (root === document || root.isConnected !== false));
   }
-  function scanForMixes(rootOrRoots = document, observerHealth = {}) {
-    const roots = normalizeRoots2(rootOrRoots);
+  function scanForMixes(rootOrRoots = document, observerHealth = {}, getRules2 = () => STRICT_BLOCKING_RULES) {
+    const roots = normalizeRoots(rootOrRoots);
     if (roots.length === 0) {
       queueScanDiagnostics({ ...observerHealth, scanPasses: 0 });
       return;
     }
-    const recycledRenderersRestored = restoreRecycledBlockedRenderers(roots);
+    const rules = getRules2();
+    const recycledRenderersRestored = restoreRecycledBlockedRenderers(
+      roots,
+      window.location.href,
+      rules
+    );
+    const surfaceEnabled = rules[getCurrentSurface()];
+    if (!surfaceEnabled && !rules.endScreen) return;
     const candidateBudget = createPassiveCandidateBudget();
     const links = /* @__PURE__ */ new Set();
     roots.forEach((root) => {
@@ -2041,6 +2052,7 @@
       scanPasses: 1,
       linksInspected: links.size,
       rdLinksSeen: 0,
+      standaloneRdLinks: 0,
       blocked: 0,
       alreadyBlocked: 0,
       unresolved: 0,
@@ -2050,10 +2062,12 @@
     };
     links.forEach((link) => {
       const result = handleMixLink(link, {
-        captureCandidate: candidateBudget.hasCapacity()
+        captureCandidate: candidateBudget.hasCapacity(),
+        rules
       });
       if (!result.matched) return;
       summary.rdLinksSeen++;
+      if (result.standaloneRdLink) summary.standaloneRdLinks++;
       if (result.removed) summary.blocked++;
       if (result.alreadyBlocked) summary.alreadyBlocked++;
       if (result.unresolved) summary.unresolved++;
@@ -2062,15 +2076,17 @@
       }
       if (result.candidateDropped) candidateBudget.recordDrop();
     });
-    const potential = findPotentialUnblockedCandidates(roots, candidateBudget);
-    summary.potentialUnblocked = potential.detected;
-    candidates.push(...potential.candidates);
+    if (surfaceEnabled) {
+      const potential = findPotentialUnblockedCandidates(roots, candidateBudget);
+      summary.potentialUnblocked = potential.detected;
+      candidates.push(...potential.candidates);
+    }
     summary.candidateRecordsDropped += candidateBudget.snapshot().dropped;
     queueScanDiagnostics(summary, candidates);
     if (summary.blocked) {
       console.log("Mixes removed in pass:", summary.blocked);
     }
-    maintainHomeGrids(roots);
+    maintainHomeGrids(roots, () => getRules2().recommendations);
   }
 
   // src/features/url-cleaning/content/cleaner.js
@@ -2092,7 +2108,8 @@
       }
     });
   }
-  async function cleanCurrentMixUrl() {
+  async function cleanCurrentMixUrl(shouldClean = () => true) {
+    if (!shouldClean()) return false;
     const originalUrl = window.location.href;
     const cleanedUrl = getCleanMixUrl(originalUrl, originalUrl);
     if (cleanedUrl === originalUrl) return false;
@@ -2103,6 +2120,7 @@
         "current-location",
         "location.replace"
       );
+      if (window.location.href !== originalUrl || !shouldClean()) return false;
       console.log("Mix URL redirected:", cleanedUrl);
       window.location.replace(cleanedUrl);
       return true;
@@ -2235,6 +2253,7 @@
         "data-is-mix",
         "href",
         "list-type",
+        "overlay-style",
         "title"
       ],
       childList: true,
@@ -2403,7 +2422,13 @@
   // src/app/content/index.js
   var lastPageUrl = null;
   var pageObserver = null;
+  var configuredRules;
+  var appliedRules;
+  var pausedUntil = 0;
+  var rulesRequest = 0;
   var navigationScanGate = createNavigationScanGate();
+  var getRules = () => pausedUntil && getActivePauseDeadline(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules;
+  var schedulePauseEnd = createPauseTimer(applyBlockingRules);
   function reportPageChanged(reason, force = false) {
     if (!force && window.location.href === lastPageUrl) {
       return Promise.resolve({ changed: false, generation: 0 });
@@ -2421,37 +2446,68 @@
     const navigationUrl = window.location.href;
     const navigation = await reportPageChanged(reason, force);
     if (!navigation.changed) return;
+    const isCurrentNavigation = () => navigationScanGate.isCurrent(navigation.generation) && navigationUrl === lastPageUrl && navigationUrl === window.location.href;
     try {
       await finishNavigationScan({
-        isCurrentNavigation: () => navigationScanGate.isCurrent(navigation.generation) && navigationUrl === lastPageUrl && navigationUrl === window.location.href,
-        cleanCurrentMixUrl,
+        isCurrentNavigation,
+        cleanCurrentMixUrl: () => cleanCurrentMixUrl(
+          () => getRules().cleanMixLinks && isCurrentNavigation()
+        ),
         resetPending: () => {
           const pendingHealth = pageObserver?.resetPending() || {};
           navigationScanGate.defer(pendingHealth);
           return navigationScanGate.complete(navigation.generation) || {};
         },
-        scanForMixes: (health) => scanForMixes(document, health)
+        scanForMixes: (health) => scanForMixes(document, health, getRules)
       });
     } finally {
       navigationScanGate.complete(navigation.generation);
     }
   }
-  console.log("MixBlocker active", window.location.href);
-  pageObserver = observePageChanges((roots, health) => {
-    if (window.location.href !== lastPageUrl) {
-      onNavigation("dom-url-change");
-      return;
-    }
-    if (navigationScanGate.defer(health)) return;
-    scanForMixes(roots, health);
-  }, {
-    normalizeRoot: normalizeMixScanRoot,
-    isRelevantRoot: isRelevantMixScanRoot
+  function start() {
+    console.log("MixBlocker active", window.location.href);
+    pageObserver = observePageChanges((roots, health) => {
+      if (window.location.href !== lastPageUrl) {
+        onNavigation("dom-url-change");
+        return;
+      }
+      if (navigationScanGate.defer(health)) return;
+      scanForMixes(roots, health, getRules);
+    }, {
+      normalizeRoot: normalizeMixScanRoot,
+      isRelevantRoot: isRelevantMixScanRoot
+    });
+    watchNavigation(onNavigation, (url, method) => getRules().cleanMixLinks ? cleanHistoryUrl(url, method) : url);
+    registerContentRuntimeMessages({
+      onReset: () => onNavigation("counter-reset", true)
+    });
+    onNavigation("initial-load");
+  }
+  function applyBlockingRules() {
+    pausedUntil = getActivePauseDeadline(pausedUntil);
+    schedulePauseEnd(pausedUntil);
+    const previous = appliedRules;
+    const rules = getRules();
+    if (previous && sameBlockingRules(previous, rules)) return;
+    appliedRules = rules;
+    setEndScreenBlockingStyleEnabled(rules.endScreen);
+    if (!previous) return start();
+    if (!rules.recommendations) clearHomeGridOrder();
+    if (!navigationScanGate.defer()) scanForMixes(document, {}, getRules);
+  }
+  async function refreshRules() {
+    const revision = ++rulesRequest;
+    const response = await chrome.runtime.sendMessage({ type: "get-blocking-rules" }).catch(() => null);
+    if (revision !== rulesRequest || !response?.ok && configuredRules) return;
+    configuredRules = normalizeBlockingRules(response?.rules);
+    pausedUntil = response?.pausedUntil;
+    applyBlockingRules();
+  }
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (blockingSettingsChanged(changes, area)) refreshRules();
   });
-  watchNavigation(onNavigation, cleanHistoryUrl);
-  installMixBlockingStyles();
-  registerContentRuntimeMessages({
-    onReset: () => onNavigation("counter-reset", true)
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && pausedUntil) applyBlockingRules();
   });
-  onNavigation("initial-load");
+  refreshRules();
 })();

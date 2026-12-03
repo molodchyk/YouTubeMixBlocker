@@ -2,7 +2,20 @@
 
 ## Unreleased
 
-Next Chrome release: 1.5.4.
+- Adds a 15-minute pause with early resume. Hidden Mix cards return in open tabs during the pause. A settings lock cancels the pause and prevents a new one.
+- Adds Open video for hidden cards with an identifiable video. The link opens that video in a new tab without starting its Mix.
+- Adds a Blocking settings page. Strict defaults hide Mix cards on all supported surfaces and clean Mix links. Each rule can also be set independently.
+- Adds an optional settings lock for force-installed Chrome copies and a JSON policy export for managed deployments.
+- Restores hidden Mix cards when their surface is disabled and prevents a pending Mix redirect from overriding a newer navigation.
+- Keeps Home feed placeholders attached while recommendations load and reduces repeated layout checks when filling the early rows.
+- Reworks the popup around current-page results, with a video-link cleanup indicator, compact lifetime counters, and collapsible settings.
+- Makes missed-Mix capture easier to find and offers Gmail and Outlook web drafts alongside the local page log.
+- Keeps standalone video recommendations visible when YouTube attaches a radio playlist to their links.
+- Limits blocking to known recommendation cards and end-screen suggestions so a single link cannot remove its surrounding search section.
+- Preserves YouTube's inline video preview and counts only the actual Mix recommendation.
+- Requires an explicit Mix marker before passively reporting a card without an RD URL as a possible missed Mix. Ordinary playlists remain available in manual capture as context.
+
+## Version 1.5.4
 
 - Adds schema-v2, local-only page diagnostics with exact build/session context, pre-removal card evidence, decision/action records, URL-cleaning events, scan health, and communication health.
 - Adds per-item possible-false-positive markers with protected target evidence, active bounded capture of up to 20 visible cards for missed-Mix reports, URL/session freshness checks, placement-stable duplicate fingerprints, truthful retry states, and voluntary bounded page-log clipboard export.

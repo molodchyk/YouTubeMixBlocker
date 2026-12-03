@@ -3,6 +3,11 @@
 
 import { createKeyedQueue } from "../../shared/async/keyedQueue.js";
 import {
+  getBlockingSettings,
+  setBlockingPaused,
+  updateBlockingSettings
+} from "../../features/blocking-settings/background/runtime.js";
+import {
   addBlockedEvent,
   addScan,
   addUrlCleanEvent,
@@ -27,6 +32,7 @@ import {
 } from "./liveUpdates.js";
 import {
   hasReasonableMessageSize,
+  isAllowedBlockingOptionsSender,
   isAllowedContentSender,
   isAllowedExtensionPageSender,
   isPlainObject,
@@ -85,6 +91,36 @@ async function getPopupState(tabId, waitForQueue = true) {
 
 function broadcast(tabId) {
   return broadcastLiveState(tabId, getPopupState);
+}
+
+function handleBlockingSettingsMessage(message, sender) {
+  if (message.type === "get-blocking-rules" && isAllowedContentSender(sender)) {
+    return getBlockingSettings().then(({ rules, pausedUntil }) => ({ ok: true, rules, pausedUntil }));
+  }
+
+  if (message.type === "get-blocking-settings" && (
+    isAllowedBlockingOptionsSender(sender) || isAllowedExtensionPageSender(sender)
+  )) {
+    return getBlockingSettings().then(blockingSettings => ({ ok: true, blockingSettings }));
+  }
+
+  if (
+    message.type === "set-blocking-paused" &&
+    isAllowedExtensionPageSender(sender) &&
+    typeof message.paused === "boolean"
+  ) {
+    return setBlockingPaused(message.paused);
+  }
+
+  if (
+    message.type === "update-blocking-settings" &&
+    isAllowedBlockingOptionsSender(sender) &&
+    isPlainObject(message.patch)
+  ) {
+    return updateBlockingSettings(message.patch);
+  }
+
+  return null;
 }
 
 function handleContentMessage(message, sender) {
@@ -234,7 +270,8 @@ export function registerMessageRouter() {
       return false;
     }
 
-    const operation = handleContentMessage(message, sender) ||
+    const operation = handleBlockingSettingsMessage(message, sender) ||
+      handleContentMessage(message, sender) ||
       handleExtensionMessage(message, sender);
 
     Promise.resolve(operation)

@@ -3,7 +3,8 @@
 
 import {
   getEventTitle,
-  getEventVideoIds,
+  getStandaloneVideoUrl,
+  hasCleanedWatchLink,
   isEventMarked
 } from "./model.js";
 
@@ -27,22 +28,11 @@ function getPositionText(position, getMessage) {
 }
 
 function getEventMeta(event, getMessage) {
-  const parts = [];
   const position = getPositionText(
     event.position || event.card?.position,
     getMessage
   );
-  const videoIds = getEventVideoIds(event);
-
-  if (event.listId) parts.push(event.listId);
-  if (videoIds.length) parts.push(videoIds.join(", "));
-  parts.push(getSurfaceLabel(event.surface, getMessage));
-  if (position) parts.push(position);
-  if (event.decision?.targetResolution) {
-    parts.push(event.decision.targetResolution);
-  }
-
-  return parts.filter(Boolean).join(" · ");
+  return [getSurfaceLabel(event.surface, getMessage), position].filter(Boolean).join(" · ");
 }
 
 function renderSurfaceBreakdown(bySurface, elements, getMessage, formatNumber) {
@@ -71,7 +61,7 @@ function renderSurfaceBreakdown(bySurface, elements, getMessage, formatNumber) {
 
 function createIssueButton(event, marked, getMessage, onIssue) {
   const button = document.createElement("button");
-  button.className = "page-item-report secondary-button";
+  button.className = "page-item-report";
   button.type = "button";
   button.disabled = marked;
   button.textContent = marked
@@ -95,6 +85,7 @@ function renderBlockedEvents(events, userIssues, elements, getMessage, onIssue) 
     const listItem = document.createElement("li");
     const title = document.createElement("span");
     const meta = document.createElement("span");
+    const actions = document.createElement("div");
 
     title.className = "page-item-title";
     title.textContent = getEventTitle(event);
@@ -107,12 +98,24 @@ function renderBlockedEvents(events, userIssues, elements, getMessage, onIssue) 
       listItem.append(meta);
     }
 
-    listItem.append(createIssueButton(
+    actions.className = "page-item-actions";
+    const videoUrl = getStandaloneVideoUrl(event);
+    if (videoUrl) {
+      const link = document.createElement("a");
+      link.className = "page-item-open";
+      link.href = videoUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = getMessage("popupOpenVideo");
+      actions.append(link);
+    }
+    actions.append(createIssueButton(
       event,
       isEventMarked(userIssues, event.eventId),
       getMessage,
       onIssue
     ));
+    listItem.append(actions);
     elements.currentPageItems.append(listItem);
   });
 }
@@ -124,15 +127,18 @@ function renderManualCaptureStatus(
   isCapturePending,
   captureMessageKey
 ) {
+  const issue = userIssues.find(item => item.type === "missed-visible-mix");
+  const capture = issue?.capture;
+  const captureReady = capture?.status === "captured";
+  elements.pageLog.toggleAttribute("data-capture-ready", captureReady);
+  elements.reportMissedMix.classList.toggle("hidden", captureReady);
+
   if (isCapturePending) {
     elements.manualCaptureStatus.textContent = getMessage(
       "popupCapturingEvidence"
     );
     elements.manualCaptureStatus.classList.remove("hidden");
     elements.reportMissedMix.disabled = true;
-    elements.reportMissedMix.textContent = getMessage(
-      "popupCapturingEvidence"
-    );
     return;
   }
 
@@ -140,15 +146,12 @@ function renderManualCaptureStatus(
     elements.manualCaptureStatus.textContent = getMessage(captureMessageKey);
     elements.manualCaptureStatus.classList.remove("hidden");
     elements.reportMissedMix.disabled = false;
-    elements.reportMissedMix.textContent = getMessage("popupMarkMissed");
     return;
   }
 
-  const issue = userIssues.find(item => item.type === "missed-visible-mix");
-  const capture = issue?.capture;
   let message = "";
 
-  if (capture?.status === "captured") {
+  if (captureReady) {
     message = Number(capture.summary?.likelyCandidates) > 0
       ? getMessage("popupEvidenceCaptured")
       : getMessage("popupContextCaptured");
@@ -162,10 +165,7 @@ function renderManualCaptureStatus(
 
   elements.manualCaptureStatus.textContent = message;
   elements.manualCaptureStatus.classList.toggle("hidden", !message);
-  elements.reportMissedMix.disabled = capture?.status === "captured";
-  elements.reportMissedMix.textContent = capture?.status === "captured"
-    ? getMessage("popupIssueCaptured")
-    : getMessage("popupMarkMissed");
+  elements.reportMissedMix.disabled = captureReady;
 }
 
 export function renderDiagnosticsPanel(
@@ -191,6 +191,11 @@ export function renderDiagnosticsPanel(
   elements.pageBlockedPlacements.textContent = formatNumber(
     state.currentPageBlockedPlacements
   );
+  elements.pageUniqueLists.classList.toggle(
+    "hidden",
+    !(state.currentPageBlockedPlacements > state.currentPageBlocked)
+  );
+  elements.cleanedWatchLink.classList.toggle("hidden", !hasCleanedWatchLink(state));
   elements.currentPageEmpty.classList.toggle("hidden", events.length > 0);
   elements.currentPageItems.classList.toggle("hidden", events.length === 0);
   renderSurfaceBreakdown(bySurface, elements, getMessage, formatNumber);

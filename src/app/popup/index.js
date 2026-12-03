@@ -10,25 +10,33 @@ import {
   sendPopupMessage
 } from "../../platform/chrome/popup.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
+import { connectBlockingSettingsShortcut } from "../../features/blocking-settings/popup/shortcut.js";
 import { renderDiagnosticsPanel } from "../../features/diagnostics/popup/index.js";
 import {
   renderStatsPanel
 } from "../../features/stats/popup/index.js";
 import { getPopupElements } from "./elements.js";
 import { createDiagnosticActions } from "./diagnosticActions.js";
-import { applyTheme, formatNumber } from "./view.js";
+import { applyTheme, formatNumber, renderPopupStatus } from "./view.js";
 
 const elements = getPopupElements();
 let activeTab = null;
 let activeTabId = null;
 let latestState = {};
+let pausedUntil = 0;
+let statsUnavailable = false;
+
+function renderStatus() {
+  const active = isSupportedYouTubeTab(activeTab) &&
+    Boolean(latestState.diagnosticContext?.session?.id);
+  renderPopupStatus(elements, { active, pausedUntil, statsUnavailable }, getMessage);
+}
 
 function render(state) {
   latestState = state || {};
-  elements.currentPagePanel.classList.toggle(
-    "hidden",
-    !isSupportedYouTubeTab(activeTab)
-  );
+  statsUnavailable = false;
+  elements.currentPagePanel.classList.toggle("hidden", !isSupportedYouTubeTab(activeTab));
+  renderStatus();
 
   renderStatsPanel(latestState, elements, formatNumber, applyTheme);
   renderDiagnosticsPanel(latestState, elements, {
@@ -50,6 +58,11 @@ const diagnosticActions = createDiagnosticActions({
   render
 });
 
+function showStatsUnavailable() {
+  statsUnavailable = true;
+  renderStatus();
+}
+
 async function refresh() {
   activeTab = await getActiveTab();
   activeTabId = activeTab?.id || null;
@@ -61,10 +74,7 @@ async function refresh() {
   });
 
   if (!state?.ok) {
-    elements.status.textContent = getMessage(
-      "popupStatsUnavailable",
-      "Stats unavailable"
-    );
+    showStatsUnavailable();
     return;
   }
 
@@ -117,4 +127,22 @@ elements.resetCounters.addEventListener("click", async () => {
 });
 
 localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
-refresh();
+connectBlockingSettingsShortcut({
+  button: document.getElementById("openBlockingSettings"),
+  mode: document.getElementById("blockingMode"),
+  pauseButton: document.getElementById("pauseBlocking"),
+  pauseError: document.getElementById("pauseError"),
+  onPauseChanged: deadline => {
+    pausedUntil = deadline;
+    renderStatus();
+  }
+});
+const feedbackAddress = elements.feedbackAddress.textContent;
+const feedbackSubject = encodeURIComponent("YouTube Mix Blocker feedback");
+const feedbackPrompt = encodeURIComponent(getMessage("popupFeedbackEmailBody"));
+const feedbackDraft = encodeURIComponent(
+  `mailto:${feedbackAddress}?subject=${feedbackSubject}&body=${feedbackPrompt}`
+);
+elements.feedbackGmail.href = `https://mail.google.com/mail/?extsrc=mailto&url=${feedbackDraft}`;
+elements.feedbackOutlook.href = `https://outlook.office.com/mail/deeplink/compose?mailtouri=${feedbackDraft}`;
+refresh().catch(showStatsUnavailable);

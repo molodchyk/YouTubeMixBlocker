@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
-import { shouldSoftCollapse } from "./grid/compaction.js";
 import { findEndScreenSuggestion } from "./surface.js";
 
 function findHeuristicContainer(link) {
@@ -35,9 +34,7 @@ export function findRendererContainer(element) {
   );
 }
 
-function getResolution(element, heuristic) {
-  if (!element) return "unresolved";
-  if (heuristic) return "heuristic-container";
+function getResolution(element) {
   if (findEndScreenSuggestion(element)) return "end-screen-suggestion";
   if (element.tagName.toLowerCase() === "ytd-rich-item-renderer") {
     return "home-rich-grid-renderer";
@@ -46,33 +43,19 @@ function getResolution(element, heuristic) {
   return "known-youtube-renderer";
 }
 
-function getAction(element, surface) {
+function getAction(surface) {
   if (surface === "endScreen") return "hide-end-screen-suggestion";
-  if (shouldSoftCollapse(element)) return "soft-collapse-renderer";
-
-  return "remove-renderer";
+  return "soft-collapse-renderer";
 }
 
-export function resolveRemovalTarget(link, surface, allowHeuristic) {
+export function resolveRemovalTarget(link, surface) {
   const renderer = findRendererContainer(link);
-
-  if (renderer) {
-    return {
-      element: renderer,
-      resolution: getResolution(renderer, false),
-      action: getAction(renderer, surface)
-    };
-  }
-
-  if (!allowHeuristic) return null;
-
-  const heuristic = findHeuristicContainer(link);
-  if (!heuristic) return null;
+  if (!renderer) return null;
 
   return {
-    element: heuristic,
-    resolution: getResolution(heuristic, true),
-    action: getAction(heuristic, surface)
+    element: renderer,
+    resolution: getResolution(renderer),
+    action: getAction(surface)
   };
 }
 

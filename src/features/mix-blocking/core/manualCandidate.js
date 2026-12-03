@@ -13,7 +13,7 @@ export function analyzeManualCandidate(input = {}) {
     evidence.push(label);
   }
 
-  add(input.hasMixUrl, 100, "url:list=RD");
+  add(input.hasMixUrl, input.hasStandaloneVideoEvidence ? 0 : 100, "url:list=RD");
   add(input.hasRdMarker, 80, "dom:content-id-RD");
   add(input.hasDataMix, 75, "attribute:data-is-mix");
   add(input.hasMixListType, 75, "attribute:list-type=mix");
@@ -26,7 +26,7 @@ export function analyzeManualCandidate(input = {}) {
   add(input.hasNonRdPlaylistUrl, 0, "url:list=non-RD-context");
 
   const hasAuthoritativeSignal = Boolean(
-    input.hasMixUrl ||
+    (input.hasMixUrl && !input.hasStandaloneVideoEvidence) ||
     input.hasRdMarker ||
     input.hasDataMix ||
     input.hasMixListType ||

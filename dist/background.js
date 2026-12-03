@@ -593,6 +593,7 @@ function createDefaultPageDiagnostics() {
       scanPasses: 0,
       linksInspected: 0,
       rdLinksSeen: 0,
+      standaloneRdLinks: 0,
       blocked: 0,
       alreadyBlocked: 0,
       unresolved: 0,
@@ -778,6 +779,7 @@ function recordScan(details, summary, candidates) {
     "scanPasses",
     "linksInspected",
     "rdLinksSeen",
+    "standaloneRdLinks",
     "blocked",
     "alreadyBlocked",
     "unresolved",
@@ -1308,6 +1310,151 @@ async function captureMissedMixIssue(tabId, request, dependencies = {}) {
   };
 }
 
+// src/features/blocking-settings/core/model.js
+var BLOCKING_PREFERENCES_KEY = "blockingPreferences";
+var STRICT_BLOCKING_RULES = Object.freeze({
+  recommendations: true,
+  search: true,
+  watchSidebar: true,
+  endScreen: true,
+  cleanMixLinks: true
+});
+var PAUSED_BLOCKING_RULES = Object.freeze(
+  Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
+);
+function readBlockingRulePatch(value) {
+  const patch = {};
+  for (const key of Object.keys(STRICT_BLOCKING_RULES)) {
+    if (typeof value?.[key] === "boolean") patch[key] = value[key];
+  }
+  return patch;
+}
+function normalizeBlockingRules(value) {
+  return { ...STRICT_BLOCKING_RULES, ...readBlockingRulePatch(value) };
+}
+function sameBlockingRules(first, second) {
+  return Object.keys(STRICT_BLOCKING_RULES).every((key) => first[key] === second[key]);
+}
+
+// src/features/blocking-settings/core/pause.js
+var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
+function getActivePauseDeadline(value, now = Date.now()) {
+  return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
+}
+
+// src/platform/chrome/managedSettings.js
+async function getForceInstalledState() {
+  const info = await chrome.management.getSelf();
+  return info.installType === "admin" && info.mayDisable === false;
+}
+function getManagedBlockingPolicy() {
+  return chrome.storage.managed.get(["lockBlockingSettings", "blockingRules"]);
+}
+
+// src/shared/async/keyedQueue.js
+function createKeyedQueue() {
+  const queues = /* @__PURE__ */ new Map();
+  function run(key, task) {
+    const previous = queues.get(key) || Promise.resolve();
+    const next = previous.catch(() => {
+    }).then(task);
+    queues.set(key, next);
+    const cleanUp = () => {
+      if (queues.get(key) === next) queues.delete(key);
+    };
+    next.then(cleanUp, cleanUp);
+    return next;
+  }
+  function wait(key) {
+    return queues.get(key)?.catch(() => {
+    }) || Promise.resolve();
+  }
+  function waitAll() {
+    return Promise.all(
+      Array.from(queues.values(), (operation) => operation.catch(() => {
+      }))
+    );
+  }
+  return { run, wait, waitAll };
+}
+
+// src/features/blocking-settings/background/runtime.js
+var queue = createKeyedQueue();
+function savePreferences(preferences) {
+  return chrome.storage.local.set({ [BLOCKING_PREFERENCES_KEY]: preferences });
+}
+async function readState() {
+  const [stored, forceInstalled] = await Promise.all([
+    chrome.storage.local.get(BLOCKING_PREFERENCES_KEY),
+    getForceInstalledState()
+  ]);
+  const managed = forceInstalled ? await getManagedBlockingPolicy() : {};
+  const original = stored[BLOCKING_PREFERENCES_KEY];
+  const preferences = {
+    rules: normalizeBlockingRules(original?.rules),
+    lockOnForceInstall: original?.lockOnForceInstall === true
+  };
+  if (forceInstalled && preferences.lockOnForceInstall && managed.lockBlockingSettings !== false) {
+    preferences.frozenRules = normalizeBlockingRules(original?.frozenRules || preferences.rules);
+  }
+  if (!preferences.frozenRules && managed.lockBlockingSettings !== true) {
+    const deadline = getActivePauseDeadline(original?.pausedUntil);
+    if (deadline) preferences.pausedUntil = deadline;
+  }
+  if (Boolean(original?.frozenRules) !== Boolean(preferences.frozenRules) || original?.pausedUntil !== preferences.pausedUntil) {
+    await savePreferences(preferences);
+  }
+  return { preferences, forceInstalled, managed };
+}
+function effectiveSettings({ preferences, forceInstalled, managed }) {
+  const policyLock = managed.lockBlockingSettings === true;
+  return {
+    rules: policyLock ? normalizeBlockingRules(managed.blockingRules) : preferences.frozenRules || preferences.rules,
+    forceInstalled,
+    lockOnForceInstall: preferences.lockOnForceInstall,
+    lockSource: policyLock ? "policy" : preferences.frozenRules ? "prepared" : null,
+    pausedUntil: preferences.pausedUntil || 0
+  };
+}
+function getBlockingSettings() {
+  return queue.run(BLOCKING_PREFERENCES_KEY, async () => effectiveSettings(await readState()));
+}
+function updateBlockingSettings(patch) {
+  return queue.run(BLOCKING_PREFERENCES_KEY, async () => {
+    const state = await readState();
+    const settings = effectiveSettings(state);
+    const changesLock = typeof patch?.lockOnForceInstall === "boolean";
+    if (settings.lockSource || state.forceInstalled && changesLock) {
+      return { ok: false, blockingSettings: settings };
+    }
+    const next = {
+      ...state.preferences,
+      rules: { ...settings.rules, ...readBlockingRulePatch(patch?.rules) },
+      lockOnForceInstall: changesLock ? patch.lockOnForceInstall : settings.lockOnForceInstall
+    };
+    if (next.lockOnForceInstall !== settings.lockOnForceInstall || !sameBlockingRules(next.rules, settings.rules)) {
+      await savePreferences(next);
+    }
+    return {
+      ok: true,
+      blockingSettings: effectiveSettings({ ...state, preferences: next })
+    };
+  });
+}
+function setBlockingPaused(paused) {
+  return queue.run(BLOCKING_PREFERENCES_KEY, async () => {
+    const state = await readState();
+    const settings = effectiveSettings(state);
+    if (settings.lockSource) return { ok: false, blockingSettings: settings };
+    if (Boolean(settings.pausedUntil) !== paused) {
+      if (paused) state.preferences.pausedUntil = Date.now() + BLOCKING_PAUSE_DURATION;
+      else delete state.preferences.pausedUntil;
+      await savePreferences(state.preferences);
+    }
+    return { ok: true, blockingSettings: effectiveSettings(state) };
+  });
+}
+
 // src/features/stats/core/model.js
 var DEFAULT_STATS = {
   totalBlocked: 0,
@@ -1434,33 +1581,6 @@ async function configureUninstallFeedback() {
   await chrome.runtime.setUninstallURL(url.toString());
 }
 
-// src/shared/async/keyedQueue.js
-function createKeyedQueue() {
-  const queues = /* @__PURE__ */ new Map();
-  function run(key, task) {
-    const previous = queues.get(key) || Promise.resolve();
-    const next = previous.catch(() => {
-    }).then(task);
-    queues.set(key, next);
-    const cleanUp = () => {
-      if (queues.get(key) === next) queues.delete(key);
-    };
-    next.then(cleanUp, cleanUp);
-    return next;
-  }
-  function wait(key) {
-    return queues.get(key)?.catch(() => {
-    }) || Promise.resolve();
-  }
-  function waitAll() {
-    return Promise.all(
-      Array.from(queues.values(), (operation) => operation.catch(() => {
-      }))
-    );
-  }
-  return { run, wait, waitAll };
-}
-
 // src/app/background/messageValidation.js
 var surfaces = /* @__PURE__ */ new Set([
   "recommendations",
@@ -1491,14 +1611,20 @@ function isAllowedContentSender(sender) {
     return false;
   }
 }
-function isAllowedExtensionPageSender(sender) {
-  if (sender.id !== chrome.runtime.id || sender.tab) return false;
+function getOwnExtensionDocument(sender) {
+  if (sender.id !== chrome.runtime.id) return null;
   try {
     const url = new URL(sender.documentUrl || sender.url || "");
-    return url.protocol === "chrome-extension:" && url.hostname === chrome.runtime.id;
+    return url.protocol === "chrome-extension:" && url.hostname === chrome.runtime.id ? url : null;
   } catch (_error) {
-    return false;
+    return null;
   }
+}
+function isAllowedExtensionPageSender(sender) {
+  return !sender.tab && Boolean(getOwnExtensionDocument(sender));
+}
+function isAllowedBlockingOptionsSender(sender) {
+  return (sender.frameId ?? 0) === 0 && getOwnExtensionDocument(sender)?.pathname === "/options/options.html";
 }
 function hasMessageIdentity(message) {
   return typeof message.messageId === "string" && message.messageId.length > 0 && message.messageId.length <= 120;
@@ -1631,6 +1757,21 @@ async function getPopupState(tabId, waitForQueue = true) {
 function broadcast(tabId) {
   return broadcastLiveState(tabId, getPopupState);
 }
+function handleBlockingSettingsMessage(message, sender) {
+  if (message.type === "get-blocking-rules" && isAllowedContentSender(sender)) {
+    return getBlockingSettings().then(({ rules, pausedUntil }) => ({ ok: true, rules, pausedUntil }));
+  }
+  if (message.type === "get-blocking-settings" && (isAllowedBlockingOptionsSender(sender) || isAllowedExtensionPageSender(sender))) {
+    return getBlockingSettings().then((blockingSettings) => ({ ok: true, blockingSettings }));
+  }
+  if (message.type === "set-blocking-paused" && isAllowedExtensionPageSender(sender) && typeof message.paused === "boolean") {
+    return setBlockingPaused(message.paused);
+  }
+  if (message.type === "update-blocking-settings" && isAllowedBlockingOptionsSender(sender) && isPlainObject(message.patch)) {
+    return updateBlockingSettings(message.patch);
+  }
+  return null;
+}
 function handleContentMessage(message, sender) {
   if (!isAllowedContentSender(sender) || !isValidContentMessage(message)) {
     return null;
@@ -1748,7 +1889,7 @@ function registerMessageRouter() {
     if (!isPlainObject(message) || typeof message.type !== "string" || !hasReasonableMessageSize(message)) {
       return false;
     }
-    const operation = handleContentMessage(message, sender) || handleExtensionMessage(message, sender);
+    const operation = handleBlockingSettingsMessage(message, sender) || handleContentMessage(message, sender) || handleExtensionMessage(message, sender);
     Promise.resolve(operation).then((response) => sendResponse(response || { ok: false })).catch((error) => sendResponse({
       ok: false,
       error: String(error?.message || error).slice(0, 300)
@@ -1758,10 +1899,14 @@ function registerMessageRouter() {
 }
 
 // src/app/background/index.js
-configureUninstallFeedback().catch(() => {
-});
+if (true) {
+  configureUninstallFeedback().catch(() => {
+  });
+}
 registerMessageRouter();
 chrome.runtime.onInstalled.addListener(() => {
+  getBlockingSettings().catch(() => {
+  });
   initializeStoredState().catch(() => {
   });
 });

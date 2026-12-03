@@ -140,6 +140,7 @@ export function recordScan(details, summary, candidates) {
     "scanPasses",
     "linksInspected",
     "rdLinksSeen",
+    "standaloneRdLinks",
     "blocked",
     "alreadyBlocked",
     "unresolved",

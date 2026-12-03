@@ -7,6 +7,7 @@ import {
   isRelevantMixScanRoot,
   normalizeMixScanRoot
 } from "./scanRoots.js";
+import { handleMixLink } from "./blocking/blocker.js";
 
 function createElement({
   matches = [],
@@ -102,5 +103,36 @@ test("keeps href-removal mutations relevant for renderer restoration", () => {
       mutationType: "attributes",
       attributeName: "href"
     }), true);
+  });
+});
+
+test("rechecks a renderer when its video-duration overlay changes", () => {
+  withDomGlobals(() => {
+    const renderer = createElement({ matches: ["data-mix-blocked"] });
+    const overlay = createElement({
+      matches: ["ytd-thumbnail-overlay-time-status-renderer"]
+    });
+    assert.equal(isRelevantMixScanRoot(renderer, {
+      target: overlay,
+      attributeName: "overlay-style"
+    }), true);
+  });
+});
+
+test("leaves a search section containing an unknown radio link intact", () => {
+  withDomGlobals(() => {
+    window.location.pathname = "/results";
+    const link = createElement({ matches: ["a#thumbnail"] });
+    const section = createElement({ descendantMatches: ["img"] });
+    section.tagName = "SECTION";
+    section.querySelectorAll = () => [link, {}];
+    section.parentElement = document.body;
+    link.href = "https://www.youtube.com/watch?v=unknown&list=RDunknown";
+    link.parentElement = section;
+
+    const result = handleMixLink(link, { captureCandidate: false });
+    assert.equal(result.matched, true);
+    assert.equal(result.removed, false);
+    assert.equal(result.unresolved, true);
   });
 });

@@ -15,8 +15,8 @@ function sendPopupMessage(message) {
 function getManifest() {
   return chrome.runtime.getManifest();
 }
-function getMessage(key, fallback = "") {
-  return chrome.i18n.getMessage(key) || fallback || key;
+function getMessage(key, fallback = "", substitutions) {
+  return chrome.i18n.getMessage(key, substitutions) || fallback || key;
 }
 function getUiLanguage() {
   return chrome.i18n.getUILanguage?.() || "en";
@@ -56,6 +56,93 @@ function localizeDocument({ getMessage: getMessage2, uiLanguage }) {
     const message = getMessage2(element.dataset.i18nAriaLabel);
     if (message) element.setAttribute("aria-label", message);
   });
+}
+
+// src/features/blocking-settings/core/model.js
+var BLOCKING_PREFERENCES_KEY = "blockingPreferences";
+var STRICT_BLOCKING_RULES = Object.freeze({
+  recommendations: true,
+  search: true,
+  watchSidebar: true,
+  endScreen: true,
+  cleanMixLinks: true
+});
+var PAUSED_BLOCKING_RULES = Object.freeze(
+  Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
+);
+function sameBlockingRules(first, second) {
+  return Object.keys(STRICT_BLOCKING_RULES).every((key) => first[key] === second[key]);
+}
+function blockingSettingsChanged(changes, area) {
+  return area === "local" && Object.hasOwn(changes, BLOCKING_PREFERENCES_KEY) || area === "managed" && (Object.hasOwn(changes, "blockingRules") || Object.hasOwn(changes, "lockBlockingSettings"));
+}
+
+// src/features/blocking-settings/core/pause.js
+var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
+function getActivePauseDeadline(value, now = Date.now()) {
+  return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
+}
+function createPauseTimer(onEnd) {
+  let timer;
+  return (deadline) => {
+    clearTimeout(timer);
+    const now = Date.now();
+    const activeDeadline = getActivePauseDeadline(deadline, now);
+    if (activeDeadline) timer = setTimeout(onEnd, activeDeadline - now);
+  };
+}
+
+// src/features/blocking-settings/popup/shortcut.js
+function connectBlockingSettingsShortcut({
+  button,
+  mode,
+  pauseButton,
+  pauseError,
+  onPauseChanged
+}) {
+  let latest;
+  let pending = false;
+  let revision = 0;
+  const schedulePauseEnd = createPauseTimer(render2);
+  function render2() {
+    const pausedUntil2 = getActivePauseDeadline(latest?.pausedUntil);
+    schedulePauseEnd(pausedUntil2);
+    pauseButton.classList.toggle("hidden", Boolean(latest?.lockSource));
+    pauseButton.toggleAttribute("data-paused", Boolean(pausedUntil2));
+    pauseButton.disabled = pending || !latest;
+    pauseButton.textContent = getMessage(pausedUntil2 ? "blockingResume" : "blockingPause");
+    if (latest) {
+      const strict = sameBlockingRules(latest.rules, STRICT_BLOCKING_RULES);
+      const label = latest.lockSource ? "blockingModeLocked" : strict ? "blockingModeStrict" : "blockingModeCustom";
+      mode.textContent = getMessage(label);
+    }
+    onPauseChanged(pausedUntil2);
+  }
+  async function refreshSettings() {
+    const request = ++revision;
+    const response = await sendPopupMessage({ type: "get-blocking-settings" }).catch(() => null);
+    if (request !== revision || !response?.ok) return;
+    latest = response.blockingSettings;
+    render2();
+  }
+  button.addEventListener("click", () => chrome.runtime.openOptionsPage().catch(() => {
+  }));
+  pauseButton.addEventListener("click", async () => {
+    const request = ++revision;
+    const paused = !getActivePauseDeadline(latest?.pausedUntil);
+    pending = true;
+    pauseError.hidden = true;
+    render2();
+    const response = await sendPopupMessage({ type: "set-blocking-paused", paused }).catch(() => null);
+    pending = false;
+    if (request === revision && response?.blockingSettings) latest = response.blockingSettings;
+    pauseError.hidden = Boolean(response?.ok || response?.blockingSettings?.lockSource);
+    render2();
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (blockingSettingsChanged(changes, area)) refreshSettings();
+  });
+  refreshSettings();
 }
 
 // src/features/diagnostics/popup/model.js
@@ -128,12 +215,29 @@ function createPageLog({
 function getEventTitle(event) {
   return event?.card?.title || event?.label || event?.listId || event?.triggerLink?.ariaLabel || "Mix";
 }
-function getEventVideoIds(event) {
-  const values = [
+function hasCleanedWatchLink(state) {
+  const page = state.diagnosticContext?.page;
+  const events = state.currentPageUrlCleanEvents;
+  if (page?.pathname !== "/watch" || !page.url || !Array.isArray(events)) {
+    return false;
+  }
+  return events.some((event) => {
+    try {
+      return new URL(event.cleanedUrl, page.url).href === page.url;
+    } catch (_error) {
+      return false;
+    }
+  });
+}
+function getStandaloneVideoUrl(event) {
+  const ids = new Set([
     event?.videoId,
-    event?.card?.primaryVideoId
-  ].filter(Boolean);
-  return [...new Set(values)].slice(0, 2);
+    event?.triggerLink?.videoId,
+    event?.card?.primaryVideoId,
+    event?.card?.primaryLink?.videoId
+  ].filter(Boolean));
+  const [id] = ids;
+  return ids.size === 1 && typeof id === "string" && /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : "";
 }
 function isEventMarked(userIssues, eventId) {
   return (userIssues || []).some((issue) => issue.type === "incorrectly-blocked" && issue.targetEventId === eventId);
@@ -165,20 +269,11 @@ function getPositionText(position, getMessage2) {
   return `${getMessage2("popupSlotLabel", "slot")} ${position.slot}/${position.totalSlots || "?"}`;
 }
 function getEventMeta(event, getMessage2) {
-  const parts = [];
   const position = getPositionText(
     event.position || event.card?.position,
     getMessage2
   );
-  const videoIds = getEventVideoIds(event);
-  if (event.listId) parts.push(event.listId);
-  if (videoIds.length) parts.push(videoIds.join(", "));
-  parts.push(getSurfaceLabel(event.surface, getMessage2));
-  if (position) parts.push(position);
-  if (event.decision?.targetResolution) {
-    parts.push(event.decision.targetResolution);
-  }
-  return parts.filter(Boolean).join(" \xB7 ");
+  return [getSurfaceLabel(event.surface, getMessage2), position].filter(Boolean).join(" \xB7 ");
 }
 function renderSurfaceBreakdown(bySurface, elements2, getMessage2, formatNumber2) {
   elements2.pageSurfaceBreakdown.replaceChildren();
@@ -199,7 +294,7 @@ function renderSurfaceBreakdown(bySurface, elements2, getMessage2, formatNumber2
 }
 function createIssueButton(event, marked, getMessage2, onIssue) {
   const button = document.createElement("button");
-  button.className = "page-item-report secondary-button";
+  button.className = "page-item-report";
   button.type = "button";
   button.disabled = marked;
   button.textContent = marked ? getMessage2("popupIssueMarked") : getMessage2("popupMarkIncorrect");
@@ -218,6 +313,7 @@ function renderBlockedEvents(events, userIssues, elements2, getMessage2, onIssue
     const listItem = document.createElement("li");
     const title = document.createElement("span");
     const meta = document.createElement("span");
+    const actions = document.createElement("div");
     title.className = "page-item-title";
     title.textContent = getEventTitle(event);
     listItem.append(title);
@@ -227,38 +323,49 @@ function renderBlockedEvents(events, userIssues, elements2, getMessage2, onIssue
       meta.textContent = metaText;
       listItem.append(meta);
     }
-    listItem.append(createIssueButton(
+    actions.className = "page-item-actions";
+    const videoUrl = getStandaloneVideoUrl(event);
+    if (videoUrl) {
+      const link = document.createElement("a");
+      link.className = "page-item-open";
+      link.href = videoUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = getMessage2("popupOpenVideo");
+      actions.append(link);
+    }
+    actions.append(createIssueButton(
       event,
       isEventMarked(userIssues, event.eventId),
       getMessage2,
       onIssue
     ));
+    listItem.append(actions);
     elements2.currentPageItems.append(listItem);
   });
 }
 function renderManualCaptureStatus(userIssues, elements2, getMessage2, isCapturePending, captureMessageKey) {
+  const issue = userIssues.find((item) => item.type === "missed-visible-mix");
+  const capture = issue?.capture;
+  const captureReady = capture?.status === "captured";
+  elements2.pageLog.toggleAttribute("data-capture-ready", captureReady);
+  elements2.reportMissedMix.classList.toggle("hidden", captureReady);
   if (isCapturePending) {
     elements2.manualCaptureStatus.textContent = getMessage2(
       "popupCapturingEvidence"
     );
     elements2.manualCaptureStatus.classList.remove("hidden");
     elements2.reportMissedMix.disabled = true;
-    elements2.reportMissedMix.textContent = getMessage2(
-      "popupCapturingEvidence"
-    );
     return;
   }
   if (captureMessageKey) {
     elements2.manualCaptureStatus.textContent = getMessage2(captureMessageKey);
     elements2.manualCaptureStatus.classList.remove("hidden");
     elements2.reportMissedMix.disabled = false;
-    elements2.reportMissedMix.textContent = getMessage2("popupMarkMissed");
     return;
   }
-  const issue = userIssues.find((item) => item.type === "missed-visible-mix");
-  const capture = issue?.capture;
   let message = "";
-  if (capture?.status === "captured") {
+  if (captureReady) {
     message = Number(capture.summary?.likelyCandidates) > 0 ? getMessage2("popupEvidenceCaptured") : getMessage2("popupContextCaptured");
   } else if (capture?.status === "empty") {
     message = getMessage2("popupNoVisibleCards");
@@ -269,8 +376,7 @@ function renderManualCaptureStatus(userIssues, elements2, getMessage2, isCapture
   }
   elements2.manualCaptureStatus.textContent = message;
   elements2.manualCaptureStatus.classList.toggle("hidden", !message);
-  elements2.reportMissedMix.disabled = capture?.status === "captured";
-  elements2.reportMissedMix.textContent = capture?.status === "captured" ? getMessage2("popupIssueCaptured") : getMessage2("popupMarkMissed");
+  elements2.reportMissedMix.disabled = captureReady;
 }
 function renderDiagnosticsPanel(state, elements2, {
   getMessage: getMessage2,
@@ -286,6 +392,11 @@ function renderDiagnosticsPanel(state, elements2, {
   elements2.pageBlockedPlacements.textContent = formatNumber2(
     state.currentPageBlockedPlacements
   );
+  elements2.pageUniqueLists.classList.toggle(
+    "hidden",
+    !(state.currentPageBlockedPlacements > state.currentPageBlocked)
+  );
+  elements2.cleanedWatchLink.classList.toggle("hidden", !hasCleanedWatchLink(state));
   elements2.currentPageEmpty.classList.toggle("hidden", events.length > 0);
   elements2.currentPageItems.classList.toggle("hidden", events.length === 0);
   renderSurfaceBreakdown(bySurface, elements2, getMessage2, formatNumber2);
@@ -330,9 +441,16 @@ function getPopupElements() {
     currentPageEmpty: document.getElementById("currentPageEmpty"),
     currentPageItems: document.getElementById("currentPageItems"),
     pageBlockedPlacements: document.getElementById("pageBlockedPlacements"),
+    pageBlockedLabel: document.getElementById("pageBlockedLabel"),
+    pageUniqueLists: document.getElementById("pageUniqueLists"),
+    cleanedWatchLink: document.getElementById("cleanedWatchLink"),
     pageSurfaceBreakdown: document.getElementById("pageSurfaceBreakdown"),
     manualCaptureStatus: document.getElementById("manualCaptureStatus"),
+    pageLog: document.getElementById("pageLog"),
     copyPageLog: document.getElementById("copyPageLog"),
+    feedbackGmail: document.getElementById("feedbackGmail"),
+    feedbackOutlook: document.getElementById("feedbackOutlook"),
+    feedbackAddress: document.getElementById("feedbackAddress"),
     reportMissedMix: document.getElementById("reportMissedMix"),
     recommendationsBlocked: document.getElementById("recommendationsBlocked"),
     searchBlocked: document.getElementById("searchBlocked"),
@@ -377,7 +495,6 @@ function createDiagnosticActions({
     elements2.manualCaptureStatus.textContent = getMessage(key);
     elements2.manualCaptureStatus.classList.remove("hidden");
     elements2.reportMissedMix.disabled = false;
-    elements2.reportMissedMix.textContent = getMessage("popupMarkMissed");
   }
   async function performCapture() {
     const context = getContext();
@@ -391,7 +508,6 @@ function createDiagnosticActions({
     }
     elements2.reportMissedMix.disabled = true;
     elements2.copyPageLog.disabled = true;
-    elements2.reportMissedMix.textContent = getMessage("popupCapturingEvidence");
     elements2.manualCaptureStatus.textContent = getMessage(
       "popupCapturingEvidence"
     );
@@ -473,18 +589,45 @@ function formatNumber(value) {
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme || "system";
 }
+function renderPopupStatus(elements2, { active, pausedUntil: pausedUntil2, statsUnavailable: statsUnavailable2 }, getMessage2) {
+  const paused = Boolean(pausedUntil2);
+  elements2.status.toggleAttribute("data-active", active && !paused && !statsUnavailable2);
+  elements2.status.toggleAttribute("data-paused", paused);
+  elements2.currentPagePanel.toggleAttribute("data-blocking-paused", paused);
+  const countLabel = getMessage2(paused ? "popupPreviouslyHidden" : "popupBlockedPlacements");
+  if (elements2.pageBlockedLabel.textContent !== countLabel) {
+    elements2.pageBlockedLabel.textContent = countLabel;
+  }
+  let status;
+  if (paused) {
+    const time = new Intl.DateTimeFormat(document.documentElement.lang || void 0, {
+      hour: "numeric",
+      minute: "2-digit"
+    }).format(pausedUntil2);
+    status = getMessage2("blockingPausedUntil", "", [time]);
+  } else {
+    const key = statsUnavailable2 ? "popupStatsUnavailable" : active ? "popupStatus" : "appDescription";
+    status = getMessage2(key);
+  }
+  if (elements2.status.textContent !== status) elements2.status.textContent = status;
+}
 
 // src/app/popup/index.js
 var elements = getPopupElements();
 var activeTab = null;
 var activeTabId = null;
 var latestState = {};
+var pausedUntil = 0;
+var statsUnavailable = false;
+function renderStatus() {
+  const active = isSupportedYouTubeTab(activeTab) && Boolean(latestState.diagnosticContext?.session?.id);
+  renderPopupStatus(elements, { active, pausedUntil, statsUnavailable }, getMessage);
+}
 function render(state) {
   latestState = state || {};
-  elements.currentPagePanel.classList.toggle(
-    "hidden",
-    !isSupportedYouTubeTab(activeTab)
-  );
+  statsUnavailable = false;
+  elements.currentPagePanel.classList.toggle("hidden", !isSupportedYouTubeTab(activeTab));
+  renderStatus();
   renderStatsPanel(latestState, elements, formatNumber, applyTheme);
   renderDiagnosticsPanel(latestState, elements, {
     getMessage,
@@ -504,6 +647,10 @@ var diagnosticActions = createDiagnosticActions({
   }),
   render
 });
+function showStatsUnavailable() {
+  statsUnavailable = true;
+  renderStatus();
+}
 async function refresh() {
   activeTab = await getActiveTab();
   activeTabId = activeTab?.id || null;
@@ -513,10 +660,7 @@ async function refresh() {
     tabId: activeTabId
   });
   if (!state?.ok) {
-    elements.status.textContent = getMessage(
-      "popupStatsUnavailable",
-      "Stats unavailable"
-    );
+    showStatsUnavailable();
     return;
   }
   render(state);
@@ -564,4 +708,22 @@ elements.resetCounters.addEventListener("click", async () => {
   if (state?.ok) render(state);
 });
 localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
-refresh();
+connectBlockingSettingsShortcut({
+  button: document.getElementById("openBlockingSettings"),
+  mode: document.getElementById("blockingMode"),
+  pauseButton: document.getElementById("pauseBlocking"),
+  pauseError: document.getElementById("pauseError"),
+  onPauseChanged: (deadline) => {
+    pausedUntil = deadline;
+    renderStatus();
+  }
+});
+var feedbackAddress = elements.feedbackAddress.textContent;
+var feedbackSubject = encodeURIComponent("YouTube Mix Blocker feedback");
+var feedbackPrompt = encodeURIComponent(getMessage("popupFeedbackEmailBody"));
+var feedbackDraft = encodeURIComponent(
+  `mailto:${feedbackAddress}?subject=${feedbackSubject}&body=${feedbackPrompt}`
+);
+elements.feedbackGmail.href = `https://mail.google.com/mail/?extsrc=mailto&url=${feedbackDraft}`;
+elements.feedbackOutlook.href = `https://outlook.office.com/mail/deeplink/compose?mailtouri=${feedbackDraft}`;
+refresh().catch(showStatsUnavailable);

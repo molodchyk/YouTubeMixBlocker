@@ -8,6 +8,8 @@ import {
 } from "../../../../platform/dom/elementState.js";
 import { analyzeManualCandidate } from "../../core/manualCandidate.js";
 import { isMixUrl } from "../../core/mixUrl.js";
+import { collectStandaloneVideoSignals } from "../blocking/eligibility.js";
+import { findEndScreenSuggestion } from "../surface.js";
 
 export const MANUAL_CARD_SELECTOR = [
   "ytd-rich-item-renderer",
@@ -138,9 +140,9 @@ function findMatch(card, selector) {
   return card.matches?.(selector) ? card : card.querySelector(selector);
 }
 
-function collectMatchedSignals(card, links, systemLabel) {
+function collectMatchedSignals(card, radioLink, systemLabel) {
   const definitions = [
-    ["url:list=RD", links.find(link => isMixUrl(link.href, window.location.href))],
+    ["url:list=RD", radioLink],
     ["dom:content-id-RD", findMatch(card, "[class*=\"content-id-RD\"]")],
     ["attribute:data-is-mix", findMatch(card, "[data-is-mix=\"true\"]")],
     ["attribute:list-type=mix", findMatch(card, "[list-type=\"mix\" i]")],
@@ -159,13 +161,18 @@ function collectMatchedSignals(card, links, systemLabel) {
 
 export function analyzeManualCard(card) {
   const links = getCardLinks(card);
+  const radioLink = links.find(link => isMixUrl(link.href, window.location.href));
+  const standaloneSignals = radioLink && !findEndScreenSuggestion(card)
+    ? collectStandaloneVideoSignals(card, radioLink)
+    : [];
   const cardText = getTextSummary(card.textContent, 1200);
   const accessibleText = getAccessibleText(card);
   const identityText = `${card.tagName || ""} ${card.className || ""}`;
   const systemMixLabel = getSystemMixLabelElement(card);
   const listIds = links.map(link => getListId(link.href)).filter(Boolean);
   const analysis = analyzeManualCandidate({
-    hasMixUrl: links.some(link => isMixUrl(link.href, window.location.href)),
+    hasMixUrl: Boolean(radioLink),
+    hasStandaloneVideoEvidence: standaloneSignals.length > 0,
     hasRdMarker: matchesOrContains(card, "[class*=\"content-id-RD\"]"),
     hasDataMix: matchesOrContains(card, "[data-is-mix=\"true\"]"),
     hasMixListType: matchesOrContains(card, "[list-type=\"mix\" i]"),
@@ -181,6 +188,7 @@ export function analyzeManualCard(card) {
 
   return {
     ...analysis,
-    matchedSignals: collectMatchedSignals(card, links, systemMixLabel)
+    evidence: [...analysis.evidence, ...standaloneSignals],
+    matchedSignals: collectMatchedSignals(card, radioLink, systemMixLabel)
   };
 }

@@ -24,7 +24,9 @@ await Promise.all([
   verify("src/app/content/index.js", { format: "iife" }),
   verify("src/app/background/index.js", { format: "esm" }),
   verify("src/app/popup/index.js", { format: "esm" }),
-  verify("src/app/popup/popup.css")
+  verify("src/app/popup/popup.css"),
+  verify("src/app/options/index.js", { format: "esm" }),
+  verify("src/app/options/options.css")
 ]);
 
 console.log("Import graph verification passed.");

@@ -52,7 +52,9 @@ A `url-cleaned` event records the trigger, original URL, cleaned URL, list/video
 
 Aggregated scan health records scan passes, links inspected, `RD...` links observed, cards blocked, already-blocked targets, unresolved targets, possible unblocked candidates, recycled renderers restored, and the most recent scan time. Mutation-driven work also records batches, mutations observed, roots queued, roots coalesced, roots skipped, roots disconnected before flush, roots that became irrelevant before flush, and roots actually scanned.
 
-Potential missed-candidate evidence is deliberately bounded. It captures a candidate when Mix-like visible overlay/card evidence remains after a scan, or when an `RD...` link is intentionally not allowed to remove its renderer because it is hidden/secondary and lacks an explicit Mix marker. Those skipped-link records include the exact eligibility reason, link kind and visibility, resolved target, trigger URL/path, and a compact card snapshot. Passive scans construct at most 20 candidates per pass and report additional matches through `candidateRecordsDropped`; the explicit viewport capture remains the deeper evidence path. Repeated observations are deduplicated by fingerprint and retain first/last-seen times and a seen count.
+`standaloneRdLinks` counts link observations on kept standalone video cards. Manual capture includes the matching thumbnail or title evidence for these cards when they are in view.
+
+Potential missed-candidate evidence is deliberately bounded. Passive scans record cards with an explicit Mix marker and no `RD...` link, and record unresolved `RD...` links with the exact eligibility reason, link role and visibility, resolved target, trigger URL and path, and a compact card snapshot. Generic playlist collections can appear as context in a manual viewport capture. Passive scans construct at most 20 candidates per pass and report additional matches through `candidateRecordsDropped`. Repeated observations are deduplicated by fingerprint and retain first/last-seen times and a seen count.
 
 The popup supports two voluntary annotations:
 
@@ -73,6 +75,8 @@ Capture status is explicit:
 The content request has a three-second timeout. Page/session preflight and final persistence run inside the serialized storage queue, while the cross-context page inspection runs outside that queue so it cannot block unrelated tabs. The expected canonical YouTube URL is checked against stored context, the live tab, and the content page before and after capture. A final queue-consistent session/URL check downgrades the result to `stale` if navigation replaced or drifted from the page before the popup response is returned.
 
 The popup waits for an in-progress capture before copying and refreshes state first, so an immediate **Copy page log** click cannot export the pre-capture state. Live counter updates cannot re-enable the report button while capture is pending. These annotations change only the local diagnostic report; they do not change blocking behavior or transmit anything.
+
+After a capture succeeds, or when **Hidden on this page** is open, the popup shows **Copy page log** and **Email feedback** together. Expanding **Email feedback** shows browser links for Gmail and Outlook and a selectable developer address. The email draft prompts users to describe what happened and optionally paste a reviewed log.
 
 ## Retention and Lifecycle
 

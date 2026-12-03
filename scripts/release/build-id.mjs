@@ -26,12 +26,14 @@ function listFiles(directory) {
 export function createBuildId({
   buildScriptPath,
   root,
-  sourceDirectory
+  sourceDirectory,
+  additionalFiles = []
 }) {
   const files = [
     ...listFiles(sourceDirectory),
     buildScriptPath,
-    buildIdModulePath
+    buildIdModulePath,
+    ...additionalFiles
   ];
   const hash = createHash("sha256");
 

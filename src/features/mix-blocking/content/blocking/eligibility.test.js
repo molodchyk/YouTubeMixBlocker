@@ -111,6 +111,71 @@ test("blocks a supplied-style modern visible primary RD action", () => {
   assert.equal(result.reason, "explicit-mix-marker");
 });
 
+test("trusts a hidden RD anchor as a direct target only on the end screen", () => {
+  const link = {
+    closest: () => null,
+    matches: selector => selector === "a[href]",
+    querySelectorAll: () => [],
+    getBoundingClientRect: () => ({ height: 0, width: 0, x: 0, y: 0 })
+  };
+  const previousGetComputedStyle = globalThis.getComputedStyle;
+  globalThis.getComputedStyle = () => ({
+    display: "none",
+    opacity: "1",
+    visibility: "visible"
+  });
+
+  try {
+    assert.equal(getBlockEligibility(link, link).eligible, false);
+
+    link.closest = selector => (
+      selector.includes("a.ytp-modern-videowall-still") ? link : null
+    );
+    const result = getBlockEligibility(link, link);
+    assert.equal(result.eligible, true);
+    assert.equal(result.reason, "direct-rd-target");
+  } finally {
+    globalThis.getComputedStyle = previousGetComputedStyle;
+  }
+});
+
+test("requires a system Mix label on a generic collection stack", () => {
+  const stack = {
+    matches: selector => selector.includes("yt-collections-stack"),
+    querySelectorAll: () => [],
+    textContent: "18 videos"
+  };
+  assert.deepEqual(collectExplicitMixSignals(stack), []);
+
+  stack.textContent = "Mix";
+  assert.deepEqual(collectExplicitMixSignals(stack), ["label:system-mix"]);
+});
+
+test("keeps a visible single-video thumbnail with a radio URL", () => {
+  const link = {
+    href: "https://www.youtube.com/watch?v=recording&list=RDrecording",
+    matches: selector => selector.includes("#thumbnail")
+  };
+  const card = {
+    matches: () => false,
+    querySelector(selector) {
+      if (selector.includes("#thumbnail")) return link;
+      if (selector === "yt-thumbnail-view-model") return {};
+      return null;
+    },
+    querySelectorAll: () => []
+  };
+  const result = getBlockEligibility(link, card, { assumeTriggerVisible: true });
+
+  assert.equal(result.eligible, false);
+  assert.equal(result.reason, "standalone-video-with-rd-link");
+  assert.deepEqual(result.standaloneSignals, ["thumbnail:single-video"]);
+  assert.equal(evaluateBlockEligibility({
+    standaloneSignals: result.standaloneSignals,
+    explicitSignals: ["dom:content-id-RD"]
+  }).eligible, true);
+});
+
 test("keeps visible primary, title, and thumbnail RD actions blockable", () => {
   for (const linkKind of ["primary", "title", "thumbnail"]) {
     const result = evaluateBlockEligibility({

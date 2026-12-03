@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { maintainHomeGrids } from "./compaction.js";
 
-test("maintains a shared home grid once per scan phase", () => {
+test("maintains a shared home grid once per phase and preserves loading cards", () => {
   const originals = new Map();
   for (const name of ["document", "getComputedStyle", "window"]) {
     originals.set(name, {
@@ -16,11 +16,28 @@ test("maintains a shared home grid once per scan phase", () => {
 
   const frames = [];
   let childrenReads = 0;
+  let placeholderRemoved = false;
+  let hydratedTitle = null;
+  const emptyContent = {
+    children: [],
+    textContent: "",
+    querySelectorAll() { return []; }
+  };
+  const placeholder = {
+    tagName: "YTD-RICH-ITEM-RENDERER",
+    getAttribute() { return null; },
+    getBoundingClientRect() { return { width: 200, height: 100 }; },
+    querySelector(selector) {
+      if (selector === ":scope > #content") return emptyContent;
+      return selector.includes("h3 a[href]") ? hydratedTitle : null;
+    },
+    remove() { placeholderRemoved = true; }
+  };
   const renderer = {};
   const grid = {
     get children() {
       childrenReads += 1;
-      return [];
+      return [placeholder];
     },
     closest() {
       return renderer;
@@ -39,8 +56,8 @@ test("maintains a shared home grid once per scan phase", () => {
     matches() {
       return false;
     },
-    querySelectorAll() {
-      return [];
+    querySelectorAll(selector) {
+      return selector === "ytd-rich-item-renderer" ? [placeholder] : [];
     }
   });
 
@@ -63,9 +80,13 @@ test("maintains a shared home grid once per scan phase", () => {
 
     assert.equal(childrenReads, 1);
     assert.equal(frames.length, 1);
+    assert.equal(placeholderRemoved, false);
 
+    hydratedTitle = { getBoundingClientRect: () => ({ width: 150, height: 20 }) };
+    emptyContent.children.push(hydratedTitle);
     frames[0]();
     assert.equal(childrenReads, 2);
+    assert.equal(placeholderRemoved, false);
   } finally {
     for (const [name, original] of originals) {
       if (original.existed) globalThis[name] = original.value;

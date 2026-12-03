@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { STRICT_BLOCKING_RULES } from "../src/features/blocking-settings/core/model.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -21,13 +22,10 @@ const expectedRootEntries = [
   "icon-128.png",
   "icon-16.png",
   "icon-64.png",
+  "managed-blocking-schema.json",
   "manifest.json",
+  "options",
   "popup"
-];
-const expectedPopupEntries = [
-  "popup.css",
-  "popup.html",
-  "popup.js"
 ];
 const expectedManifestKeys = [
   "action",
@@ -39,7 +37,9 @@ const expectedManifestKeys = [
   "icons",
   "manifest_version",
   "name",
+  "options_ui",
   "permissions",
+  "storage",
   "version",
   "version_name"
 ];
@@ -124,7 +124,13 @@ function walkFiles(directory) {
 
 function verifyOutputShape() {
   assertExactEntries(outputDirectory, expectedRootEntries, "dist root");
-  assertExactEntries(path.join(outputDirectory, "popup"), expectedPopupEntries, "dist popup");
+  for (const page of ["popup", "options"]) {
+    assertExactEntries(
+      path.join(outputDirectory, page),
+      ["css", "html", "js"].map(ext => page + "." + ext),
+      "dist " + page
+    );
+  }
 
   for (const filePath of walkFiles(outputDirectory)) {
     const relativePath = path.relative(outputDirectory, filePath).replaceAll("\\", "/");
@@ -163,22 +169,21 @@ function readPackageVersion() {
   return packageJSON.version;
 }
 
-function verifyPopupDocument() {
-  const popupPath = path.join(outputDirectory, "popup/popup.html");
-  if (!existsSync(popupPath)) return;
+function verifyExtensionDocument(page) {
+  const documentPath = path.join(outputDirectory, page, page + ".html");
+  if (!existsSync(documentPath)) return;
 
-  const html = readFileSync(popupPath, "utf8");
+  const html = readFileSync(documentPath, "utf8");
   const styleReferences = [...html.matchAll(/<link\b[^>]*\bhref=["']([^"']+)["']/gi)]
     .map(match => match[1]);
   const scriptReferences = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)]
     .map(match => match[1]);
 
-  assertDeepEqual(styleReferences, ["popup.css"], "Popup stylesheet references");
-  assertDeepEqual(scriptReferences, ["popup.js"], "Popup script references");
+  assertDeepEqual(styleReferences, [page + ".css"], page + " stylesheet references");
+  assertDeepEqual(scriptReferences, [page + ".js"], page + " script references");
 
-  if (!/<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']popup\.js["']/i.test(html) &&
-      !/<script\b[^>]*\bsrc=["']popup\.js["'][^>]*\btype=["']module["']/i.test(html)) {
-    fail("dist/popup/popup.html must load popup.js as a module");
+  if (!/<script\b[^>]*\btype=["']module["']/i.test(html)) {
+    fail(`dist/${page}/${page}.html must load ${page}.js as a module`);
   }
 }
 
@@ -189,6 +194,8 @@ function verifyManifest(manifest) {
   assertDeepEqual(manifest.description, "__MSG_appDescription__", "description");
   assertDeepEqual(manifest.default_locale, "en", "default_locale");
   assertDeepEqual(manifest.permissions, ["activeTab", "storage"], "permissions");
+  assertDeepEqual(manifest.storage, { managed_schema: "managed-blocking-schema.json" }, "storage");
+  assertDeepEqual(manifest.options_ui, { page: "options/options.html", open_in_tab: true }, "options_ui");
   assertDeepEqual(
     manifest.host_permissions,
     ["https://www.youtube.com/*"],
@@ -254,6 +261,7 @@ function verifyManifest(manifest) {
   }
 
   assertFile(manifest.action?.default_popup || "", "Chrome popup");
+  assertFile(manifest.options_ui?.page || "", "Chrome options");
   assertFile(manifest.background?.service_worker || "", "Chrome service worker");
 
   for (const [index, contentScript] of (manifest.content_scripts || []).entries()) {
@@ -268,7 +276,27 @@ function verifyManifest(manifest) {
 }
 
 verifyOutputShape();
-verifyPopupDocument();
+verifyExtensionDocument("popup");
+verifyExtensionDocument("options");
+
+const policySchema = readJSON(
+  path.join(outputDirectory, "managed-blocking-schema.json"),
+  "managed blocking schema"
+);
+if (policySchema) {
+  const { lockBlockingSettings, blockingRules } = policySchema.properties || {};
+  assertDeepEqual(policySchema.type, "object", "managed schema type");
+  assertDeepEqual(lockBlockingSettings?.type, "boolean", "lockBlockingSettings type");
+  assertDeepEqual(blockingRules?.type, "object", "blockingRules type");
+  assertDeepEqual(
+    sortedKeys(blockingRules?.properties),
+    sortedKeys(STRICT_BLOCKING_RULES),
+    "blockingRules policy keys"
+  );
+  for (const [name, property] of Object.entries(blockingRules?.properties || {})) {
+    assertDeepEqual(property.type, "boolean", name + " policy type");
+  }
+}
 
 const manifest = readJSON(path.join(outputDirectory, "manifest.json"), "dist/manifest.json");
 if (manifest) {

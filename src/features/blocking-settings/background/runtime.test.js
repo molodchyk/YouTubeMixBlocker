@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2023-2026 Oleksandr Molodchyk
+
+import assert from "node:assert/strict";
+import { beforeEach, test } from "node:test";
+import { getBlockingSettings, setBlockingPaused, updateBlockingSettings } from "./runtime.js";
+import {
+  BLOCKING_PREFERENCES_KEY,
+  STRICT_BLOCKING_RULES,
+  createBlockingPolicy
+} from "../core/model.js";
+import { BLOCKING_PAUSE_DURATION } from "../core/pause.js";
+
+let storage;
+let installation;
+let policy;
+
+beforeEach(() => {
+  storage = {};
+  policy = {};
+  installation = { installType: "normal", mayDisable: true };
+  globalThis.chrome = {
+    management: { getSelf: async () => installation },
+    storage: {
+      local: {
+        get: async key => ({ [key]: structuredClone(storage[key]) }),
+        set: async fields => Object.assign(storage, structuredClone(fields))
+      },
+      managed: { get: async () => structuredClone(policy) }
+    }
+  };
+});
+
+function forceInstall() {
+  installation = { installType: "admin", mayDisable: false };
+}
+
+test("existing installs start Strict and can change independent rules", async () => {
+  assert.deepEqual((await getBlockingSettings()).rules, STRICT_BLOCKING_RULES);
+  const [first, second] = await Promise.all([
+    updateBlockingSettings({ rules: { search: false, cleanMixLinks: "false" } }),
+    updateBlockingSettings({ rules: { endScreen: false } })
+  ]);
+  assert.equal(first.ok, true);
+  assert.deepEqual(second.blockingSettings.rules, {
+    ...STRICT_BLOCKING_RULES,
+    search: false,
+    endScreen: false
+  });
+});
+
+test("preparation freezes the latest saved choices when the copy becomes force-installed", async () => {
+  const prepared = await updateBlockingSettings({
+    lockOnForceInstall: true,
+    rules: { recommendations: false, cleanMixLinks: false }
+  });
+  assert.equal(prepared.blockingSettings.lockSource, null);
+  await updateBlockingSettings({ rules: { search: false } });
+
+  forceInstall();
+  const denied = await updateBlockingSettings({
+    lockOnForceInstall: false,
+    rules: { recommendations: true }
+  });
+  assert.equal(denied.ok, false);
+  const frozen = denied.blockingSettings.rules;
+  assert.deepEqual(frozen, {
+    ...STRICT_BLOCKING_RULES,
+    recommendations: false,
+    search: false,
+    cleanMixLinks: false
+  });
+  assert.deepEqual(storage[BLOCKING_PREFERENCES_KEY].frozenRules, frozen);
+
+  const restarted = await import("./runtime.js?restarted");
+  assert.deepEqual(await restarted.getBlockingSettings(), {
+    rules: frozen,
+    lockSource: "prepared",
+    forceInstalled: true,
+    lockOnForceInstall: true,
+    pausedUntil: 0
+  });
+  assert.equal((await restarted.updateBlockingSettings({ rules: STRICT_BLOCKING_RULES })).ok, false);
+});
+
+test("a fresh force-install enforces the exported policy and tracks administrator changes", async () => {
+  policy = createBlockingPolicy({ search: false, watchSidebar: false });
+  assert.equal((await getBlockingSettings()).lockSource, null);
+  forceInstall();
+
+  const locked = await getBlockingSettings();
+  assert.equal(locked.lockSource, "policy");
+  assert.deepEqual(locked.rules, policy.blockingRules);
+  assert.equal((await updateBlockingSettings({ rules: { search: true } })).ok, false);
+
+  policy.blockingRules.search = true;
+  assert.equal((await getBlockingSettings()).rules.search, true);
+  policy.lockBlockingSettings = false;
+  assert.equal((await updateBlockingSettings({ rules: { search: false } })).ok, true);
+  assert.equal((await getBlockingSettings()).lockSource, null);
+});
+
+test("a force-install alone leaves the blocking rules editable", async () => {
+  forceInstall();
+  assert.equal((await getBlockingSettings()).lockSource, null);
+  assert.equal((await updateBlockingSettings({ lockOnForceInstall: true })).ok, false);
+  assert.equal((await updateBlockingSettings({ rules: { cleanMixLinks: false } })).ok, true);
+});
+
+test("a pause survives reinitialization and expires with the latest saved choices", async t => {
+  const start = 1_800_000_000_000;
+  t.mock.timers.enable({ apis: ["Date"], now: start });
+  const deadline = start + BLOCKING_PAUSE_DURATION;
+  const paused = await setBlockingPaused(true);
+  assert.equal(paused.ok, true);
+  assert.equal(paused.blockingSettings.pausedUntil, deadline);
+
+  t.mock.timers.setTime(start + 60_000);
+  const restarted = await import("./runtime.js?paused");
+  assert.equal((await restarted.getBlockingSettings()).pausedUntil, deadline);
+  assert.equal((await restarted.setBlockingPaused(true)).blockingSettings.pausedUntil, deadline);
+  const updated = await restarted.updateBlockingSettings({ rules: { search: false } });
+  assert.equal(updated.blockingSettings.pausedUntil, deadline);
+
+  t.mock.timers.setTime(deadline);
+  const resumed = await restarted.getBlockingSettings();
+  assert.equal(resumed.pausedUntil, 0);
+  assert.deepEqual(resumed.rules, { ...STRICT_BLOCKING_RULES, search: false });
+  assert.equal(Object.hasOwn(storage[BLOCKING_PREFERENCES_KEY], "pausedUntil"), false);
+});
+
+test("resuming early removes the pause and keeps the configured rules", async () => {
+  await updateBlockingSettings({ rules: { cleanMixLinks: false } });
+  await setBlockingPaused(true);
+  const resumed = await setBlockingPaused(false);
+  assert.equal(resumed.ok, true);
+  assert.equal(resumed.blockingSettings.pausedUntil, 0);
+  assert.deepEqual(resumed.blockingSettings.rules, { ...STRICT_BLOCKING_RULES, cleanMixLinks: false });
+});
+
+test("activating a prepared lock cancels an active pause", async () => {
+  await updateBlockingSettings({ lockOnForceInstall: true, rules: { search: false } });
+  await setBlockingPaused(true);
+  forceInstall();
+
+  const denied = await setBlockingPaused(true);
+  assert.equal(denied.ok, false);
+  assert.equal(denied.blockingSettings.pausedUntil, 0);
+  assert.equal(denied.blockingSettings.lockSource, "prepared");
+  assert.equal(denied.blockingSettings.rules.search, false);
+  assert.equal(Object.hasOwn(storage[BLOCKING_PREFERENCES_KEY], "pausedUntil"), false);
+});
+
+test("activating a policy lock cancels the pause even if the policy is later unlocked", async () => {
+  forceInstall();
+  assert.equal((await setBlockingPaused(true)).ok, true);
+  policy = createBlockingPolicy({ watchSidebar: false });
+
+  const denied = await setBlockingPaused(true);
+  assert.equal(denied.ok, false);
+  assert.equal(denied.blockingSettings.lockSource, "policy");
+  assert.equal(denied.blockingSettings.pausedUntil, 0);
+  policy.lockBlockingSettings = false;
+  assert.equal((await getBlockingSettings()).pausedUntil, 0);
+  assert.equal((await setBlockingPaused(true)).ok, true);
+});

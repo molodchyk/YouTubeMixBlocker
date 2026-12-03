@@ -3,14 +3,23 @@
 
 import { sendRuntimeMessage } from "../../platform/chrome/runtime.js";
 import {
-  startDiagnosticPageSession
-} from "../../features/diagnostics/content/index.js";
+  PAUSED_BLOCKING_RULES,
+  blockingSettingsChanged,
+  normalizeBlockingRules,
+  sameBlockingRules
+} from "../../features/blocking-settings/core/model.js";
+import {
+  createPauseTimer,
+  getActivePauseDeadline
+} from "../../features/blocking-settings/core/pause.js";
+import { startDiagnosticPageSession } from "../../features/diagnostics/content/index.js";
 import {
   isRelevantMixScanRoot,
   normalizeMixScanRoot,
   resetBlockedMixKeys,
   scanForMixes,
-  installMixBlockingStyles
+  clearHomeGridOrder,
+  setEndScreenBlockingStyleEnabled
 } from "../../features/mix-blocking/content/index.js";
 import {
   cleanCurrentMixUrl,
@@ -28,7 +37,15 @@ import { registerContentRuntimeMessages } from "./runtimeMessages.js";
 
 let lastPageUrl = null;
 let pageObserver = null;
+let configuredRules;
+let appliedRules;
+let pausedUntil = 0;
+let rulesRequest = 0;
 const navigationScanGate = createNavigationScanGate();
+const getRules = () => (
+  pausedUntil && getActivePauseDeadline(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules
+);
+const schedulePauseEnd = createPauseTimer(applyBlockingRules);
 
 function reportPageChanged(reason, force = false) {
   if (!force && window.location.href === lastPageUrl) {
@@ -50,42 +67,82 @@ async function onNavigation(reason = "navigation", force = false) {
   const navigation = await reportPageChanged(reason, force);
   if (!navigation.changed) return;
 
+  const isCurrentNavigation = () => (
+    navigationScanGate.isCurrent(navigation.generation) &&
+    navigationUrl === lastPageUrl &&
+    navigationUrl === window.location.href
+  );
   try {
     await finishNavigationScan({
-      isCurrentNavigation: () => (
-        navigationScanGate.isCurrent(navigation.generation) &&
-        navigationUrl === lastPageUrl &&
-        navigationUrl === window.location.href
+      isCurrentNavigation,
+      cleanCurrentMixUrl: () => cleanCurrentMixUrl(
+        () => getRules().cleanMixLinks && isCurrentNavigation()
       ),
-      cleanCurrentMixUrl,
       resetPending: () => {
         const pendingHealth = pageObserver?.resetPending() || {};
         navigationScanGate.defer(pendingHealth);
         return navigationScanGate.complete(navigation.generation) || {};
       },
-      scanForMixes: health => scanForMixes(document, health)
+      scanForMixes: health => scanForMixes(document, health, getRules)
     });
   } finally {
     navigationScanGate.complete(navigation.generation);
   }
 }
 
-console.log("MixBlocker active", window.location.href);
-pageObserver = observePageChanges((roots, health) => {
-  if (window.location.href !== lastPageUrl) {
-    onNavigation("dom-url-change");
-    return;
-  }
+function start() {
+  console.log("MixBlocker active", window.location.href);
+  pageObserver = observePageChanges((roots, health) => {
+    if (window.location.href !== lastPageUrl) {
+      onNavigation("dom-url-change");
+      return;
+    }
 
-  if (navigationScanGate.defer(health)) return;
-  scanForMixes(roots, health);
-}, {
-  normalizeRoot: normalizeMixScanRoot,
-  isRelevantRoot: isRelevantMixScanRoot
+    if (navigationScanGate.defer(health)) return;
+    scanForMixes(roots, health, getRules);
+  }, {
+    normalizeRoot: normalizeMixScanRoot,
+    isRelevantRoot: isRelevantMixScanRoot
+  });
+  watchNavigation(onNavigation, (url, method) => (
+    getRules().cleanMixLinks ? cleanHistoryUrl(url, method) : url
+  ));
+  registerContentRuntimeMessages({
+    onReset: () => onNavigation("counter-reset", true)
+  });
+  onNavigation("initial-load");
+}
+
+function applyBlockingRules() {
+  pausedUntil = getActivePauseDeadline(pausedUntil);
+  schedulePauseEnd(pausedUntil);
+  const previous = appliedRules;
+  const rules = getRules();
+  if (previous && sameBlockingRules(previous, rules)) return;
+
+  appliedRules = rules;
+  setEndScreenBlockingStyleEnabled(rules.endScreen);
+  if (!previous) return start();
+
+  if (!rules.recommendations) clearHomeGridOrder();
+  if (!navigationScanGate.defer()) scanForMixes(document, {}, getRules);
+}
+
+async function refreshRules() {
+  const revision = ++rulesRequest;
+  const response = await chrome.runtime.sendMessage({ type: "get-blocking-rules" })
+    .catch(() => null);
+  if (revision !== rulesRequest || (!response?.ok && configuredRules)) return;
+
+  configuredRules = normalizeBlockingRules(response?.rules);
+  pausedUntil = response?.pausedUntil;
+  applyBlockingRules();
+}
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (blockingSettingsChanged(changes, area)) refreshRules();
 });
-watchNavigation(onNavigation, cleanHistoryUrl);
-installMixBlockingStyles();
-registerContentRuntimeMessages({
-  onReset: () => onNavigation("counter-reset", true)
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && pausedUntil) applyBlockingRules();
 });
-onNavigation("initial-load");
+refreshRules();

@@ -47,6 +47,7 @@ export function createDefaultPageDiagnostics() {
       scanPasses: 0,
       linksInspected: 0,
       rdLinksSeen: 0,
+      standaloneRdLinks: 0,
       blocked: 0,
       alreadyBlocked: 0,
       unresolved: 0,

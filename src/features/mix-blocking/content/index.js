@@ -11,4 +11,5 @@ export {
   normalizeMixScanRoot
 } from "./scanRoots.js";
 export { scanForMixes } from "./scanner.js";
-export { installMixBlockingStyles } from "./styles.js";
+export { clearHomeGridOrder } from "./grid/compaction.js";
+export { setEndScreenBlockingStyleEnabled } from "./styles.js";

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "lockBlockingSettings": {
+      "title": "Lock YouTube Mix Blocker settings",
+      "description": "Set to true to enforce blockingRules in a force-installed copy. Set to false to allow local edits.",
+      "type": "boolean"
+    },
+    "blockingRules": {
+      "title": "YouTube Mix Blocker rules",
+      "type": "object",
+      "properties": {
+        "recommendations": { "type": "boolean" },
+        "search": { "type": "boolean" },
+        "watchSidebar": { "type": "boolean" },
+        "endScreen": { "type": "boolean" },
+        "cleanMixLinks": { "type": "boolean" }
+      }
+    }
+  }
+}

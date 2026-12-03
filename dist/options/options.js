@@ -1,0 +1,151 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2023-2026 Oleksandr Molodchyk
+
+// src/features/blocking-settings/core/model.js
+var BLOCKING_PREFERENCES_KEY = "blockingPreferences";
+var STRICT_BLOCKING_RULES = Object.freeze({
+  recommendations: true,
+  search: true,
+  watchSidebar: true,
+  endScreen: true,
+  cleanMixLinks: true
+});
+var PAUSED_BLOCKING_RULES = Object.freeze(
+  Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
+);
+function readBlockingRulePatch(value) {
+  const patch = {};
+  for (const key of Object.keys(STRICT_BLOCKING_RULES)) {
+    if (typeof value?.[key] === "boolean") patch[key] = value[key];
+  }
+  return patch;
+}
+function normalizeBlockingRules(value) {
+  return { ...STRICT_BLOCKING_RULES, ...readBlockingRulePatch(value) };
+}
+function sameBlockingRules(first, second) {
+  return Object.keys(STRICT_BLOCKING_RULES).every((key) => first[key] === second[key]);
+}
+function createBlockingPolicy(rules) {
+  return { lockBlockingSettings: true, blockingRules: normalizeBlockingRules(rules) };
+}
+function blockingSettingsChanged(changes, area) {
+  return area === "local" && Object.hasOwn(changes, BLOCKING_PREFERENCES_KEY) || area === "managed" && (Object.hasOwn(changes, "blockingRules") || Object.hasOwn(changes, "lockBlockingSettings"));
+}
+
+// src/features/blocking-settings/core/pause.js
+var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
+function getActivePauseDeadline(value, now = Date.now()) {
+  return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
+}
+function createPauseTimer(onEnd) {
+  let timer;
+  return (deadline) => {
+    clearTimeout(timer);
+    const now = Date.now();
+    const activeDeadline = getActivePauseDeadline(deadline, now);
+    if (activeDeadline) timer = setTimeout(onEnd, activeDeadline - now);
+  };
+}
+
+// src/platform/chrome/popup.js
+function getMessage(key, fallback = "", substitutions) {
+  return chrome.i18n.getMessage(key, substitutions) || fallback || key;
+}
+function getUiLanguage() {
+  return chrome.i18n.getUILanguage?.() || "en";
+}
+
+// src/platform/dom/localization.js
+var rtlLanguages = /* @__PURE__ */ new Set(["ar", "fa", "he", "iw", "ur"]);
+function localizeDocument({ getMessage: getMessage2, uiLanguage }) {
+  const language = String(uiLanguage || "en").replace(/_/g, "-");
+  const baseLanguage = language.split("-")[0].toLowerCase();
+  document.documentElement.lang = language;
+  document.documentElement.dir = rtlLanguages.has(baseLanguage) ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const message = getMessage2(element.dataset.i18n);
+    if (message) element.textContent = message;
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    const message = getMessage2(element.dataset.i18nAriaLabel);
+    if (message) element.setAttribute("aria-label", message);
+  });
+}
+
+// src/app/options/index.js
+var ruleFields = document.getElementById("blockingRules");
+var ruleInputs = ruleFields.querySelectorAll("[data-rule]");
+var restoreStrict = document.getElementById("restoreStrict");
+var prepareLock = document.getElementById("prepareLock");
+var prepareLockRow = document.getElementById("prepareLockRow");
+var lockStatus = document.getElementById("lockStatus");
+var pauseNotice = document.getElementById("pauseNotice");
+var exportPolicy = document.getElementById("exportPolicy");
+var error = document.getElementById("settingsError");
+var latest;
+var revision = 0;
+var schedulePauseEnd = createPauseTimer(renderPauseNotice);
+function renderPauseNotice() {
+  const pausedUntil = getActivePauseDeadline(latest?.pausedUntil);
+  pauseNotice.hidden = !pausedUntil;
+  schedulePauseEnd(pausedUntil);
+}
+function render(state) {
+  latest = state;
+  const locked = Boolean(state.lockSource);
+  ruleFields.disabled = locked;
+  renderPauseNotice();
+  for (const input of ruleInputs) input.checked = state.rules[input.dataset.rule];
+  restoreStrict.disabled = sameBlockingRules(state.rules, STRICT_BLOCKING_RULES);
+  prepareLock.checked = state.lockOnForceInstall;
+  prepareLock.disabled = state.forceInstalled;
+  prepareLockRow.hidden = state.forceInstalled;
+  exportPolicy.disabled = false;
+  const statusKey = locked ? "blockingLockedHint" : state.forceInstalled ? "blockingForceInstalledHint" : state.lockOnForceInstall ? "blockingPreparedHint" : "blockingLockHint";
+  lockStatus.textContent = getMessage(statusKey);
+}
+async function loadSettings(patch) {
+  const request = ++revision;
+  error.hidden = true;
+  if (patch) {
+    ruleFields.disabled = true;
+    prepareLock.disabled = true;
+    exportPolicy.disabled = true;
+  }
+  const response = await chrome.runtime.sendMessage(
+    patch ? { type: "update-blocking-settings", patch } : { type: "get-blocking-settings" }
+  ).catch(() => null);
+  if (request !== revision) return;
+  if (response?.blockingSettings) {
+    render(response.blockingSettings);
+    return;
+  }
+  if (latest) render(latest);
+  error.textContent = getMessage(patch ? "blockingSaveError" : "blockingLoadError");
+  error.hidden = false;
+}
+ruleFields.addEventListener("change", ({ target }) => {
+  if (target.dataset.rule) {
+    loadSettings({ rules: { [target.dataset.rule]: target.checked } });
+  }
+});
+restoreStrict.addEventListener("click", () => loadSettings({ rules: STRICT_BLOCKING_RULES }));
+prepareLock.addEventListener("change", () => loadSettings({
+  lockOnForceInstall: prepareLock.checked
+}));
+exportPolicy.addEventListener("click", () => {
+  if (!latest) return;
+  const json = JSON.stringify(createBlockingPolicy(latest.rules), null, 2) + "\n";
+  const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+  const download = document.createElement("a");
+  download.href = url;
+  download.download = "youtube-mix-blocker-policy.json";
+  download.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1e3);
+});
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (blockingSettingsChanged(changes, area)) loadSettings();
+});
+localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
+loadSettings();

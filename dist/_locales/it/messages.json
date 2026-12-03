@@ -28,12 +28,16 @@
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Schede Mix bloccate",
+    "message": "Schede Mix nascoste",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
     "message": "URL Mix puliti",
     "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "Mix rimosso dal link del video",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
     "message": "Liste Mix nascoste",
@@ -99,6 +103,14 @@
     "message": "Copy page log",
     "description": "Button label for copying the current page debug log."
   },
+  "popupEmailFeedback": {
+    "message": "Invia feedback via email",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailBody": {
+    "message": "Che cosa è successo?\r\n\r\nSe vuoi includere il registro della pagina, controllalo prima di incollarlo qui.\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
   "popupNoPageEvidence": {
     "message": "No Mix cards have been hidden on this page yet.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
@@ -134,10 +146,6 @@
   "popupCapturingEvidence": {
     "message": "Capturing visible evidence…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
-  },
-  "popupIssueCaptured": {
-    "message": "Evidence captured",
-    "description": "Button label after visible missed-Mix evidence was captured."
   },
   "popupEvidenceCaptured": {
     "message": "Likely Mix evidence was captured for the page log.",
@@ -182,5 +190,85 @@
   "popupStatsUnavailable": {
     "message": "Statistiche non disponibili",
     "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "Blocking settings"
+  },
+  "blockingWhere": {
+    "message": "Hide Mix cards"
+  },
+  "blockingHome": {
+    "message": "Home and other recommendations"
+  },
+  "blockingCleanLinks": {
+    "message": "Open selected videos without a Mix"
+  },
+  "blockingCleanLinksHint": {
+    "message": "This also applies to Mix links you open directly."
+  },
+  "blockingRestoreStrict": {
+    "message": "Restore Strict defaults"
+  },
+  "blockingManaged": {
+    "message": "Managed installation"
+  },
+  "blockingLockWhenForced": {
+    "message": "Lock blocking settings when force-installed"
+  },
+  "blockingLockHint": {
+    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+  },
+  "blockingPreparedHint": {
+    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+  },
+  "blockingLockedHint": {
+    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+  },
+  "blockingForceInstalledHint": {
+    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+  },
+  "blockingExportPolicy": {
+    "message": "Export blocking policy"
+  },
+  "blockingExportHint": {
+    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+  },
+  "blockingLoadError": {
+    "message": "Couldn't load blocking settings. Try reopening this page."
+  },
+  "blockingSaveError": {
+    "message": "Couldn't save the change. Try again."
+  },
+  "blockingModeStrict": {
+    "message": "Strict"
+  },
+  "blockingModeCustom": {
+    "message": "Custom"
+  },
+  "blockingModeLocked": {
+    "message": "Locked"
+  },
+  "blockingPause": {
+    "message": "Pause 15 min"
+  },
+  "blockingResume": {
+    "message": "Resume now"
+  },
+  "blockingPausedUntil": {
+    "message": "Blocking paused until $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "Blocking is paused. Changes take effect when blocking resumes."
+  },
+  "popupOpenVideo": {
+    "message": "Open video"
+  },
+  "popupPreviouslyHidden": {
+    "message": "Mix cards hidden earlier"
   }
 }
