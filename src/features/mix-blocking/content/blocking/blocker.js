@@ -2,8 +2,8 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import { sendRuntimeMessage } from "../../../../platform/chrome/runtime.js";
+import { STRICT_BLOCKING_RULES } from "../../../blocking-settings/core/model.js";
 import { getMixKey, isMixUrl } from "../../core/mixUrl.js";
-import { shouldSoftCollapse } from "../grid/compaction.js";
 import {
   createBlockDecisionRecord,
   createUnresolvedCandidate
@@ -21,15 +21,15 @@ import { resolveRemovalTarget } from "../targetResolver.js";
 import {
   getLinkSurface,
   hideEndScreenSuggestion,
-  isWatchPage
+  isInVideoPreview
 } from "../surface.js";
 
 const blockedMixKeys = new Set();
-let reportedBlockedElements = new WeakSet();
+let reportedPlacements = new WeakMap();
 
 export function resetBlockedMixKeys() {
   blockedMixKeys.clear();
-  reportedBlockedElements = new WeakSet();
+  reportedPlacements = new WeakMap();
 }
 
 function reportBlocked(surface, event) {
@@ -40,38 +40,39 @@ function reportBlocked(surface, event) {
   });
 }
 
-function applyBlock(target, event, surface, mixKey, triggerLink) {
+function applyBlock(target, surface, mixKey, triggerLink, eligibility) {
   const element = target.element;
+  const statsKey = `${surface}|${mixKey}`;
+  const event = reportedPlacements.get(element) === statsKey
+    ? null
+    : createBlockDecisionRecord(triggerLink, surface, target, eligibility);
   markRendererBlocked(element, {
     action: target.action,
     mixKey,
+    surface,
     triggerLink
   });
 
-  const statsKey = `${surface}|${mixKey}`;
-  const isNewMix = !blockedMixKeys.has(statsKey);
-
   if (surface === "endScreen") {
     hideEndScreenSuggestion(element);
-  } else if (shouldSoftCollapse(element)) {
+  } else {
     element.hidden = true;
     element.style.setProperty("display", "none", "important");
-  } else {
-    element.remove();
   }
 
-  event.result = {
-    applied: true,
-    action: target.action,
-    firstReportForPageKey: isNewMix,
-    duplicatePlacement: !isNewMix
-  };
-
-  if (isNewMix) blockedMixKeys.add(statsKey);
-  reportedBlockedElements.add(element);
-  reportBlocked(surface, event);
-
-  console.log(isNewMix ? "Mix removed:" : "Duplicate Mix placement removed:", event);
+  const isNewMix = !blockedMixKeys.has(statsKey);
+  if (event) {
+    event.result = {
+      applied: true,
+      action: target.action,
+      firstReportForPageKey: isNewMix,
+      duplicatePlacement: !isNewMix
+    };
+    blockedMixKeys.add(statsKey);
+    reportedPlacements.set(element, statsKey);
+    reportBlocked(surface, event);
+    console.log(isNewMix ? "Mix removed:" : "Duplicate Mix placement removed:", event);
+  }
 
   return {
     matched: true,
@@ -79,13 +80,17 @@ function applyBlock(target, event, surface, mixKey, triggerLink) {
     alreadyBlocked: false,
     unresolved: false,
     candidate: null,
-    reported: true,
+    reported: Boolean(event),
     countLifetime: isNewMix
   };
 }
 
-export function handleMixLink(link, { captureCandidate = true } = {}) {
-  if (!isMixUrl(link.href, window.location.href)) {
+export function handleMixLink(link, {
+  captureCandidate = true,
+  rules = STRICT_BLOCKING_RULES
+} = {}) {
+  const surface = isMixUrl(link.href, window.location.href) && getLinkSurface(link);
+  if (!surface || !rules[surface] || isInVideoPreview(link)) {
     return {
       matched: false,
       removed: false,
@@ -95,22 +100,17 @@ export function handleMixLink(link, { captureCandidate = true } = {}) {
     };
   }
 
-  const surface = getLinkSurface(link);
-  const target = resolveRemovalTarget(link, surface, !isWatchPage());
+  const target = resolveRemovalTarget(link, surface);
   const mixKey = getMixKey(link.href, window.location.href);
 
   if (!target) {
-    const reason = isWatchPage()
-      ? "watch-page-no-renderer"
-      : "no-removal-target";
-
     return {
       matched: true,
       removed: false,
       alreadyBlocked: false,
       unresolved: true,
       candidate: captureCandidate
-        ? createUnresolvedCandidate(link, surface, reason)
+        ? createUnresolvedCandidate(link, surface, "no-known-card")
         : null,
       candidateDropped: !captureCandidate
     };
@@ -118,7 +118,7 @@ export function handleMixLink(link, { captureCandidate = true } = {}) {
 
   const blockedMixKey = getBlockedRendererMixKey(target.element);
   const rendererMarked = target.element.hasAttribute("data-mix-blocked");
-  const rendererReported = reportedBlockedElements.has(target.element);
+  const rendererReported = reportedPlacements.has(target.element);
 
   if (isPreviouslyHandledMix({
     blockedMixKey,
@@ -143,12 +143,14 @@ export function handleMixLink(link, { captureCandidate = true } = {}) {
       blockedMixKey === mixKey
   });
   if (!eligibility.eligible) {
+    const standaloneRdLink = eligibility.standaloneSignals.length > 0;
     return {
       matched: true,
       removed: false,
       alreadyBlocked: false,
-      unresolved: true,
-      candidate: captureCandidate
+      unresolved: !standaloneRdLink,
+      standaloneRdLink,
+      candidate: captureCandidate && !standaloneRdLink
         ? createUnresolvedCandidate(
             link,
             surface,
@@ -156,18 +158,11 @@ export function handleMixLink(link, { captureCandidate = true } = {}) {
             { eligibility, target }
           )
         : null,
-      candidateDropped: !captureCandidate
+      candidateDropped: !captureCandidate && !standaloneRdLink
     };
   }
 
-  const event = createBlockDecisionRecord(
-    link,
-    surface,
-    target,
-    eligibility
-  );
-
-  return applyBlock(target, event, surface, mixKey, link);
+  return applyBlock(target, surface, mixKey, link, eligibility);
 }
 
 export { restoreRecycledBlockedRenderers };

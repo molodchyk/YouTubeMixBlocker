@@ -14,6 +14,8 @@ The extension runs only on YouTube pages. It detects and removes YouTube Mix rec
 
 Settings and lifetime counters are stored in `chrome.storage.local`. They remain on the user's device until the user resets them or removes the extension.
 
+Browser administrators can provide blocking rules through `chrome.storage.managed`. **Export blocking policy** downloads the active blocking rules and a lock flag as a local JSON file.
+
 For the current YouTube page in each open tab, the extension temporarily stores diagnostic evidence in `chrome.storage.session`. This can include:
 
 - the YouTube page URL, title, route, language, and viewport;
@@ -32,6 +34,8 @@ YouTube Mix Blocker does not make network requests while it is installed and run
 ## Voluntary Diagnostic Export
 
 The popup's **Copy page log** button copies the current local diagnostic report to the clipboard only after the user clicks it. The extension does not upload the report. A copied report can contain YouTube URLs and visible page text, so the popup asks the user to review it before voluntarily sharing it with the developer or anyone else.
+
+Under **Email feedback**, the Gmail and Outlook links open the selected webmail service with the developer's address, a generic subject, and a prompt. The user chooses what to paste and send.
 
 ## Optional Uninstall Feedback
 

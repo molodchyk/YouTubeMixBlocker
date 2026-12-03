@@ -86,13 +86,33 @@ export function getEventTitle(event) {
     "Mix";
 }
 
-export function getEventVideoIds(event) {
-  const values = [
-    event?.videoId,
-    event?.card?.primaryVideoId
-  ].filter(Boolean);
+export function hasCleanedWatchLink(state) {
+  const page = state.diagnosticContext?.page;
+  const events = state.currentPageUrlCleanEvents;
+  if (page?.pathname !== "/watch" || !page.url || !Array.isArray(events)) {
+    return false;
+  }
 
-  return [...new Set(values)].slice(0, 2);
+  return events.some(event => {
+    try {
+      return new URL(event.cleanedUrl, page.url).href === page.url;
+    } catch (_error) {
+      return false;
+    }
+  });
+}
+
+export function getStandaloneVideoUrl(event) {
+  const ids = new Set([
+    event?.videoId,
+    event?.triggerLink?.videoId,
+    event?.card?.primaryVideoId,
+    event?.card?.primaryLink?.videoId
+  ].filter(Boolean));
+  const [id] = ids;
+  return ids.size === 1 && typeof id === "string" && /^[A-Za-z0-9_-]{11}$/.test(id)
+    ? `https://www.youtube.com/watch?v=${id}`
+    : "";
 }
 
 export function isEventMarked(userIssues, eventId) {

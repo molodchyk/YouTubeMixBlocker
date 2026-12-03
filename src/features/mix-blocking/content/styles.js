@@ -3,8 +3,13 @@
 
 const STYLE_ID = "youtube-mix-blocker-player-styles";
 
-export function installMixBlockingStyles() {
-  if (document.getElementById(STYLE_ID)) return;
+export function setEndScreenBlockingStyleEnabled(enabled) {
+  const installed = document.getElementById(STYLE_ID);
+  if (installed) {
+    installed.disabled = !enabled;
+    return;
+  }
+  if (!enabled) return;
 
   const style = document.createElement("style");
   style.id = STYLE_ID;

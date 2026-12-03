@@ -16,19 +16,35 @@ This document records Chrome behavior that should stay stable across releases, e
 - Search results pages: `/results`.
 - Home and recommendation surfaces.
 - Watch-page sidebar recommendations: `/watch`.
+- End-screen recommendations in the video player.
 - Watch URL cleanup for URLs containing Mix playlist parameters.
+
+## Blocking Settings
+
+- Strict defaults enable all card surfaces and Mix link cleanup. The options page can change each rule independently.
+- Turning off a card surface restores extension-hidden renderers in open YouTube tabs. Link changes apply to subsequent navigation.
+- A pause suspends all blocking rules for 15 minutes. Open tabs restore hidden cards, and subsequent navigation keeps Mix links intact until the pause expires or the user resumes blocking.
+- A prepared or administrator lock cancels any active pause. While the lock is active, the background rejects pause requests.
+- Extension settings writes enforce the effective install and policy state. See [managed installation](docs/managed-installation.md) for how a prepared or policy-provided lock is applied.
 
 ## Mix Detection
 
 - A Mix URL is currently detected by a `list=RD...` query parameter.
-- A renderer is block-eligible only when that URL is a visible primary, title,
-  or thumbnail action; the target is the direct RD anchor; or the renderer has
-  an explicit Mix marker such as a radio renderer, `content-id-RD`,
-  `data-is-mix`, `list-type=mix`, or an exact system Mix label/overlay.
+- A renderer with an RD link is block-eligible when the URL is a visible primary,
+  title, or thumbnail action, when the target is a known end-screen RD anchor,
+  or when the renderer has an explicit Mix marker such as a radio renderer,
+  `content-id-RD`, `data-is-mix`, `list-type=mix`, or an exact system Mix label or overlay.
+- A single-video thumbnail, a standard video duration overlay, or a visible
+  standalone title link to the same video establishes a standalone card when
+  its renderer has no Mix or collection evidence. The card stays visible and
+  its radio parameters can be cleaned during navigation.
+- YouTube's inline video preview and its loader are outside the recommendation surfaces.
 - A lone hidden or secondary RD link must not remove an otherwise ordinary
   renderer. It is retained as a bounded unresolved diagnostic candidate with
   the reason, link role, visibility, target, and compact card evidence.
-- The card/container around the matching link is selected by renderer-level containers when possible.
+- Blocking targets known renderer-level cards and end-screen anchors. A link
+  outside a known card is recorded as bounded diagnostic evidence.
+- Keep hidden renderers attached so changes to the blocking rules can restore them.
 - Every handled card produces an explicit decision/action record before the page is modified.
 - A record includes the trigger link, target-resolution strategy, action, surface, Mix/video identifiers, visible card metadata, selected element identity and visibility data, and bounded DOM structure.
 - Non-Mix playlist identifiers such as `PL...` must not be treated as Mixes.
@@ -49,6 +65,8 @@ This document records Chrome behavior that should stay stable across releases, e
 - Mutation-driven scans must coalesce overlapping renderer roots, cancel pending roots at a page-session boundary, avoid duplicate same-URL full scans, and report batching/drop counters without delaying relevant `href` or Mix-marker changes.
 - If YouTube recycles a soft-blocked renderer into an ordinary non-Mix card, the extension must restore the element's prior hidden/display state; if it recycles the renderer into a different Mix, that new decision must be scanned and recorded.
 - **Copy page log** is a voluntary clipboard export. It must never upload automatically and must retain a visible review-before-sharing notice.
+- **Open video** opens a plain YouTube watch URL for a hidden card with an unambiguous video ID. Reapplying blocking to the same Mix placement on the same renderer does not count it twice.
+- **Email feedback** shows Gmail and Outlook web links and a selectable developer address. The links pass a generic subject and prompt. The user chooses whether to paste the reviewed page log.
 
 ## Home Grid Gap Handling
 
@@ -58,7 +76,7 @@ Rules:
 
 - Keep `ytd-rich-item-renderer` nodes in DOM order. Do not move lower cards upward with DOM insertion APIs.
 - Avoid hard-removing normal rich-item Mix renderers on the home grid; YouTube may refill/re-render the same items and still leave row gaps.
-- Remove only truly empty rich-item shells whose direct `#content` has no child elements, links, images, thumbnails, or text.
+- Preserve rich-item shells through loading so YouTube can fill them with recommendations.
 - Use bounded visual compaction with flex `order` only for the early visible home-feed rows where Mix gaps appear.
 - Treat soft-blocked Mix items, unhydrated rich items, and ad-blocker hollow rich items as unavailable layout slots.
 - Treat a rich item as usable only when its outer box and visible link/thumbnail area are present.

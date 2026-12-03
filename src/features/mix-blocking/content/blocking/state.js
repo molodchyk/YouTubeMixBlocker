@@ -84,11 +84,13 @@ function withSoftBlockTemporarilyDisabled(element, callback) {
 export function markRendererBlocked(element, {
   action,
   mixKey,
+  surface,
   triggerLink
 }) {
   rememberOriginalState(element, triggerLink);
   const state = originalStates.get(element);
 
+  state.surface = surface;
   state.triggerLink = triggerLink;
   element.setAttribute("data-mix-blocked", "true");
   element.setAttribute("data-ymb-block-action", action);
@@ -213,7 +215,8 @@ function restoreRenderer(element) {
 
 export function restoreRecycledBlockedRenderers(
   roots,
-  baseUrl = window.location.href
+  baseUrl = window.location.href,
+  rules
 ) {
   const blocked = new Set();
 
@@ -226,7 +229,9 @@ export function restoreRecycledBlockedRenderers(
 
   let restored = 0;
   blocked.forEach(element => {
+    const surface = originalStates.get(element)?.surface;
     if (
+      rules?.[surface] !== false &&
       !shouldRestoreSoftRenderer(element, baseUrl) &&
       !shouldRestoreEndScreenSuggestion(element, baseUrl)
     ) {

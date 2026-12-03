@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="blockingSettingsTitle">Blocking settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-content">
+      <header class="options-header">
+        <img class="brand-icon" src="../icon-64.png" width="48" height="48" alt="">
+        <div>
+          <p data-i18n="popupTitle">YouTube Mix Blocker</p>
+          <h1 data-i18n="blockingSettingsTitle">Blocking settings</h1>
+        </div>
+      </header>
+
+      <p id="settingsError" class="settings-error" role="status" hidden></p>
+      <div class="options-layout">
+        <section class="options-panel" aria-labelledby="rulesHeading">
+          <h2 id="rulesHeading" data-i18n="blockingWhere">Hide Mix cards</h2>
+          <p id="pauseNotice" role="status" hidden data-i18n="blockingPausedSettings">Blocking is paused. Changes take effect when blocking resumes.</p>
+          <fieldset id="blockingRules" aria-labelledby="rulesHeading" disabled>
+            <label class="options-row"><span data-i18n="blockingHome">Home and other recommendations</span><input type="checkbox" data-rule="recommendations" checked></label>
+            <label class="options-row"><span data-i18n="popupSearchResults">Search results</span><input type="checkbox" data-rule="search" checked></label>
+            <label class="options-row"><span data-i18n="popupWatchSidebar">Watch sidebar</span><input type="checkbox" data-rule="watchSidebar" checked></label>
+            <label class="options-row"><span data-i18n="popupEndScreen">End screen</span><input type="checkbox" data-rule="endScreen" checked></label>
+            <label class="options-row playback-row">
+              <span>
+                <strong data-i18n="blockingCleanLinks">Open selected videos without a Mix</strong>
+                <small data-i18n="blockingCleanLinksHint">This also applies to Mix links you open directly.</small>
+              </span>
+              <input type="checkbox" data-rule="cleanMixLinks" checked>
+            </label>
+            <button type="button" id="restoreStrict" data-i18n="blockingRestoreStrict">Restore Strict defaults</button>
+          </fieldset>
+        </section>
+
+        <section class="options-panel" aria-labelledby="lockHeading">
+          <h2 id="lockHeading" data-i18n="blockingManaged">Managed installation</h2>
+          <label class="options-row lock-row" id="prepareLockRow">
+            <span data-i18n="blockingLockWhenForced">Lock blocking settings when force-installed</span>
+            <input id="prepareLock" type="checkbox" aria-describedby="lockStatus" disabled>
+          </label>
+          <p id="lockStatus" role="status" data-i18n="blockingLockHint">The lock activates after an administrator force-installs the extension in this browser profile.</p>
+          <div class="policy-export">
+            <button type="button" id="exportPolicy" data-i18n="blockingExportPolicy" aria-describedby="policyHint" disabled>Export blocking policy</button>
+            <p id="policyHint" data-i18n="blockingExportHint">Download the active rules for an administrator to apply as a locked configuration on another profile or device.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

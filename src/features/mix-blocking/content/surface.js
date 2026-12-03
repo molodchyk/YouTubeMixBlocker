@@ -23,6 +23,10 @@ export function findEndScreenSuggestion(element) {
   ) || null;
 }
 
+export function isInVideoPreview(element) {
+  return Boolean(element.closest("ytd-video-preview, ytd-video-preview-loader"));
+}
+
 export function getLinkSurface(link) {
   return findEndScreenSuggestion(link)
     ? "endScreen"

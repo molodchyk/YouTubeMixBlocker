@@ -152,6 +152,53 @@ test("keeps a blocked renderer hidden while its trigger is still a Mix", () => {
   assert.equal(renderer.getAttribute("data-mix-blocked"), "true");
 });
 
+test("restores a hidden Mix when the user turns off its surface", () => {
+  const link = createLink("https://www.youtube.com/watch?v=a&list=RDa");
+  const renderer = createRenderer(link);
+  markRendererBlocked(renderer, {
+    action: "soft-collapse-renderer",
+    mixKey: "a|RDa",
+    surface: "search",
+    triggerLink: link
+  });
+  renderer.hidden = true;
+  renderer.style.setProperty("display", "none", "important");
+
+  assert.equal(restoreRecycledBlockedRenderers(
+    [renderer],
+    "https://www.youtube.com/results",
+    { search: false, recommendations: true }
+  ), 1);
+  assert.equal(renderer.hidden, false);
+  assert.equal(renderer.style.getPropertyValue("display"), "");
+  assert.equal(renderer.hasAttribute("data-mix-blocked"), false);
+});
+
+test("restores a recycled single video even when its radio URL stays the same", () => {
+  const link = createLink("https://www.youtube.com/watch?v=a&list=RDa");
+  const renderer = createRenderer(link);
+  markRendererBlocked(renderer, {
+    action: "soft-collapse-renderer",
+    mixKey: "a|RDa",
+    triggerLink: link
+  });
+  renderer.hidden = true;
+  renderer.style.setProperty("display", "none", "important");
+
+  const find = renderer.querySelector;
+  renderer.querySelector = selector => (
+    selector === "yt-thumbnail-view-model" ? {} : find(selector)
+  );
+  const restored = restoreRecycledBlockedRenderers(
+    [renderer],
+    "https://www.youtube.com/"
+  );
+
+  assert.equal(restored, 1);
+  assert.equal(renderer.hidden, false);
+  assert.equal(renderer.hasAttribute("data-mix-blocked"), false);
+});
+
 test("restores when only a stale secondary Mix link remains", () => {
   const triggerLink = createLink(
     "https://www.youtube.com/watch?v=a&list=RDa"

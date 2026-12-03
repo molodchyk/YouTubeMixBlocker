@@ -45,16 +45,25 @@ export function isAllowedContentSender(sender) {
   }
 }
 
-export function isAllowedExtensionPageSender(sender) {
-  if (sender.id !== chrome.runtime.id || sender.tab) return false;
+function getOwnExtensionDocument(sender) {
+  if (sender.id !== chrome.runtime.id) return null;
 
   try {
     const url = new URL(sender.documentUrl || sender.url || "");
     return url.protocol === "chrome-extension:" &&
-      url.hostname === chrome.runtime.id;
+      url.hostname === chrome.runtime.id ? url : null;
   } catch (_error) {
-    return false;
+    return null;
   }
+}
+
+export function isAllowedExtensionPageSender(sender) {
+  return !sender.tab && Boolean(getOwnExtensionDocument(sender));
+}
+
+export function isAllowedBlockingOptionsSender(sender) {
+  return (sender.frameId ?? 0) === 0 &&
+    getOwnExtensionDocument(sender)?.pathname === "/options/options.html";
 }
 
 function hasMessageIdentity(message) {

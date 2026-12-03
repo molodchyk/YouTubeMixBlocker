@@ -25,6 +25,7 @@ function createClassList() {
 
 function createElements() {
   return {
+    cleanedWatchLink: { classList: createClassList() },
     copyPageLog: { disabled: false, textContent: "" },
     currentPageBlocked: { textContent: "" },
     currentPageEmpty: { classList: createClassList() },
@@ -38,12 +39,18 @@ function createElements() {
       textContent: ""
     },
     pageBlockedPlacements: { textContent: "" },
+    pageLog: {
+      toggleAttribute(name, value) {
+        this[name] = value;
+      }
+    },
     pageSurfaceBreakdown: {
       childElementCount: 0,
       classList: createClassList(),
       replaceChildren() {}
     },
-    reportMissedMix: { disabled: false, textContent: "" }
+    pageUniqueLists: { classList: createClassList() },
+    reportMissedMix: { classList: createClassList(), disabled: false }
   };
 }
 
@@ -104,6 +111,8 @@ test("keeps a failed capture status through normal popup renders", async () => {
     );
     assert.equal(elements.manualCaptureStatus.classList.contains("hidden"), false);
     assert.equal(elements.reportMissedMix.disabled, false);
+    assert.equal(elements.reportMissedMix.classList.contains("hidden"), false);
+    assert.equal(elements.pageLog["data-capture-ready"], false);
   } finally {
     globalThis.chrome = originalChrome;
   }
@@ -143,6 +152,11 @@ test("clears a local failure when a successful retry is persisted", async () => 
       getContext: createContext,
       render(state) {
         rendered.push(state);
+        renderDiagnosticsPanel(state, elements, {
+          formatNumber: String,
+          getMessage,
+          onIssue() {}
+        });
       }
     });
 
@@ -153,6 +167,8 @@ test("clears a local failure when a successful retry is persisted", async () => 
     assert.equal(actions.getCaptureMessageKey(), "");
     assert.equal(actions.isCapturePending(), false);
     assert.equal(rendered.length, 1);
+    assert.equal(elements.pageLog["data-capture-ready"], true);
+    assert.equal(elements.reportMissedMix.classList.contains("hidden"), true);
   } finally {
     globalThis.chrome = originalChrome;
   }

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   hasReasonableMessageSize,
+  isAllowedBlockingOptionsSender,
   isAllowedContentSender,
   isAllowedExtensionPageSender,
   isValidContentMessage,
@@ -29,6 +30,20 @@ test("separates YouTube content senders from extension-page senders", () => {
   assert.equal(isAllowedContentSender(contentSender), true);
   assert.equal(isAllowedExtensionPageSender(contentSender), false);
   assert.equal(isAllowedExtensionPageSender(popupSender), true);
+});
+
+test("allows a top-level options tab to edit blocking settings", () => {
+  const options = {
+    id: "extension-id",
+    url: "chrome-extension://extension-id/options/options.html",
+    tab: { id: 8 },
+    frameId: 0
+  };
+  assert.equal(isAllowedBlockingOptionsSender(options), true);
+  assert.equal(isAllowedExtensionPageSender(options), false);
+  assert.equal(isAllowedBlockingOptionsSender({ ...options, frameId: 1 }), false);
+  assert.equal(isAllowedBlockingOptionsSender({ ...options, id: "another-extension" }), false);
+  assert.equal(isAllowedBlockingOptionsSender({ ...options, url: "https://www.youtube.com/options/options.html" }), false);
 });
 
 test("validates content schemas, issue targets, and payload size", () => {

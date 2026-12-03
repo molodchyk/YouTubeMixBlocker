@@ -5,6 +5,9 @@ import {
   forgetTabDiagnostics
 } from "../../features/diagnostics/background/index.js";
 import {
+  getBlockingSettings
+} from "../../features/blocking-settings/background/runtime.js";
+import {
   clearBadge,
   initializeStoredState
 } from "../../features/stats/background/index.js";
@@ -17,10 +20,13 @@ import {
   registerMessageRouter,
 } from "./messageRouter.js";
 
-configureUninstallFeedback().catch(() => {});
+if (process.env.NODE_ENV !== "development") {
+  configureUninstallFeedback().catch(() => {});
+}
 registerMessageRouter();
 
 chrome.runtime.onInstalled.addListener(() => {
+  getBlockingSettings().catch(() => {});
   initializeStoredState().catch(() => {});
 });
 

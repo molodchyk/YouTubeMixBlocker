@@ -18,6 +18,9 @@ A small Chrome extension that removes YouTube Mix recommendations from YouTube p
 - Blocks YouTube Mix cards in watch-page sidebar and end-screen suggestions.
 - Removes empty home-grid spaces left behind after Mix cards are blocked.
 - Cleans Mix watch URLs by removing Mix playlist parameters.
+- Offers individual blocking controls and an optional [force-install settings lock](docs/managed-installation.md) in **Blocking settings** in development builds.
+- Lets users pause blocking for 15 minutes from the popup when their settings are unlocked.
+- Opens an individual video without its Mix from **Hidden on this page** when the card identifies a video.
 - Includes an optional popup with counters for blocked Mixes and cleaned URLs.
 - Includes bounded, local-only page diagnostics with explicit visible-card capture for missed Mixes; reports can be copied voluntarily when troubleshooting.
 - Keeps the badge counter disabled by default.
@@ -35,21 +38,24 @@ Install the published extension from the [Chrome Web Store](https://chromewebsto
    npm install
    ```
 
-2. Build the Chrome extension:
+2. Start the development watcher:
 
    ```powershell
-   npm run build
+   npm run dev
    ```
 
-3. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the generated `dist/` directory.
+3. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select `dist-dev/` once. Chrome labels it **YouTube Mix Blocker (Dev)**.
+
+Keep the watcher running while testing. A successful build reloads the extension and refreshes the active tab when it is on YouTube. Start `npm run dev` again after stopping the watcher or restarting the computer.
 
 ## Development
 
-Source files live in `src/`. Build output is generated into `dist/`.
+Source files live in `src/`. Live development builds go into `dist-dev/`. `npm run build` generates `dist/` for release verification and packaging.
 
 Useful commands:
 
 ```powershell
+npm run dev
 npm run build
 npm test
 npm run audit:structure
@@ -78,6 +84,7 @@ npm run check
 - `docs/` - diagnostics, Chrome Web Store automation fields, privacy form answers, and release checks.
 - `docs/storage-ownership.md` - browser-storage keys, owners, schemas, migrations, retention, and quota policy.
 - `dist/` - generated Chrome build.
+- `dist-dev/` - stable unpacked folder for live testing.
 - `EXTENSION_SPEC.md` - Chrome behavior notes and release rules.
 - `store-listing/chrome-web-store/` - Chrome Web Store listing text, screenshots, promo images, and review notes.
 - `release/` - locally generated upload packages.
@@ -109,6 +116,8 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## Feedback
 
 Feedback is welcome. You can leave a review on the [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga), open an issue on GitHub, or write to [molodchykr@gmail.com](mailto:molodchykr@gmail.com).
+
+On YouTube, use **A visible Mix was missed** or open **Hidden on this page** to report a blocking issue. **Email feedback** shows Gmail and Outlook web links and the developer's email address. Choose a service to open a draft and add a reviewed page log if useful.
 
 ## Support
 

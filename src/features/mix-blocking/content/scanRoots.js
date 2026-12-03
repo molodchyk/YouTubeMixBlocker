@@ -45,6 +45,9 @@ export function isRelevantMixScanRoot(root, context = {}) {
   if (attributeName === "href") {
     return Boolean(target.matches?.("a"));
   }
+  if (attributeName === "overlay-style") {
+    return Boolean(target.matches?.("ytd-thumbnail-overlay-time-status-renderer"));
+  }
   if (["data-is-mix", "list-type"].includes(attributeName)) return true;
   if (["aria-label", "title"].includes(attributeName)) {
     const value = target.getAttribute?.(attributeName) || "";

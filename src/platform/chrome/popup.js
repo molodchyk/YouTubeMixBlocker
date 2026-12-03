@@ -18,8 +18,8 @@ export function getManifest() {
   return chrome.runtime.getManifest();
 }
 
-export function getMessage(key, fallback = "") {
-  return chrome.i18n.getMessage(key) || fallback || key;
+export function getMessage(key, fallback = "", substitutions) {
+  return chrome.i18n.getMessage(key, substitutions) || fallback || key;
 }
 
 export function getUiLanguage() {

@@ -16,7 +16,11 @@ import {
   MANUAL_CARD_SELECTOR,
   MANUAL_SIGNAL_SELECTOR
 } from "./analysis.js";
-import { findEndScreenSuggestion, getCurrentSurface } from "../surface.js";
+import {
+  findEndScreenSuggestion,
+  getCurrentSurface,
+  isInVideoPreview
+} from "../surface.js";
 import { findPotentialCard } from "../targetResolver.js";
 
 const MAX_CAPTURED_CANDIDATES = 20;
@@ -56,6 +60,7 @@ function collectVisibleCards() {
   const records = [];
 
   sources.forEach(source => {
+    if (isInVideoPreview(source)) return;
     const card = findPotentialCard(source) ||
       (source.matches?.(MANUAL_CARD_SELECTOR) ? source : null);
     if (

@@ -24,17 +24,23 @@ The extension is intended to:
 | Block Mix cards on search results | Yes | Yes | Needs retest | Blocks visible primary `list=RD` actions and explicit YouTube Mix renderers; a lone hidden or secondary RD link is retained and logged for diagnosis. |
 | Block Mix cards on recommendations | Yes | Yes | Chrome manually verified | Soft-collapses the outer `ytd-rich-item-renderer` on the home grid and visually compacts the early feed rows without DOM reordering. |
 | Block Mix cards in watch-page sidebar | Yes | Yes | Chrome manually verified | Soft-collapses sidebar Mix renderers instead of removing them so YouTube continuation loading does not leave stuck spinners. |
-| Remove empty recommendation grid slots | Yes | Yes | Chrome manually verified | On the home page, removes truly empty `ytd-rich-item-renderer` shells and skips hidden/hollow rich items left by Mix blocking or ad blockers during early-row compaction. |
+| Fill gaps in early Home feed rows | Yes | Yes | Chromium and Brave fixtures | Compacts the ready recommendations across hidden Mixes and hollow slots while preserving loading cards for YouTube to fill. |
 | Block Mix cards added after page load | Yes | Yes | Needs retest | Uses a `MutationObserver` because YouTube is a SPA. |
 | Clean watch URLs | Yes | Yes | Needs retest | Redirects direct Mix watch URLs to the plain video URL and sanitizes YouTube SPA history writes. |
-| Popup all-time counters | Yes | Yes | Needs retest | Tracks total blocked Mix cards, surface breakdown, and cleaned Mix URLs; updates live while popup is open. |
-| Per-page diagnostic log | Yes | Yes | Automated tests; needs Chrome retest | Schema v2 records build/environment, pre-removal evidence, decisions/actions, URL cleanup, coalesced scan health, active missed-Mix viewport capture, communication health, issue markers, and explicit count/byte truncation in session storage. |
-| Optional current-page badge counter | Yes | Yes | Needs retest | Disabled by default; resets on full page loads and YouTube SPA navigation. |
-| Popup theme mode | Yes | Yes | Needs retest | Supports system, light, and dark modes. |
+| Popup all-time counters | Yes | Yes | Chromium toolbar fixture | Tracks total blocked Mix cards, surface breakdown, and cleaned Mix URLs; updates live while popup is open. |
+| Per-page diagnostic log | Yes | Yes | Unit tests and Chromium toolbar fixture | Schema v2 records build/environment, card evidence, decisions, URL cleanup, scan health, capture results, issue markers, and retention. The popup exposes a local copy and a feedback email draft. |
+| Optional current-page badge counter | Yes | Yes | Chromium toolbar fixture | Disabled by default. Resets on full page loads and YouTube SPA navigation. |
+| Popup theme mode | Yes | Yes | Chromium toolbar fixture | Supports system, light, and dark modes. |
 | Chrome runtime locale bundles | Yes | Yes | JSON validated | Chrome has 66 tracked locale bundles. Translation completeness varies; missing reviewed strings fall back to English. |
 | Chrome Web Store long-description files | Yes | Yes | Needs human review | Plain text files exist for all 66 Chrome locales; existing reviewed translations are preserved, while detailed diagnostics disclosure stays in the privacy and reviewer documentation. |
 | Optional Chrome uninstall feedback page | Yes | Yes | Syntax checked | Opens `https://molodchyk.com/youtube-mix-blocker/uninstall/` with only source, version, and UI-language parameters. |
 | Chrome build target | Yes | Yes | Syntax checked | `npm run build` outputs `dist/`. |
+| Individual blocking controls | Yes | Yes | Isolated Chromium, 3 December 2026 | The popup opens Blocking settings. Strict defaults, live card restoration on four surfaces, link cleanup with a timestamp, and ordinary playlist preservation passed on fixtures. |
+| Timed pause and early resume | Yes | Yes | Isolated Chromium, 3 December 2026 | Dev build `1.5.4+3d60c5650225-dev` restored cards across all four surfaces and preserved Mix links during the pause. The popup and open tabs resumed at the deadline. Early resume kept the saved choices and did not add duplicate placements. |
+| Open an individual video from a hidden card | Yes | Yes | Native Chromium toolbar, 3 December 2026 | The popup opened the plain watch URL in a new tab. A card without an identifiable video offered no recovery link. |
+| Pause under a managed settings lock | Yes | Yes | Native Alpine Chromium 158, 3 December 2026 | Build `1.5.4+e8dd0f5d88cd` ended an active pause when a prepared lock took effect. Both types of lock hid the pause control and rejected new requests. A signed update preserved the administrator lock. |
+| Lock choices on force-install | Yes | Yes | Native Alpine Chromium 158, 3 December 2026 | For source build `1.5.4+79fd907c9cfd`, native policy promoted an editable signed install to a force-install and froze all five chosen rules. Fresh policy deployment applied the administrator rules. A signed update from test version `1.5.4.1` to `1.5.4.2` preserved the administrator lock. Each locked state rejected an edit. |
+| Native Chrome policy on Windows | Yes | Yes | Isolated Chromium 159, 3 December 2026 | The published `1.5.4+3059a950766a` installed through the native `ExtensionInstallForcelist` policy and Chrome disabled its on/off switch. The current build read both managed policy values with their exact types. Chromium rejected the locally signed candidate as an off-store force-install on the unmanaged host. |
 
 ## Confirmed Working
 
@@ -50,6 +56,43 @@ The extension is intended to:
 - `npm run verify:locales` checks 66-locale bundle and listing-file coverage; it does not claim every string has a human-reviewed translation.
 - Pure Mix URL and diagnostic-state tests pass with `npm test`.
 - Import-graph and source-structure audits run through `npm run verify:imports` and `npm run audit:structure`.
+- On 3 December 2026, the unpacked `1.5.4+9cd9cb12cd22` build displayed the
+  current page count and cleaned-link indicator in a native Chromium toolbar
+  popup on a YouTube watch fixture. The report actions appeared after capture,
+  the exported JSON included both issue types, and the email link contained a
+  generic subject and prompt. The saved theme, badge, and area breakdown applied
+  after a browser restart. The offsite popup showed lifetime statistics. The
+  320 px layout check and all 88 tests in `npm run check` passed. The updated
+  storefront popup template passed layout checks for all 66 locales.
+- On 3 December 2026, a Home feed fixture showed that `1.5.4+9cd9cb12cd22`
+  removed a loading card with an empty direct `#content`. The ordinary video
+  added to that card never appeared. Build `1.5.4+49a19a2c6aa1` kept the same
+  node in its original DOM position through loading, showed the resulting
+  video, blocked a confirmed Mix, and brought ready cards ahead of the shelf
+  in Chromium and Brave. In an instrumented 50-card layout pass, the geometry
+  reads fell from 75 to 36 and computed-style reads from 76 to 36. The 12
+  backfill cards kept their visual order.
+- The same build kept 19 ordinary results visible in a live Chromium search
+  and three in a live Brave 1.100.62 search for `lofi music`. On the sampled
+  watch page, six Chromium and three Brave recommendations with radio URLs
+  remained visible. A recommendation click in each browser loaded the selected
+  video with the Mix removed. Both browsers passed the Home, search, sidebar
+  and end-screen fixtures. Brave also passed the toolbar popup, diagnostic
+  export and settings persistence checks. All 88 tests and the local ZIP
+  passed `npm run check` and `npm run verify:release`.
+  [Brave release used for testing](https://github.com/brave/brave-browser/releases/tag/v1.100.62)
+- On 3 December 2026, build `1.5.4+e088d3c9d170` replaced the popup's
+  system mail handoff with an expandable choice of Gmail and Outlook. Native
+  toolbar clicks in clean Chromium and Brave profiles revealed both services
+  and the selectable email address. Each service link opened a new browser tab
+  with the developer address, generic subject and prompt. The live checks
+  used signed-out profiles. All 88 tests and package verification passed.
+- On 3 December 2026, `npm run dev` built into the stable `dist-dev/` folder.
+  Chromium with Developer mode enabled reloaded the same unpacked extension
+  and refreshed the active YouTube tab after a source edit. A syntax error
+  kept the previous build active. The corrected edit took about 2.5 seconds
+  to appear in the active tab. A background YouTube tab stayed on its
+  existing document.
 
 ## Needs Manual Testing
 
@@ -112,6 +155,33 @@ The extension is intended to:
 
 ## Open Investigation
 
+- **Live watch-page reproduction, 3 December 2026.** On a public lofi watch
+  page, isolated Chromium running `1.5.4+8300f0b06979` collapsed 19 of 20
+  ordinary recommendations. The hidden lockups had single-video thumbnails
+  and duration badges, with `RD...` on both the title and thumbnail URLs.
+  Build `1.5.4+79aec9ce615d` kept the 19 cards in the layout. After dismissing
+  the consent dialog in that isolated profile, clicking a preserved radio
+  recommendation opened the matching video with `list` and `start_radio`
+  removed. The player reached media ready state 4. The open signed-in search
+  sample had 38 visible video cards and no radio links in the loaded DOM.
+- A separate Chromium fixture reproduced a whole search section disappearing
+  when the heuristic selected a broad parent for an unfamiliar link. The
+  patched build preserved the section and ordinary home, search and sidebar
+  cards. Genuine Mix fixtures passed on all three surfaces and the end screen.
+  Manual capture kept the ordinary radio-linked video as context, and all 87
+  automated tests passed.
+- The 2 December 2026 report describes missing music videos on the Chrome
+  1.5.4 home feed. A page log from the affected layout is still needed to
+  determine what was hidden.
+- On 3 December 2026, an isolated Chromium fixture derived from the July
+  page log reproduced two issues on `1.5.4+3059a950766a`. One genuine Mix
+  and its inline preview counted as two placements, and ordinary playlist
+  collection styling produced a possible-miss record. The local build
+  `1.5.4+8300f0b06979` counted one Mix, preserved the preview and ordinary
+  video, and included the playlist as context in manual capture. Search,
+  watch sidebar, end-screen and watch URL fixtures passed, along with all
+  82 automated tests.
+
 - High priority: Chrome 1.5.3 uninstall feedback contains a cluster of reports
   that ordinary songs and music videos are being blocked. Seven of 17 users
   selected `blocked_incorrectly`; four written reports explicitly describe
@@ -126,6 +196,7 @@ The extension is intended to:
 
 - Add sanitized DOM fixtures when user-provided page logs reveal a new YouTube renderer shape.
 - Human-review first-pass Chrome Web Store translations before publishing.
+- Verify the [managed settings lock](docs/managed-installation.md) with the new Chrome Web Store package on Windows. The local signed installation and update passed on Linux.
 - Keep `CHANGELOG.md` updated when behavior changes.
 
 ## Project Structure Notes
@@ -135,6 +206,6 @@ The extension is intended to:
 - Edit Chrome extension locale metadata in `src/chrome/_locales/`.
 - Run `npm run sync:chrome-locales` after changing generated Chrome locale additions or Chrome store listing footer shape.
 - Run `npm run build` to regenerate the Chrome build in `dist/`.
-- Load `dist/` in Chrome as the unpacked extension.
+- For ongoing testing, start `npm run dev` and load `dist-dev/` once.
 - Keep Chrome Web Store long descriptions in `store-listing/chrome-web-store/` as paste-ready plain text.
 - Keep observed YouTube DOM notes in `YOUTUBE_ELEMENTS.md`.

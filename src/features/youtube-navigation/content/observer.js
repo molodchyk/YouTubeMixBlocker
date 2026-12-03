@@ -106,6 +106,7 @@ export function observePageChanges(onElementsAdded, options = {}) {
       "data-is-mix",
       "href",
       "list-type",
+      "overlay-style",
       "title"
     ],
     childList: true,

@@ -32,6 +32,23 @@ test("keeps an ordinary collection card as context only", () => {
   assert.equal(playlist.confidence, "context");
 });
 
+test("records a standalone radio-linked video as context", () => {
+  const video = analyzeManualCandidate({
+    hasMixUrl: true,
+    hasStandaloneVideoEvidence: true,
+    hasMixText: true
+  });
+  assert.equal(video.confidence, "context");
+  assert.ok(video.evidence.includes("url:list=RD"));
+
+  const explicitMix = analyzeManualCandidate({
+    hasMixUrl: true,
+    hasStandaloneVideoEvidence: true,
+    hasRdMarker: true
+  });
+  assert.equal(explicitMix.likely, true);
+});
+
 test("keeps user playlists named Mix as context without a system signal", () => {
   const namedPlaylist = analyzeManualCandidate({
     hasMixText: true,

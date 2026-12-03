@@ -19,9 +19,9 @@ Non-Mix playlist/course links can contain other list prefixes and must not be bl
 An `RD...` URL remains the Mix URL signal, but its presence anywhere inside a
 renderer is not sufficient by itself to hide that renderer. A visible
 primary/title/thumbnail RD action, a direct RD suggestion anchor, or an
-explicit renderer-level Mix marker is required. This prevents an experimental
-hidden/secondary RD action from removing an otherwise ordinary video card.
-Skipped secondary links are recorded as bounded diagnostic candidates.
+explicit renderer-level Mix marker is required. Single-video thumbnails and
+standalone title links can identify an ordinary video carrying a radio URL.
+Unresolved links are recorded as bounded diagnostic candidates.
 
 ## Home / Recommendations Grid
 
@@ -41,12 +41,11 @@ Observed XPath:
 
 Notes:
 
-- The useful removable container is the parent `ytd-rich-item-renderer`, not the direct `#content` div.
 - When a Mix link sits inside both `yt-lockup-view-model` and `ytd-rich-item-renderer`, target the outer `ytd-rich-item-renderer` on the home grid. Removing only the inner lockup can leave a blank rich-grid slot.
 - On the home grid, soft-collapse the outer `ytd-rich-item-renderer` with `display: none` instead of removing it. Hard removal can make YouTube refill/re-render the grid and repeatedly reintroduce the same Mix cards.
 - Count each `videoId|listId` Mix key once per page view. YouTube can reintroduce the same recommendation during feed refill, and repeated hiding should not inflate counters.
 - Empty `#content` divs can leave visible grid gaps if the parent slot remains.
-- Cleanup should only remove a `ytd-rich-item-renderer` when its direct `#content` is empty and contains no links, images, thumbnails, or text.
+- An empty direct `#content` can belong to a loading card that YouTube will fill in place. Keep the shell attached and use ready cards when compacting the early rows.
 - YouTube's home `#contents` currently behaves as a wrapping flex container. Full-width nodes such as `ytd-rich-section-renderer` shelves can sit between small batches of `ytd-rich-item-renderer` cards. If a Mix is hidden before one of those full-width boundaries, later rich items cannot naturally wrap upward past the shelf.
 - Do not physically move lower rich-item nodes upward. DOM reordering can make YouTube's renderer state lose or "eat" lower items.
 - Do not rely on hard-removing first-row or second-row Mix renderers. Live testing showed gaps can remain because the shelf/boundary layout is the actual blocker.
@@ -110,7 +109,14 @@ Observed newer sidebar Mix card container:
 Notes:
 
 - `yt-lockup-view-model` is a targeted removable container for sidebar Mix cards.
-- Broad heuristic removal is disabled on `/watch` pages to avoid removing the main video UI.
+- On 3 December 2026, a live watch page delivered ordinary `yt-lockup-view-model`
+  recommendations with `yt-thumbnail-view-model`, a duration badge, and an
+  `RD...` URL on both the title and thumbnail. Baseline build
+  `1.5.4+8300f0b06979` hid 19 such videos in an isolated Chromium profile.
+  These cards are kept visible by
+  the standalone-video check while confirmed collection Mixes remain eligible.
+- When a card uses `yt-collection-thumbnail-view-model` or a collection stack,
+  an RD action can still establish a Mix even if it contains nested thumbnail markup.
 
 ## Older Renderer Containers
 
@@ -122,7 +128,8 @@ Known targeted containers:
 - `ytd-grid-video-renderer`
 - `yt-lockup-view-model`
 
-These should be preferred over broad ancestor climbing because they represent YouTube item/card boundaries.
+These are the boundaries for blocking. A link in an unfamiliar renderer can
+still be inspected in the page log. Search sections and feed wrappers stay in place.
 
 ## Diagnostic Evidence
 

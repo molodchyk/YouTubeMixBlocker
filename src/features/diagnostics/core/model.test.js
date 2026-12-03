@@ -185,17 +185,18 @@ test("aggregates scan health and deduplicates potential candidates", () => {
 
   details = recordScan(
     details,
-    { scanPasses: 1, linksInspected: 20, potentialUnblocked: 1 },
+    { scanPasses: 1, linksInspected: 20, standaloneRdLinks: 2, potentialUnblocked: 1 },
     [candidate]
   );
   details = recordScan(
     details,
-    { scanPasses: 1, linksInspected: 10, potentialUnblocked: 1 },
+    { scanPasses: 1, linksInspected: 10, standaloneRdLinks: 3, potentialUnblocked: 1 },
     [{ ...candidate, observedAt: "2026-07-26T00:00:01.000Z" }]
   );
 
   assert.equal(details.scanHealth.scanPasses, 2);
   assert.equal(details.scanHealth.linksInspected, 30);
+  assert.equal(details.scanHealth.standaloneRdLinks, 5);
   assert.equal(details.unblockedCandidates.length, 1);
   assert.equal(details.unblockedCandidates[0].seenCount, 2);
 });

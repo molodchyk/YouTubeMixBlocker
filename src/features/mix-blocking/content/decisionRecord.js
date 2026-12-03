@@ -19,6 +19,8 @@ import {
 import { getMixUrlDetails } from "../core/mixUrl.js";
 import { getEndScreenPositionInfo } from "./surface.js";
 
+const BLOCK_RULE_VERSION = 5;
+
 export function createBlockDecisionRecord(
   link,
   surface,
@@ -79,7 +81,7 @@ export function createBlockDecisionRecord(
     card,
     decision: {
       rule: "rd-playlist-url",
-      ruleVersion: 3,
+      ruleVersion: BLOCK_RULE_VERSION,
       targetResolution: target.resolution,
       target: getElementIdentity(target.element),
       action: target.action,
@@ -129,7 +131,7 @@ export function createUnresolvedCandidate(
     decision: target
       ? {
           rule: "rd-playlist-url",
-          ruleVersion: 3,
+          ruleVersion: BLOCK_RULE_VERSION,
           targetResolution: target.resolution,
           target: getElementIdentity(target.element),
           action: "not-applied"
