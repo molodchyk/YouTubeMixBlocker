@@ -7,6 +7,10 @@
     "message": "YouTube Mix-lərini bloklayır və Mix izləmə URL-lərini təmizləyir.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "az",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, bounded page structure, browser/build details, counters, and settings. Review it before sharing.",
+    "message": "Hesabatda YouTube keçidləri, kartların görünən mətni, səhifə quruluşunun bir hissəsi, brauzer və versiya məlumatları, sayğaclar və ayarlar var. Paylaşmazdan əvvəl nəzərdən keçirin.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Baxış zamanı şəkillər"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Göstər"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Bulanıqlaşdır"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Gizlət"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Video miniatürlərinə, önizləmələrə və YouTube oyunlarının şəkillərinə tətbiq olunur."
   },
   "blockingPauseManual": {
     "message": "Pause"

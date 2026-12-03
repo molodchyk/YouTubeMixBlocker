@@ -7,6 +7,10 @@
     "message": "Chặn YouTube Mixes và làm sạch URL xem Mix.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "vi",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -100,7 +104,7 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Sao chép nhật ký trang",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
@@ -112,75 +116,75 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Chưa ẩn thẻ Mix nào trên trang này.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Báo cáo có liên kết YouTube, văn bản hiển thị trên thẻ, một phần cấu trúc trang, thông tin trình duyệt và phiên bản, bộ đếm và cài đặt. Hãy kiểm tra trước khi chia sẻ.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "vị trí",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Tóm tắt",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Chi tiết",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Cài đặt",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Thẻ này lẽ ra phải hiển thị",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Một thẻ Mix vẫn hiển thị",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Đang ghi lại thông tin hiển thị…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Đã thêm thông tin về mục có thể là Mix vào nhật ký trang.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Đã thêm thông tin về thẻ hiển thị vào nhật ký trang.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Không ghi lại được thẻ hiển thị. Hãy cuộn đến khi thấy Mix rồi thử lại.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Không kiểm tra được trang. Hãy tải lại YouTube rồi thử lại.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Không ghi lại được thông tin. Hãy thử lại.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Trang YouTube đã thay đổi. Hãy đưa Mix vào tầm nhìn rồi thử lại.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Đã đánh dấu cho báo cáo",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Đã sao chép",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Sao chép không thành công",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Cài đặt chặn"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Ẩn thẻ Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Trang chủ và các đề xuất khác"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Mở video đã chọn ngoài Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Cũng áp dụng khi bạn mở trực tiếp liên kết Mix."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Khôi phục mặc định của chế độ nghiêm ngặt"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Cài đặt do quản trị viên quản lý"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Khóa chế độ chặn khi cài đặt bắt buộc"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Khóa sẽ có hiệu lực khi quản trị viên bắt buộc cài đặt tiện ích trong hồ sơ trình duyệt này."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Sẵn sàng khóa. Các lựa chọn lưu gần nhất sẽ bị khóa khi tiện ích được cài đặt bắt buộc trong hồ sơ này."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Cài đặt chặn đã khóa. Người quản lý trình duyệt có thể thay đổi chúng qua chính sách."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Tiện ích này được cài đặt bắt buộc. Quản trị viên trình duyệt có thể dùng chính sách để khóa các cài đặt này."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Xuất chính sách chặn"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Tải xuống các quy tắc hiện hành để quản trị viên áp dụng cấu hình đã khóa cho hồ sơ hoặc thiết bị khác."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Không tải được cài đặt chặn. Hãy mở lại trang này."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Không lưu được thay đổi. Hãy thử lại."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Nghiêm ngặt"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Tùy chỉnh"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Đã khóa"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Tạm dừng 15 phút"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Tiếp tục ngay"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Đã tạm dừng chặn đến $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Đang tạm dừng chặn. Các thay đổi sẽ có hiệu lực khi tiếp tục chặn."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Mở video"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Các thẻ Mix đã ẩn trước đó"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Chế độ chặn có sẵn"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Chỉ dọn liên kết"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Chỉ liên kết"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Phát video"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Luôn tắt tính năng tự động phát của YouTube"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Dùng công tắc của YouTube trên video riêng lẻ. Sau khi tắt tùy chọn này, bạn có thể bật lại tính năng tự động phát trên YouTube."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Hình ảnh khi duyệt"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Hiện"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Làm mờ"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Ẩn"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Áp dụng cho hình thu nhỏ của video, bản xem trước khi duyệt và hình ảnh trò chơi YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Tạm dừng"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Tạm dừng chặn cho đến khi bạn tiếp tục"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Tùy chọn tạm dừng khác"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Đã tạm dừng chặn cho đến khi bạn tiếp tục"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Ẩn cả thẻ danh sách phát"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Dùng các cài đặt Trang chủ, tìm kiếm và thanh bên ở trên."
   }
 }

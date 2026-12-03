@@ -10,10 +10,11 @@ Funkcje
 - Czyści adresy URL oglądania Mix, usuwając parametry playlisty Mix.
 - Zawiera opcjonalne liczniki zablokowanych miksów i oczyszczonych adresów URL.
 - Domyślnie licznik odznak jest wyłączony.
+- Wybierz, gdzie mają być ukrywane karty miksów, wstrzymaj blokowanie z poziomu panelu rozszerzenia i rozmywaj lub ukrywaj obrazy podczas przeglądania.
 
 Prywatność
 
-To rozszerzenie działa tylko na stronach YouTube. Nie gromadzi, nie sprzedaje ani nie przesyła danych przeglądania.
+Rozszerzenie działa tylko w YouTube. Ustawienia, liczniki i dane diagnostyczne pozostają w Twojej przeglądarce. Rozszerzenie nie wysyła automatycznie tych danych ani ich nie sprzedaje.
 
 Informacje zwrotne są mile widziane. Możesz zostawić recenzję, otworzyć problem w GitHubie lub napisać do:
 molodchykr@gmail.com

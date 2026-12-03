@@ -1,18 +1,18 @@
 # Changelog
 
-## Unreleased
+## Version 1.6.0
 
 - Keeps standalone videos, current playback queues and unrelated destinations visible when a nearby link carries a Mix parameter. Recognizes genuine Mixes in more playlist and single-card layouts.
 - Uses the browser’s own navigation event to clean Mix links during same-page navigation.
 - Checks playlist link candidates and coalesces Home grid compaction into one layout pass per frame.
-- Adds a one-click pause until resumed, with a timed pause available from the same control.
+- Adds a one-click pause until resumed and a separate 15-minute option. Pausing restores hidden Mix cards in open tabs. A settings lock cancels the pause and prevents a new one.
 - Adds an opt-in switch to hide ordinary playlist recommendation cards on selected surfaces.
 - Adds Show, Blur, and Hide for browsing images, including video thumbnails, inline previews, and Playables artwork.
 - Adds a Clean links only preset and an optional setting to keep YouTube Autoplay off for standalone videos.
-- Adds a 15-minute pause with early resume. Hidden Mix cards return in open tabs during the pause. A settings lock cancels the pause and prevents a new one.
 - Adds Open video for hidden cards with an identifiable video. The link opens that video in a new tab without starting its Mix.
 - Adds a Blocking settings page. Strict defaults hide Mix cards on all supported surfaces and clean Mix links. Each rule can also be set independently.
 - Adds an optional settings lock for force-installed Chrome copies and a JSON policy export for managed deployments.
+- Translates the new settings and popup controls in 24 existing non-English locales and adds Assamese, Odia and Burmese. Checks language tags and message placeholders across all 69 locales.
 - Restores hidden Mix cards when their surface is disabled and prevents a pending Mix redirect from overriding a newer navigation.
 - Keeps Home feed placeholders attached while recommendations load and reduces repeated layout checks when filling the early rows.
 - Reworks the popup around current-page results, with a video-link cleanup indicator, compact lifetime counters, and collapsible settings.

@@ -7,6 +7,10 @@
     "message": "Bloķē YouTube kolekcijas un notīra Mix skatīšanās vietrāžus URL.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "lv",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube miksu bloķētājs",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Ziņojumā ir YouTube saites, redzamais kartīšu teksts, daļa lapas struktūras, pārlūkprogrammas un versijas informācija, skaitītāji un iestatījumi. Pārskatiet to pirms kopīgošanas.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Attēli pārlūkošanas laikā"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Rādīt"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Aizmiglot"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Paslēpt"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Attiecas uz videoklipu sīktēliem, priekšskatījumiem un YouTube spēļu attēliem."
   },
   "blockingPauseManual": {
     "message": "Pause"

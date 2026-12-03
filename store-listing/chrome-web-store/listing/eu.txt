@@ -10,10 +10,11 @@ Ezaugarriak
 - Mix ikusteko URLak garbitzen ditu Mix erreprodukzio-zerrendako parametroak kenduta.
 - Blokeatutako Mixetarako eta garbitutako URLetarako aukerako kontagailuak ditu.
 - Bereizgarri-kontagailua lehenespenez desgaituta uzten du.
+- Aukeratu Mix txartelak non ezkutatu, eten blokeoa luzapenaren paneletik eta lausotu edo ezkutatu irudiak nabigatzean.
 
 Pribatutasuna
 
-Luzapen hau YouTube orrialdeetan bakarrik exekutatzen da. Ez du zure nabigazio-daturik biltzen, saltzen edo transmititzen.
+Luzapenak YouTuben bakarrik funtzionatzen du. Ezarpenak, kontagailuak eta diagnostiko-datuak zure nabigatzailean gordetzen dira. Luzapenak ez ditu datu horiek automatikoki bidaltzen edo saltzen.
 
 Iritziak ongi etorriak dira. Balorazio bat utzi, GitHub-en arazo bat ireki edo hona idatz dezakezu:
 molodchykr@gmail.com

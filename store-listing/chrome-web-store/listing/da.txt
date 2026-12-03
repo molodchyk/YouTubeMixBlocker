@@ -10,10 +10,11 @@ Funktioner
 - Renser Mix-ur-URL'er ved at fjerne Mix-playlisteparametre.
 - Inkluderer valgfri tællere for blokerede blandinger og rensede URL'er.
 - Holder badgetælleren deaktiveret som standard.
+- Vælg, hvor Mix-kort skal skjules, sæt blokeringen på pause fra udvidelsens panel, og slør eller skjul billeder, mens du gennemser YouTube.
 
 Privatliv
 
-Denne udvidelse kører kun på YouTube-sider. Den indsamler, sælger eller transmitterer ikke dine browserdata.
+Udvidelsen fungerer kun på YouTube. Indstillinger, tællere og diagnostikdata bliver i din browser. Udvidelsen sender ikke disse data automatisk og sælger dem ikke.
 
 Feedback modtages gerne. Du kan skrive en anmeldelse, åbne et problem på GitHub eller skrive til:
 molodchykr@gmail.com

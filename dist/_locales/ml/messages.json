@@ -7,6 +7,10 @@
     "message": "YouTube മിക്‌സുകൾ തടയുകയും മിക്സ് വാച്ച് URL-കൾ വൃത്തിയാക്കുകയും ചെയ്യുന്നു.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "ml",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube മിക്‌സ് ബ്ലോക്കർ",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "റിപ്പോർട്ടിൽ YouTube ലിങ്കുകൾ, കാർഡുകളിൽ കാണുന്ന എഴുത്ത്, പേജിന്റെ ഘടനയുടെ ഒരു ഭാഗം, ബ്രൗസർ, പതിപ്പ് വിവരങ്ങൾ, എണ്ണം, ക്രമീകരണങ്ങൾ എന്നിവ ഉൾപ്പെടും. പങ്കിടുന്നതിന് മുമ്പ് പരിശോധിക്കുക.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "ബ്രൗസ് ചെയ്യുമ്പോഴുള്ള ചിത്രങ്ങൾ"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "കാണിക്കുക"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "മങ്ങിക്കുക"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "മറയ്ക്കുക"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "വീഡിയോയുടെ ചെറുചിത്രങ്ങൾ, ബ്രൗസിങ്ങിലെ പ്രിവ്യൂകൾ, YouTube ഗെയിമുകളുടെ ചിത്രങ്ങൾ എന്നിവയ്ക്ക് ബാധകമാണ്."
   },
   "blockingPauseManual": {
     "message": "Pause"

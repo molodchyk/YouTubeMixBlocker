@@ -10,10 +10,11 @@ Funktionen
 - Bereinigt Mix-Watch-URLs, indem Mix-Playlist-Parameter entfernt werden.
 - Enthält optionale Zähler für blockierte Mixe und bereinigte URLs.
 - Lässt den Badge-Zähler standardmäßig deaktiviert.
+- Lege fest, wo Mix-Karten ausgeblendet werden. Pausiere die Blockierung im Popup und verwische oder verstecke Bilder beim Stöbern.
 
 Datenschutz
 
-Diese Erweiterung läuft nur auf YouTube-Seiten. Sie sammelt, verkauft oder überträgt keine Browserdaten.
+Die Erweiterung läuft nur auf YouTube. Einstellungen, Zähler und Diagnosedaten bleiben in deinem Browser. Die Erweiterung überträgt diese Daten nicht automatisch und verkauft sie nicht.
 
 Feedback ist willkommen. Du kannst eine Bewertung hinterlassen, ein Issue auf GitHub öffnen oder schreiben an:
 molodchykr@gmail.com

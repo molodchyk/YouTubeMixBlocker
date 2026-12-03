@@ -10,10 +10,11 @@ Característiques
 - Neteja els URL de visualització de Mix eliminant els paràmetres de la llista de reproducció Mix.
 - Inclou comptadors opcionals per a barreges bloquejades i URL netejats.
 - Manté el comptador de la insígnia desactivat per defecte.
+- Tria on amagar les targetes de Mix, posa en pausa el bloqueig des del tauler de l’extensió i difumina o amaga les imatges mentre navegues.
 
 Privadesa
 
-Aquesta extensió només s'executa a les pàgines de YouTube. No recull, ven ni transmet les vostres dades de navegació.
+Aquesta extensió només funciona a YouTube. La configuració, els comptadors i les dades de diagnòstic es desen al navegador. L’extensió no envia automàticament aquestes dades ni les ven.
 
 Els comentaris són benvinguts. Pots deixar una ressenya, obrir un problema a GitHub o escriure a:
 molodchykr@gmail.com

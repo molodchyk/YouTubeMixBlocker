@@ -10,10 +10,11 @@ Tính năng
 - Làm sạch URL xem Mix bằng cách xóa tham số danh sách Mix.
 - Bao gồm các bộ đếm tùy chọn cho các Danh sách kết hợp bị chặn và các URL đã được làm sạch.
 - Giữ bộ đếm huy hiệu bị tắt theo mặc định.
+- Chọn nơi ẩn thẻ Mix, tạm dừng chặn từ bảng của tiện ích và làm mờ hoặc ẩn hình ảnh khi duyệt.
 
 Quyền riêng tư
 
-Tiện ích mở rộng này chỉ chạy trên các trang YouTube. Nó không thu thập, bán hoặc truyền dữ liệu duyệt web của bạn.
+Tiện ích này chỉ hoạt động trên YouTube. Cài đặt, bộ đếm và dữ liệu chẩn đoán được lưu trong trình duyệt của bạn. Tiện ích không tự động gửi hoặc bán dữ liệu này.
 
 Phản hồi được chào đón. Bạn có thể để lại đánh giá, mở một vấn đề trên GitHub hoặc viết thư cho:
 molodchykr@gmail.com

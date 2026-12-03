@@ -7,6 +7,10 @@
     "message": "Blokuje YouTube Mixes i czyści adresy URL oglądania Mix.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "pl",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Raport zawiera linki YouTube, widoczny tekst kart, część struktury strony, informacje o przeglądarce i wersji, liczniki oraz ustawienia. Przejrzyj go przed udostępnieniem.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Obrazy podczas przeglądania"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Pokaż"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Rozmyj"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Ukryj"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Obejmuje miniatury filmów, podglądy podczas przeglądania i obrazy gier w YouTube."
   },
   "blockingPauseManual": {
     "message": "Pause"

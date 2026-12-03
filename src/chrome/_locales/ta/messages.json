@@ -7,6 +7,10 @@
     "message": "YouTube கலவைகளைத் தடுக்கிறது மற்றும் மிக்ஸ் வாட்ச் URLகளை சுத்தம் செய்கிறது.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "ta",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube கலவை தடுப்பான்",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "அறிக்கையில் YouTube இணைப்புகள், கார்டுகளில் தெரியும் உரை, பக்கக் கட்டமைப்பின் ஒரு பகுதி, உலாவி மற்றும் பதிப்பு விவரங்கள், எண்ணிக்கைகள், அமைப்புகள் ஆகியவை உள்ளன. பகிர்வதற்கு முன் பார்க்கவும்.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "உலாவும்போது படங்கள்"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "காட்டு"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "மங்கலாக்கு"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "மறை"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "வீடியோ சிறுபடங்கள், உலாவல் முன்னோட்டங்கள் மற்றும் YouTube கேம்களின் படங்களுக்குப் பொருந்தும்."
   },
   "blockingPauseManual": {
     "message": "Pause"

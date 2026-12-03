@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
+import { chromeLocales } from "./chrome-locales.mjs";
 import { createBuildId } from "./release/build-id.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -322,7 +323,7 @@ if (packageJSON.license !== "GPL-3.0-only") {
 
 assertIncludes("README.md", "Chrome Web Store");
 assertIncludes("README.md", "src/chrome/_locales");
-assertIncludes("README.md", "66 Chrome locale bundles");
+assertIncludes("README.md", `${chromeLocales.length} Chrome locale bundles`);
 assertIncludes("PRIVACY.md", "activeTab");
 assertIncludes("PRIVACY.md", "storage");
 assertIncludes("PRIVACY.md", "https://www.youtube.com/*");

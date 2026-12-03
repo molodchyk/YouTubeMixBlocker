@@ -7,6 +7,10 @@
     "message": "YouTube ಮಿಕ್ಸ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ ಮತ್ತು ಮಿಕ್ಸ್ ವಾಚ್ URL ಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸುತ್ತದೆ.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "kn",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube ಮಿಕ್ಸ್ ಬ್ಲಾಕರ್",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "ವರದಿಯಲ್ಲಿ YouTube ಲಿಂಕ್‌ಗಳು, ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ ಕಾಣುವ ಪಠ್ಯ, ಪುಟದ ರಚನೆಯ ಒಂದು ಭಾಗ, ಬ್ರೌಸರ್ ಮತ್ತು ಆವೃತ್ತಿಯ ವಿವರಗಳು, ಎಣಿಕೆಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಇರುತ್ತವೆ. ಹಂಚುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "ಬ್ರೌಸ್ ಮಾಡುವಾಗ ಚಿತ್ರಗಳು"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "ತೋರಿಸಿ"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "ಮಸುಕಾಗಿಸಿ"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "ಮರೆಮಾಡಿ"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "ವೀಡಿಯೊ ಥಂಬ್‌ನೇಲ್‌ಗಳು, ಬ್ರೌಸಿಂಗ್ ಪೂರ್ವವೀಕ್ಷಣೆಗಳು ಮತ್ತು YouTube ಆಟಗಳ ಚಿತ್ರಗಳಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ."
   },
   "blockingPauseManual": {
     "message": "Pause"

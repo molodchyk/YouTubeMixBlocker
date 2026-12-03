@@ -7,6 +7,10 @@
     "message": "Блокує YouTube Mixes і очищає URL-адреси перегляду Mix.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "uk",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -100,7 +104,7 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Скопіювати журнал сторінки",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
@@ -112,75 +116,75 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "На цій сторінці ще не приховано жодної картки міксу.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Звіт містить посилання YouTube, видимий текст карток, частину структури сторінки, дані про браузер і версію, лічильники та налаштування. Перегляньте його перед поширенням.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "позиція",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Огляд",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Подробиці",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Налаштування",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Ця картка мала залишитися видимою",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Видимий мікс не було приховано",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Збираємо видимі відомості…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Відомості про можливий мікс додано до журналу сторінки.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Відомості про видиму картку додано до журналу сторінки.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Видиму картку не зафіксовано. Прокрутіть сторінку до міксу й спробуйте ще раз.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Не вдалося перевірити сторінку. Оновіть YouTube і спробуйте ще раз.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Не вдалося зібрати відомості. Спробуйте ще раз.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Сторінка YouTube змінилася. Прокрутіть до міксу й спробуйте ще раз.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Позначено для звіту",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Скопійовано",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Не вдалося скопіювати",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Налаштування блокування"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Приховувати картки міксів"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Головна та інші рекомендації"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Відкривати вибрані відео без міксу"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Це стосується й посилань на мікси, відкритих напряму."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Відновити початкові суворі налаштування"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Кероване встановлення"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Зафіксувати налаштування блокування під час примусового встановлення"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Налаштування буде зафіксовано, коли адміністратор примусово встановить розширення в цьому профілі браузера."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Готово до фіксації. У разі примусового встановлення в цьому профілі буде зафіксовано останні збережені налаштування."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Налаштування блокування зафіксовано. Адміністратор браузера може змінити їх за допомогою політики."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Це розширення встановлено примусово. Адміністратор браузера може зафіксувати налаштування за допомогою політики."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Експортувати політику блокування"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Завантажте чинні правила, щоб адміністратор міг застосувати їх як зафіксовані налаштування в іншому профілі чи на іншому пристрої."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Не вдалося завантажити налаштування блокування. Відкрийте цю сторінку знову."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Не вдалося зберегти зміну. Спробуйте ще раз."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Суворий"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Власний"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Зафіксований"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Пауза на 15 хв"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Відновити зараз"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Блокування призупинено до $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Блокування призупинено. Зміни буде застосовано після його відновлення."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Відкрити відео"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Раніше приховані картки міксів"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Готові режими блокування"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Лише очищати посилання"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Лише посилання"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Відтворення"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Залишати автовідтворення YouTube вимкненим"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Використовує перемикач YouTube для окремих відео. Вимкнувши цю опцію, можна знову ввімкнути автовідтворення в YouTube."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Зображення під час перегляду"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Показувати"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Розмивати"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Приховувати"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Застосовується до ескізів відео, попередніх переглядів і зображень ігор YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Пауза"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Призупинити блокування до ручного відновлення"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Інші варіанти паузи"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Блокування призупинено до ручного відновлення"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Приховувати також картки списків відтворення"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Застосовуються налаштування головної сторінки, пошуку й бічної панелі, вибрані вище."
   }
 }

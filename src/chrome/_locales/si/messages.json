@@ -7,6 +7,10 @@
     "message": "YouTube Mix අවහිර කර Mix නැරඹුම් URL පිරිසිදු කරයි.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "si",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, bounded page structure, browser/build details, counters, and settings. Review it before sharing.",
+    "message": "වාර්තාවේ YouTube සබැඳි, කාඩ්පත්වල පෙනෙන පෙළ, පිටුවේ ව්‍යුහයේ කොටසක්, බ්‍රවුසර සහ අනුවාද විස්තර, ගණන් සහ සැකසුම් ඇතුළත් වේ. බෙදා ගැනීමට පෙර පරීක්ෂා කරන්න.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "බ්‍රවුස් කරන විට රූප"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "පෙන්වන්න"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "බොඳ කරන්න"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "සඟවන්න"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "වීඩියෝ සිඟිති රූ, පෙරදසුන් සහ YouTube ක්‍රීඩා රූප සඳහා අදාළ වේ."
   },
   "blockingPauseManual": {
     "message": "Pause"

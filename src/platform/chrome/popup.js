@@ -23,7 +23,8 @@ export function getMessage(key, fallback = "", substitutions) {
 }
 
 export function getUiLanguage() {
-  return chrome.i18n.getUILanguage?.() || "en";
+  // Chrome can load a preferred extension locale even when its own UI falls back.
+  return getMessage("appLocale", chrome.i18n.getUILanguage?.() || "en");
 }
 
 export function isSupportedYouTubeTab(tab) {

@@ -21,8 +21,8 @@ const githubURL = "https://github.com/molodchyk/YouTubeMixBlocker";
 const supportEmail = "molodchykr@gmail.com";
 const englishVariantLocales = ["en_AU", "en_GB", "en_US"];
 
-function synchronizeMessages(baseMessages, sourceMessages = {}) {
-  return Object.fromEntries(
+function synchronizeMessages(baseMessages, sourceMessages, locale) {
+  const messages = Object.fromEntries(
     Object.entries(baseMessages).map(([key, value]) => [
       key,
       {
@@ -31,20 +31,8 @@ function synchronizeMessages(baseMessages, sourceMessages = {}) {
       }
     ])
   );
-}
-
-function createEnglishMessages(baseMessages) {
-  return Object.fromEntries(
-    Object.entries(baseMessages).map(([key, value]) => [
-      key,
-      {
-        ...value,
-        message: key === "appName" || key === "popupTitle"
-          ? value.message
-          : value.message
-      }
-    ])
-  );
+  messages.appLocale.message = locale.replaceAll("_", "-");
+  return messages;
 }
 
 function removeGeneratedReleaseNotes(filePath) {
@@ -127,7 +115,7 @@ for (const locale of englishVariantLocales) {
   mkdirSync(path.join(chromeLocalesDirectory, locale), { recursive: true });
   writeFileSync(
     path.join(chromeLocalesDirectory, locale, "messages.json"),
-    `${JSON.stringify(createEnglishMessages(baseMessages), null, 2)}\n`,
+    `${JSON.stringify(synchronizeMessages(baseMessages, {}, locale), null, 2)}\n`,
     "utf8"
   );
   writeFileSync(
@@ -146,7 +134,8 @@ for (const locale of existingRuntimeLocales) {
   const existingMessages = JSON.parse(readFileSync(filePath, "utf8"));
   const synchronizedMessages = synchronizeMessages(
     baseMessages,
-    existingMessages
+    existingMessages,
+    locale
   );
 
   writeFileSync(

@@ -19,7 +19,7 @@ function getMessage(key, fallback = "", substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || fallback || key;
 }
 function getUiLanguage() {
-  return chrome.i18n.getUILanguage?.() || "en";
+  return getMessage("appLocale", chrome.i18n.getUILanguage?.() || "en");
 }
 function isSupportedYouTubeTab(tab) {
   try {
@@ -607,7 +607,7 @@ function createDiagnosticActions({
 
 // src/app/popup/view.js
 function formatNumber(value) {
-  return new Intl.NumberFormat().format(value || 0);
+  return new Intl.NumberFormat(document.documentElement.lang || void 0).format(value || 0);
 }
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme || "system";

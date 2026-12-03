@@ -7,6 +7,10 @@
     "message": "میکس‌های YouTube را مسدود می‌کند و نشانی‌های تماشای Mix را پاک‌سازی می‌کند.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "fa",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -100,7 +104,7 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "کپی گزارش صفحه",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
@@ -112,75 +116,75 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "هنوز هیچ کارت میکسی در این صفحه پنهان نشده است.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, bounded page structure, browser/build details, counters, and settings. Review it before sharing.",
+    "message": "گزارش شامل پیوندهای YouTube، متن قابل‌مشاهدهٔ کارت‌ها، بخشی از ساختار صفحه، مشخصات مرورگر و نسخه، شمارنده‌ها و تنظیمات است. پیش از اشتراک‌گذاری آن را بررسی کنید.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "جایگاه",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "خلاصه",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "جزئیات",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "تنظیمات",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "این کارت باید قابل‌مشاهده می‌ماند",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "یک میکس قابل‌مشاهده پنهان نشد",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "در حال ثبت اطلاعات قابل‌مشاهده…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "اطلاعات مربوط به یک میکس احتمالی به گزارش صفحه اضافه شد.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "اطلاعات کارت قابل‌مشاهده به گزارش صفحه اضافه شد.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "هیچ کارت قابل‌مشاهده‌ای ثبت نشد. صفحه را پیمایش کنید تا میکس دیده شود و دوباره تلاش کنید.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "امکان بررسی صفحه نبود. YouTube را بازخوانی کنید و دوباره تلاش کنید.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "ثبت اطلاعات انجام نشد. دوباره تلاش کنید.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "صفحهٔ YouTube تغییر کرد. میکس را در محدودهٔ دید قرار دهید و دوباره تلاش کنید.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "برای گزارش علامت‌گذاری شد",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "کپی شد",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "کپی انجام نشد",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "تنظیمات مسدودسازی"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "پنهان کردن کارت‌های میکس"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "صفحهٔ اصلی و سایر پیشنهادها"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "باز کردن ویدیوهای انتخاب‌شده خارج از میکس"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "این گزینه برای پیوندهای میکس که مستقیماً باز می‌کنید نیز اعمال می‌شود."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "بازگرداندن پیش‌فرض‌های حالت سخت‌گیرانه"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "نصب مدیریت‌شده"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "قفل کردن تنظیمات مسدودسازی هنگام نصب اجباری"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "پس از اینکه مدیر، نصب افزونه را در این نمایهٔ مرورگر اجباری کند، قفل فعال می‌شود."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "آمادهٔ قفل شدن. با نصب اجباری افزونه در این نمایه، آخرین تنظیمات ذخیره‌شده قفل می‌شود."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "تنظیمات مسدودسازی قفل است. مدیر مرورگر می‌تواند آن‌ها را با سیاست مرورگر تغییر دهد."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "این افزونه به‌صورت اجباری نصب شده است. مدیر مرورگر می‌تواند با یک سیاست، این تنظیمات را قفل کند."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "برون‌بری سیاست مسدودسازی"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "قواعد فعال را دانلود کنید تا مدیر بتواند آن‌ها را به‌عنوان تنظیمات قفل‌شده در نمایه یا دستگاه دیگری اعمال کند."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "بارگیری تنظیمات مسدودسازی انجام نشد. این صفحه را دوباره باز کنید."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "تغییر ذخیره نشد. دوباره تلاش کنید."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "سخت‌گیرانه"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "سفارشی"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "قفل‌شده"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "وقفهٔ ۱۵ دقیقه‌ای"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "ازسرگیری اکنون"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "مسدودسازی تا $TIME$ متوقف است",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "مسدودسازی موقتاً متوقف است. تغییرات پس از ازسرگیری اعمال می‌شوند."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "باز کردن ویدیو"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "کارت‌های میکس که پیش‌تر پنهان شده‌اند"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "حالت‌های آمادهٔ مسدودسازی"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "فقط پاک‌سازی پیوندها"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "فقط پیوندها"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "پخش"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "خاموش نگه داشتن پخش خودکار YouTube"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "از کلید پخش خودکار YouTube برای ویدیوهای مستقل استفاده می‌کند. پس از غیرفعال کردن این گزینه، می‌توانید پخش خودکار را در YouTube دوباره روشن کنید."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "تصاویر هنگام مرور"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "نمایش"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "محو کردن"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "پنهان کردن"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "شامل تصاویر بندانگشتی، پیش‌نمایش‌های هنگام مرور و تصاویر بازی‌های YouTube است."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "وقفه"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "توقف موقت مسدودسازی تا ازسرگیری دستی"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "گزینه‌های بیشتر وقفه"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "مسدودسازی تا ازسرگیری دستی متوقف است"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "پنهان کردن کارت‌های فهرست پخش"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "از تنظیمات بالا برای صفحهٔ اصلی، جست‌وجو و نوار کناری پیروی می‌کند."
   }
 }

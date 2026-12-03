@@ -6,14 +6,15 @@ Vlastnosti
 
 - Blokuje karty YouTube Mix v doporučeních.
 - Blokuje karty YouTube Mix ve výsledcích vyhledávání.
-– Blokuje karty YouTube Mix v doporučeních postranního panelu na stránce sledování videa.
+- Blokuje karty YouTube Mix v doporučeních postranního panelu na stránce sledování videa.
 - Vyčistí adresy URL sledování Mix odstraněním parametrů seznamu skladeb Mix.
 - Zahrnuje volitelné čítače pro blokované mixy a vyčištěné adresy URL.
 - Ve výchozím nastavení ponechá počítadlo odznaků vypnuté.
+- Vyberte, kde skrýt karty mixů, pozastavte blokování v nabídce rozšíření a rozmažte nebo skryjte obrázky při procházení.
 
 Soukromí
 
-Toto rozšíření běží pouze na stránkách YouTube. Neshromažďuje, neprodává ani nepřenáší vaše údaje o prohlížení.
+Toto rozšíření funguje pouze na YouTube. Nastavení, počty a diagnostické údaje zůstávají ve vašem prohlížeči. Rozšíření tyto údaje automaticky neodesílá ani je neprodává.
 
 Zpětná vazba je vítána. Můžete zanechat recenzi, otevřít problém na GitHubu nebo napsat na:
 molodchykr@gmail.com

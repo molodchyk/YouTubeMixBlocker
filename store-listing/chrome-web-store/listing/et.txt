@@ -10,10 +10,11 @@ Omadused
 - Puhastab Mixi vaatamise URL-id, eemaldades Mixi esitusloendi parameetrid.
 - Sisaldab blokeeritud segude ja puhastatud URL-ide valikulisi loendureid.
 - Hoiab märkide loenduri vaikimisi keelatud.
+- Vali, kus Mixi kaardid peidetakse, peata blokeerimine laienduse paneelilt ning hägusta või peida sirvimisel pildid.
 
 Privaatsus
 
-See laiendus töötab ainult YouTube'i lehtedel. See ei kogu, müü ega edasta teie sirvimisandmeid.
+Laiendus töötab ainult YouTube’is. Seaded, loendurid ja diagnostikaandmed jäävad sinu brauserisse. Laiendus ei saada neid andmeid automaatselt ega müü neid.
 
 Tagasiside on teretulnud. Saate jätta arvustuse, avada probleemi GitHubis või kirjutada aadressile:
 molodchykr@gmail.com

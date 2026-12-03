@@ -7,6 +7,10 @@
     "message": "Menyekat YouTube Mix dan membersihkan URL tontonan Mix.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "ms",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "Penyekat Campuran YouTube",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Laporan mengandungi pautan YouTube, teks kad yang kelihatan, sebahagian struktur halaman, butiran penyemak imbas dan versi, kiraan serta tetapan. Semak sebelum berkongsi.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Imej semasa menyemak imbas"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Papar"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Kaburkan"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Sembunyikan"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Digunakan pada lakaran kecil video, pratonton dan imej permainan YouTube."
   },
   "blockingPauseManual": {
     "message": "Pause"

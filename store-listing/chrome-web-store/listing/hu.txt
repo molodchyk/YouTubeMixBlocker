@@ -10,10 +10,11 @@ Jellemzők
 - Megtisztítja a Mix megtekintési URL-jeit a Mix lejátszási lista paramétereinek eltávolításával.
 - Opcionális számlálókat tartalmaz a blokkolt keverékekhez és a tisztított URL-ekhez.
 - Alapértelmezés szerint letiltja a jelvényszámlálót.
+- Válaszd ki, hol legyenek elrejtve a Mix-kártyák, szüneteltesd a blokkolást a bővítmény paneljén, és böngészés közben homályosítsd el vagy rejtsd el a képeket.
 
 Adatvédelem
 
-Ez a bővítmény csak a YouTube-oldalakon fut. Nem gyűjti, értékesíti vagy továbbítja az Ön böngészési adatait.
+A bővítmény csak a YouTube-on működik. A beállítások, számlálók és diagnosztikai adatok a böngésződben maradnak. A bővítmény nem küldi el automatikusan és nem értékesíti ezeket az adatokat.
 
 A visszajelzéseket szívesen fogadjuk. Írhat véleményt, megnyithat egy problémát a GitHubon, vagy írhat a következő címre:
 molodchykr@gmail.com

@@ -10,10 +10,11 @@ Funktioner
 - Rensar Mix-klocka-URL:er genom att ta bort Mix-spellistparametrar.
 - Inkluderar valfria räknare för blockerade mixar och rensade webbadresser.
 - Håller märkesräknaren inaktiverad som standard.
+- Välj var Mix-kort ska döljas, pausa blockeringen från tilläggets panel och gör bilder suddiga eller dölj dem när du surfar.
 
 Sekretess
 
-Det här tillägget körs bara på YouTube-sidor. Den samlar inte in, säljer eller överför din webbläsardata.
+Tillägget fungerar bara på YouTube. Inställningar, räknare och felsökningsdata stannar i webbläsaren. Tillägget skickar inte dessa data automatiskt och säljer dem inte.
 
 Feedback är välkommet. Du kan lämna en recension, öppna ett problem på GitHub eller skriva till:
 molodchykr@gmail.com

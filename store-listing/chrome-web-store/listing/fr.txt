@@ -10,10 +10,11 @@ Caractéristiques
 - Nettoie les URL de montre Mix en supprimant les paramètres de playlist Mix.
 - Comprend des compteurs facultatifs pour les mix bloqués et les URL nettoyées.
 - Maintient le compteur de badges désactivé par défaut.
+- Choisissez où masquer les cartes de Mix, mettez le blocage en pause depuis le panneau de l’extension et floutez ou masquez les images en naviguant.
 
 Confidentialité
 
-Cette extension ne fonctionne que sur les pages YouTube. Il ne collecte, ne vend ni ne transmet vos données de navigation.
+Cette extension fonctionne uniquement sur YouTube. Les réglages, les compteurs et les données de diagnostic restent dans votre navigateur. L’extension ne transmet pas automatiquement ces données et ne les vend pas.
 
 Les commentaires sont les bienvenus. Vous pouvez laisser un avis, ouvrir un ticket sur GitHub ou écrire à :
 molodchykr@gmail.com

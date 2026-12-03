@@ -4,7 +4,7 @@
 import { PAUSED_UNTIL_RESUMED } from "../../features/blocking-settings/core/pause.js";
 
 export function formatNumber(value) {
-  return new Intl.NumberFormat().format(value || 0);
+  return new Intl.NumberFormat(document.documentElement.lang || undefined).format(value || 0);
 }
 
 export function applyTheme(theme) {

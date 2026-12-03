@@ -2,6 +2,27 @@
   "version": 1,
   "slot": "01",
   "locales": {
+    "my": {
+      "title": "YouTube တွင် Mix ကတ်များကို ဝှက်ပါ",
+      "body": "YouTube က အလိုအလျောက် ထုတ်ပေးသည့် Mix အကြံပြုချက်များကို ဝှက်သည်။",
+      "bullets": ["YouTube ၏ မူလဖိဒ်","Mix အကြံပြုချက်များကို စစ်ထုတ်ခြင်း","ဘရောက်ဇာအတွင်း လုပ်ဆောင်ခြင်း"],
+      "noteTitle": "Mix စစ်ထုတ်မှု ဖွင့်ထားသည်",
+      "noteBody": "Mix ကတ်များကို ဝှက်ထားသည်။"
+    },
+    "or": {
+      "title": "YouTubeରେ ମିକ୍ସ କାର୍ଡ ଲୁଚାନ୍ତୁ",
+      "body": "YouTube ତିଆରି କରିଥିବା ମିକ୍ସ ସୁପାରିଶ ଲୁଚାଏ।",
+      "bullets": ["YouTubeର ନିଜ ଫିଡ୍","ମିକ୍ସ ସୁପାରିଶ ଫିଲ୍ଟର","ବ୍ରାଉଜରରେ ସ୍ଥାନୀୟ"],
+      "noteTitle": "ମିକ୍ସ ଫିଲ୍ଟର ସକ୍ରିୟ",
+      "noteBody": "ମିକ୍ସ କାର୍ଡ ଲୁଚାଯାଇଛି।"
+    },
+    "as": {
+      "title": "YouTubeত মিক্স কাৰ্ড লুকুৱাওক",
+      "body": "YouTube-এ সৃষ্টি কৰা মিক্স পৰামৰ্শ লুকুৱায়।",
+      "bullets": ["YouTubeৰ নিজা ফীড","মিক্স পৰামৰ্শ ফিল্টাৰ","ব্ৰাউজাৰত স্থানীয়ভাৱে"],
+      "noteTitle": "মিক্স ফিল্টাৰ সক্ৰিয়",
+      "noteBody": "মিক্স কাৰ্ড লুকুওৱা হৈছে।"
+    },
     "de": {
       "title": "Mix-Karten auf YouTube ausblenden",
       "body": "Blendet von YouTube erzeugte Mix-Empfehlungen aus. Der Rest von YouTube bleibt unverändert.",

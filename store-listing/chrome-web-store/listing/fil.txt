@@ -10,10 +10,11 @@ Mga tampok
 - Nililinis ang Mix ng mga URL ng panonood sa pamamagitan ng pag-alis ng mga parameter ng Mix playlist.
 - Kasama ang mga opsyonal na counter para sa mga naka-block na Mix at nilinis na mga URL.
 - Pinapanatiling naka-disable ang badge counter bilang default.
+- Piliin kung saan itatago ang mga Mix card, pansamantalang ihinto ang pag-block sa panel ng extension, at i-blur o itago ang mga larawan habang nagba-browse.
 
 Pagkapribado
 
-Gumagana lang ang extension na ito sa mga page sa YouTube. Hindi ito nangongolekta, nagbebenta, o nagpapadala ng iyong data sa pagba-browse.
+Gumagana lamang ang extension sa YouTube. Nananatili sa browser mo ang mga setting, bilang at datos para sa pag-diagnose ng problema. Hindi awtomatikong ipinapadala o ibinebenta ng extension ang datos na ito.
 
 Maligayang pagdating ang feedback. Maaari kang mag-iwan ng review, magbukas ng isyu sa GitHub, o sumulat sa:
 molodchykr@gmail.com

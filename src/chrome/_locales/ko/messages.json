@@ -7,6 +7,10 @@
     "message": "YouTube Mixes를 차단하고 Mix 시청 URL을 정리합니다.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "ko",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -100,7 +104,7 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "페이지 로그 복사",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
@@ -112,75 +116,75 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "이 페이지에서 숨긴 믹스 카드가 아직 없습니다.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "보고서에는 YouTube URL, 카드에 표시된 텍스트, 페이지 구조의 일부, 브라우저 및 빌드 정보, 카운터, 설정이 포함됩니다. 공유하기 전에 내용을 확인하세요.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "위치",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "요약",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "세부 정보",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "설정",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "이 카드는 숨기지 말아야 했습니다",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "화면에 믹스가 남아 있습니다",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "화면에 표시된 정보 수집 중…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "믹스로 추정되는 항목의 정보가 페이지 로그에 추가되었습니다.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "화면에 표시된 카드 정보가 페이지 로그에 추가되었습니다.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "화면에 표시된 카드를 기록하지 못했습니다. 믹스가 보이도록 스크롤한 후 다시 시도하세요.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "페이지를 검사할 수 없습니다. YouTube를 새로고침한 후 다시 시도하세요.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "정보를 수집하지 못했습니다. 다시 시도하세요.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube 페이지가 바뀌었습니다. 믹스가 보이도록 한 후 다시 시도하세요.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "보고서에 표시됨",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "복사됨",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "복사하지 못함",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "차단 설정"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "믹스 카드 숨기기"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "홈 및 기타 추천"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "선택한 동영상을 믹스 없이 열기"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "직접 여는 믹스 링크에도 적용됩니다."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "엄격 모드 기본값 복원"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "관리자 설치"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "강제 설치 시 차단 설정 잠그기"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "관리자가 이 브라우저 프로필에 확장 프로그램을 강제 설치하면 잠금이 활성화됩니다."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "잠금 준비 완료. 이 프로필에 확장 프로그램이 강제 설치되면 마지막으로 저장한 설정이 잠깁니다."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "차단 설정이 잠겼습니다. 브라우저 관리자는 정책을 통해 설정을 변경할 수 있습니다."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "이 확장 프로그램은 강제 설치되었습니다. 브라우저 관리자는 정책으로 이 설정을 잠글 수 있습니다."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "차단 정책 내보내기"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "관리자가 다른 프로필이나 기기에 잠긴 설정을 적용할 수 있도록 현재 규칙을 다운로드합니다."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "차단 설정을 불러오지 못했습니다. 이 페이지를 다시 열어 보세요."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "변경 사항을 저장하지 못했습니다. 다시 시도해 주세요."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "엄격"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "맞춤"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "잠김"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "15분간 일시중지"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "지금 다시 시작"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "$TIME$까지 차단 일시중지",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "차단이 일시중지되었습니다. 변경 사항은 차단을 다시 시작할 때 적용됩니다."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "동영상 열기"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "이전에 숨긴 믹스 카드"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "차단 프리셋"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "링크만 정리"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "링크만"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "재생"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "YouTube 자동재생 끈 상태로 유지"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "개별 동영상에 있는 YouTube 자동재생 스위치를 사용합니다. 이 옵션을 끈 뒤에는 YouTube에서 자동재생을 다시 켤 수 있습니다."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "탐색 화면 이미지"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "표시"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "흐리게"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "숨기기"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "동영상 썸네일, 탐색 중 미리보기, YouTube 게임 이미지에 적용됩니다."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "일시중지"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "직접 다시 시작할 때까지 차단 일시중지"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "일시중지 옵션 더 보기"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "직접 다시 시작할 때까지 차단 일시중지됨"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "재생목록 카드도 숨기기"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "위의 홈, 검색, 사이드바 설정이 적용됩니다."
   }
 }

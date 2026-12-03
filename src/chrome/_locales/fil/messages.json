@@ -7,6 +7,10 @@
     "message": "Bina-block ang YouTube Mix at nililinis ang mga URL ng panonood ng Mix.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "fil",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Kasama sa ulat ang mga link sa YouTube, nakikitang teksto sa mga card, bahagi ng istruktura ng page, detalye ng browser at bersyon, mga bilang at setting. Suriin ito bago ibahagi.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Mga larawan habang nagba-browse"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Ipakita"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "I-blur"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Itago"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Sakop nito ang mga thumbnail ng video, preview habang nagba-browse, at mga larawan ng mga laro sa YouTube."
   },
   "blockingPauseManual": {
     "message": "Pause"

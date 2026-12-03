@@ -10,10 +10,11 @@ Značajke
 - Čisti URL-ove za gledanje Miksa uklanjanjem parametara popisa za reprodukciju Miksa.
 - Uključuje dodatne brojače za blokirane mikseve i očišćene URL-ove.
 - Održava brojač značaka onemogućenim prema zadanim postavkama.
+- Odaberite gdje će se skrivati kartice mikseva, pauzirajte blokiranje na ploči proširenja te zamutite ili sakrijte slike tijekom pregledavanja.
 
 Privatnost
 
-Ovo proširenje radi samo na YouTube stranicama. Ne prikuplja, ne prodaje niti prenosi vaše podatke o pregledavanju.
+Proširenje radi samo na YouTubeu. Postavke, brojači i dijagnostički podaci ostaju u vašem pregledniku. Proširenje ne šalje te podatke automatski niti ih prodaje.
 
 Povratne informacije su dobrodošle. Možete ostaviti recenziju, otvoriti problem na GitHubu ili pisati na:
 molodchykr@gmail.com
