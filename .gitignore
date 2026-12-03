@@ -1,4 +1,5 @@
 *feedback*.txt
+/docs/uninstall-feedback-*.md
 *.zip
 node_modules/
 secret/
