@@ -7,6 +7,10 @@
     "message": "חוסם YouTube Mixes ומנקה כתובות צפייה של Mix.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "he",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -100,7 +104,7 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "העתקת יומן הדף",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
@@ -112,75 +116,75 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "עדיין לא הוסתרו כרטיסי Mix בדף הזה.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "הדוח כולל קישורי YouTube, טקסט גלוי מכרטיסים, חלק ממבנה הדף, פרטי דפדפן וגרסה, מונים והגדרות. מומלץ לעיין בו לפני שיתוף.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "מיקום",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "סיכום",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "פירוט",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "הגדרות",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "הכרטיס הזה היה צריך להישאר גלוי",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "כרטיס Mix גלוי לא הוסתר",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "מתבצע איסוף של מידע גלוי…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "מידע על Mix אפשרי נוסף ליומן הדף.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "מידע על הכרטיס הגלוי נוסף ליומן הדף.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "לא תועד כרטיס גלוי. יש לגלול עד שה-Mix יופיע ולנסות שוב.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "לא ניתן לבדוק את הדף. יש לרענן את YouTube ולנסות שוב.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "איסוף המידע נכשל. אפשר לנסות שוב.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "דף YouTube השתנה. יש לגלול עד שה-Mix יופיע ולנסות שוב.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "סומן לדוח",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "הועתק",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "ההעתקה נכשלה",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "הגדרות חסימה"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "הסתרת כרטיסי Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "דף הבית והמלצות אחרות"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "פתיחת הסרטונים שנבחרו מחוץ ל-Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "ההגדרה חלה גם על קישורי Mix שפותחים ישירות."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "שחזור ברירות המחדל של חסימה מחמירה"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "התקנה מנוהלת"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "נעילת הגדרות החסימה בהתקנה כפויה"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "הנעילה מופעלת אחרי שמנהל המערכת כופה את התקנת התוסף בפרופיל הדפדפן הזה."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "מוכן לנעילה. ההגדרות האחרונות ששמרת יינעלו אם תיכפה התקנת התוסף בפרופיל הזה."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "הגדרות החסימה נעולות. מנהל הדפדפן יכול לשנות אותן באמצעות מדיניות."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "תוסף זה הותקן בהתקנה כפויה. מנהל הדפדפן יכול להחיל מדיניות לנעילת ההגדרות."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "ייצוא מדיניות החסימה"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "אפשר להוריד את הכללים הפעילים כדי שמנהל יוכל להחיל אותם כהגדרות נעולות בפרופיל או במכשיר אחר."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "טעינת הגדרות החסימה נכשלה. יש לפתוח מחדש את הדף."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "שמירת השינוי נכשלה. אפשר לנסות שוב."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "מחמיר"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "מותאם אישית"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "נעול"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "השהיה ל-15 דקות"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "חידוש עכשיו"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "החסימה מושהית עד $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "החסימה מושהית. השינויים יחולו עם חידוש החסימה."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "פתיחת הסרטון"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "כרטיסי Mix שהוסתרו קודם לכן"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "מצבי חסימה מוגדרים מראש"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "ניקוי קישורים בלבד"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "קישורים בלבד"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "הפעלה"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "השארת ההפעלה האוטומטית של YouTube כבויה"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "משתמש במתג של YouTube בסרטונים נפרדים. אחרי כיבוי האפשרות, ניתן להפעיל שוב את ההפעלה האוטומטית ב-YouTube."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "תמונות בזמן גלישה"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "הצגה"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "טשטוש"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "הסתרה"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "חל על תמונות ממוזערות, תצוגות מקדימות ותמונות של משחקי YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "השהיה"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "השהיית החסימה עד לחידוש ידני"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "אפשרויות השהיה נוספות"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "החסימה מושהית עד לחידוש ידני"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "הסתרה גם של כרטיסי פלייליסטים"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "לפי ההגדרות שלמעלה לדף הבית, לחיפוש ולסרגל הצד."
   }
 }

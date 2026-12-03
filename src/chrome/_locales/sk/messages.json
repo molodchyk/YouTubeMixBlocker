@@ -7,6 +7,10 @@
     "message": "Blokuje mixy YouTube a čistí webové adresy pozerania mixov.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "sk",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Hlásenie obsahuje odkazy na YouTube, viditeľný text kariet, časť štruktúry stránky, údaje o prehliadači a verzii, počítadlá a nastavenia. Pred zdieľaním si ho prezrite.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Obrázky pri prehliadaní"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Zobraziť"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Rozmazať"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Skryť"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Platí pre miniatúry videí, náhľady pri prehliadaní a obrázky hier na YouTube."
   },
   "blockingPauseManual": {
     "message": "Pause"

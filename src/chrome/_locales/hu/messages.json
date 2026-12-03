@@ -7,6 +7,10 @@
     "message": "Letiltja a YouTube-mixeket, és megtisztítja a Mix megtekintési URL-jeit.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "hu",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "A jelentés YouTube-linkeket, látható kártyaszöveget, az oldal szerkezetének egy részét, böngésző- és verzióadatokat, számlálókat és beállításokat tartalmaz. Megosztás előtt nézd át.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Képek böngészés közben"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Megjelenítés"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Elhomályosítás"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Elrejtés"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "A videók bélyegképeire, a böngészés előnézeteire és a YouTube-játékok képeire vonatkozik."
   },
   "blockingPauseManual": {
     "message": "Pause"

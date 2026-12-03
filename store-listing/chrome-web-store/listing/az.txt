@@ -10,10 +10,11 @@ Xüsusiyyətlər
 - Mix pleylist parametrlərini silərək Mix izləmə URL-lərini təmizləyir.
 - Bloklanan Mix-lər və təmizlənən URL-lər üçün istəyə bağlı sayğaclar əlavə edir.
 - Nişan sayğacını standart olaraq söndürülmüş saxlayır.
+- Mix kartlarının harada gizlədiləcəyini seçin, genişləndirmə panelindən bloklamaya fasilə verin və baxış zamanı şəkilləri bulanıqlaşdırın və ya gizlədin.
 
 Məxfilik
 
-Bu artırma yalnız YouTube səhifələrində işləyir. Baxış məlumatlarınızı toplamır, satmır və ötürmür.
+Bu genişləndirmə yalnız YouTube-da işləyir. Ayarlar, sayğaclar və diaqnostik məlumatlar brauzerinizdə qalır. Genişləndirmə bu məlumatları avtomatik göndərmir və satmır.
 
 Rəyiniz xoşdur. Siz rəy yaza, GitHub-da məsələ aça və ya bu ünvana yaza bilərsiniz:
 molodchykr@gmail.com

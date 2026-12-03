@@ -18,7 +18,7 @@ A small Chrome extension that removes YouTube Mix recommendations from YouTube p
 - Blocks YouTube Mix cards in watch-page sidebar and end-screen suggestions.
 - Removes empty home-grid spaces left behind after Mix cards are blocked.
 - Cleans Mix watch URLs by removing Mix playlist parameters.
-- Offers individual blocking controls and an optional [force-install settings lock](docs/managed-installation.md) in **Blocking settings** in development builds.
+- Offers individual blocking controls and an optional [force-install settings lock](docs/managed-installation.md) in **Blocking settings** from version 1.6.0.
 - Lets users pause blocking until they resume it, with a 15-minute option in the popup.
 - Offers an opt-in setting to hide ordinary playlist recommendation cards in selected areas.
 - Opens an individual video without its Mix from **Hidden on this page** when the card identifies a video.
@@ -28,7 +28,7 @@ A small Chrome extension that removes YouTube Mix recommendations from YouTube p
 - Includes an optional popup with counters for blocked Mixes and cleaned URLs.
 - Includes bounded, local-only page diagnostics with explicit visible-card capture for missed Mixes; reports can be copied voluntarily when troubleshooting.
 - Keeps the badge counter disabled by default.
-- Ships 66 Chrome locale bundles; any string without a human-reviewed translation falls back to English.
+- Ships 69 Chrome locale bundles. Some newer strings use English while translations are pending.
 
 ## Install
 
@@ -73,7 +73,7 @@ npm run check
 ```
 
 `npm run check` runs unit tests, architecture and import-graph audits, builds the Chrome extension, runs release verification, and syntax-checks generated JavaScript files.
-`npm run verify:locales` confirms Chrome has exactly 66 tracked locale bundles and matching Chrome Web Store listing files.
+`npm run verify:locales` checks each tracked locale bundle for matching message keys, a valid language tag and valid substitutions. It also checks for a matching Chrome Web Store listing file.
 `npm run verify:manifest` checks generated manifest paths.
 `npm run verify:release` runs release-facing metadata, privacy, and package-shape checks.
 

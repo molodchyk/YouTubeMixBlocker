@@ -10,10 +10,11 @@ Fitur
 - Membersihkan URL tontonan Campuran dengan menghapus parameter daftar putar Campuran.
 - Termasuk penghitung opsional untuk Campuran yang diblokir dan URL yang dibersihkan.
 - Membuat penghitung lencana tetap dinonaktifkan secara default.
+- Pilih tempat untuk menyembunyikan kartu Mix, jeda pemblokiran dari panel ekstensi, serta buramkan atau sembunyikan gambar saat menjelajah.
 
 Privasi
 
-Ekstensi ini hanya berjalan di halaman YouTube. Itu tidak mengumpulkan, menjual, atau mengirimkan data penelusuran Anda.
+Ekstensi ini hanya berjalan di YouTube. Setelan, penghitung, dan data diagnostik tetap berada di browser Anda. Ekstensi tidak mengirimkan data ini secara otomatis atau menjualnya.
 
 Umpan balik diterima. Anda dapat memberikan ulasan, membuka terbitan di GitHub, atau menulis ke:
 molodchykr@gmail.com

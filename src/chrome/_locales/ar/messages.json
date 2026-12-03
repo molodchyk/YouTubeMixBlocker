@@ -7,6 +7,10 @@
     "message": "يحظر مزيج YouTube وينظف عناوين URL الخاصة بالمشاهدة.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "ar",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "يوتيوب ميكس بلوكر",
     "description": "Popup heading."
@@ -100,7 +104,7 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "نسخ سجل الصفحة",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
@@ -112,75 +116,75 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "لم تُخفَ أي بطاقات Mix في هذه الصفحة بعد.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "يتضمن التقرير روابط YouTube والنص الظاهر على البطاقات وجزءًا من بنية الصفحة وتفاصيل المتصفح والإصدار والعدادات والإعدادات. راجعه قبل المشاركة.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "الموضع",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "ملخص",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "التفاصيل",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "الإعدادات",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "كان ينبغي إبقاء هذه البطاقة ظاهرة",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "لم تُخفَ بطاقة Mix ظاهرة",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "جارٍ تسجيل المعلومات الظاهرة…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "أُضيفت مؤشرات على وجود Mix إلى سجل الصفحة.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "أُضيفت معلومات البطاقة الظاهرة إلى سجل الصفحة.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "لم تُسجّل أي بطاقة ظاهرة. مرّر حتى تظهر بطاقة Mix وحاول مرة أخرى.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "تعذّر فحص الصفحة. حدّث YouTube وحاول مرة أخرى.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "تعذّر تسجيل المعلومات. حاول مرة أخرى.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "تغيّرت صفحة YouTube. مرّر حتى تظهر بطاقة Mix وحاول مرة أخرى.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "محدّد للتقرير",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "تم النسخ",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "تعذّر النسخ",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "إعدادات الحجب"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "إخفاء بطاقات Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "الصفحة الرئيسية وتوصيات أخرى"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "فتح الفيديوهات المحددة خارج Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "ينطبق هذا أيضًا على روابط Mix التي تفتحها مباشرةً."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "استعادة الإعدادات الصارمة"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "التثبيت المُدار"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "قفل إعدادات الحجب عند التثبيت الإجباري"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "يُفعَّل القفل بعدما يفرض المشرف تثبيت الإضافة في الملف الشخصي الحالي للمتصفح."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "القفل جاهز. ستُقفل آخر اختيارات حفظتها عند فرض تثبيت الإضافة في هذا الملف الشخصي."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "إعدادات الحجب مقفلة. يمكن لمشرف المتصفح تعديلها عبر سياسة المتصفح."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "تثبيت هذه الإضافة إجباري. يمكن لمشرف المتصفح تطبيق سياسة لقفل هذه الإعدادات."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "تصدير سياسة الحجب"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "نزّل القواعد السارية ليتمكن المشرف من تطبيقها كإعدادات مقفلة في ملف شخصي أو جهاز آخر."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "تعذّر تحميل إعدادات الحجب. أعد فتح هذه الصفحة."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "تعذّر حفظ التغيير. حاول مرة أخرى."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "صارم"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "مخصّص"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "مقفل"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "إيقاف مؤقت لمدة 15 دقيقة"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "استئناف الآن"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "الحجب متوقف مؤقتًا حتى $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "الحجب متوقف مؤقتًا. ستُطبَّق التغييرات عند استئنافه."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "فتح الفيديو"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "بطاقات Mix المخفية سابقًا"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "إعدادات الحجب المسبقة"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "تنظيف الروابط فقط"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "الروابط فقط"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "التشغيل"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "إبقاء التشغيل التلقائي على YouTube متوقفًا"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "يستخدم مفتاح YouTube في الفيديوهات الفردية. بعد إيقاف هذا الخيار، يمكنك إعادة تفعيل التشغيل التلقائي على YouTube."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "الصور أثناء التصفح"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "إظهار"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "تمويه"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "إخفاء"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "يشمل الصور المصغّرة ومعاينات التصفح وصور ألعاب YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "إيقاف مؤقت"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "إيقاف الحجب مؤقتًا حتى تستأنفه"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "خيارات إضافية للإيقاف المؤقت"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "الحجب متوقف مؤقتًا حتى تستأنفه"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "إخفاء بطاقات قوائم التشغيل أيضًا"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "تُستخدم اختيارات الصفحة الرئيسية والبحث والشريط الجانبي أعلاه."
   }
 }

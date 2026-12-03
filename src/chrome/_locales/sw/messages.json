@@ -7,6 +7,10 @@
     "message": "Huzuia Mchanganyiko wa YouTube na kusafisha URL za saa za Mseto.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "sw",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Ripoti ina viungo vya YouTube, maandishi yanayoonekana kwenye kadi, sehemu ya muundo wa ukurasa, taarifa za kivinjari na toleo, vihesabu na mipangilio. Ikague kabla ya kushiriki.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Picha unapovinjari"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Onyesha"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Tia ukungu"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Ficha"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Inatumika kwa vijipicha vya video, mihakiki unapovinjari na picha za michezo ya YouTube."
   },
   "blockingPauseManual": {
     "message": "Pause"

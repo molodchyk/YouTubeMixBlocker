@@ -1,0 +1,329 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "YouTubeৰ মিক্স পৰামৰ্শ লুকুৱায় আৰু মিক্স লিংক পৰিষ্কাৰ কৰে।",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "as",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "সক্ৰিয়",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "বৰ্তমানৰ পৃষ্ঠা",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "সৰ্বমুঠ",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "অঞ্চল অনুসৰি সৰ্বমুঠ",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "লুকুওৱা মিক্স কাৰ্ড",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "পৰিষ্কাৰ কৰা মিক্স লিংক",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "ভিডিঅ’ৰ লিংকৰ পৰা মিক্স আঁতৰোৱা হ’ল",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "লুকুওৱা মিক্স তালিকা",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "লুকুওৱা মিক্স কাৰ্ড",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "এই পৃষ্ঠাত লুকুওৱা কাৰ্ড",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "লুকুওৱা মিক্স তালিকা",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "পৰামৰ্শ",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "সন্ধানৰ ফলাফল",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "ভিডিঅ’ৰ কাষৰ পৰামৰ্শ",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "শেষৰ পৰ্দা",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "এই পৃষ্ঠাৰ সংখ্যা বেজত দেখুৱাওক",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "থীম",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "ছিষ্টেম",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "পাতল",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "গাঢ়",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "অঞ্চল অনুসৰি সংখ্যা দেখুৱাওক",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "গণনা ৰিছেট কৰক",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "পৃষ্ঠাৰ লগ কপি কৰক",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "ইমেইলত মতামত দিয়ক",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailBody": {
+    "message": "কি হৈছিল?\r\n\r\nপৃষ্ঠাৰ লগ দিব বিচাৰিলে প্ৰথমে চাই লৈ ইয়াত পেষ্ট কৰক।\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "এই পৃষ্ঠাত এতিয়ালৈকে কোনো মিক্স কাৰ্ড লুকুওৱা হোৱা নাই।",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "প্ৰতিবেদনত YouTube লিংক, কাৰ্ডৰ দৃশ্যমান পাঠ, পৃষ্ঠাৰ গঠনৰ কিছু অংশ, ব্ৰাউজাৰ আৰু সংস্কৰণৰ তথ্য, গণনা আৰু ছেটিংছ থাকে। শ্বেয়াৰ কৰাৰ আগতে চাই লওক।",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "স্থান",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "সাৰাংশ",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "বিৱৰণ",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "ছেটিংছ",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "এই কাৰ্ডখন দেখা গৈ থাকিব লাগিছিল",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "দেখা গৈ থকা মিক্স এটা লুকুওৱা নহ’ল",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "দৃশ্যমান তথ্য সংগ্ৰহ কৰি আছে…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "সম্ভাব্য মিক্সৰ তথ্য পৃষ্ঠাৰ লগত যোগ কৰা হ’ল।",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "দৃশ্যমান কাৰ্ডৰ তথ্য পৃষ্ঠাৰ লগত যোগ কৰা হ’ল।",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "কোনো দৃশ্যমান কাৰ্ডৰ তথ্য ধৰা পৰা নাই। মিক্সটো দেখা পোৱালৈ স্ক্ৰ’ল কৰি আকৌ চেষ্টা কৰক।",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "পৃষ্ঠাখন পৰীক্ষা কৰিব পৰা নগ’ল। YouTube ৰিফ্ৰেছ কৰি আকৌ চেষ্টা কৰক।",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "তথ্য সংগ্ৰহ কৰিব পৰা নগ’ল। আকৌ চেষ্টা কৰক।",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTubeৰ পৃষ্ঠাখন সলনি হ’ল। মিক্সটো দেখা পোৱালৈ স্ক্ৰ’ল কৰি আকৌ চেষ্টা কৰক।",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "প্ৰতিবেদনৰ বাবে চিহ্নিত",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "কপি কৰা হ’ল",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "কপি কৰিব পৰা নগ’ল",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "YouTube Mix Blockerৰ সকলো গণনা ৰিছেট কৰিবনে?",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "পৰিসংখ্যা উপলব্ধ নহয়",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "ব্লক কৰাৰ ছেটিংছ"
+  },
+  "blockingWhere": {
+    "message": "মিক্স কাৰ্ড লুকুৱাওক"
+  },
+  "blockingHome": {
+    "message": "হোম আৰু আন পৰামৰ্শ"
+  },
+  "blockingCleanLinks": {
+    "message": "নিৰ্বাচিত ভিডিঅ’ মিক্স নোহোৱাকৈ খোলক"
+  },
+  "blockingCleanLinksHint": {
+    "message": "পোনপটীয়াকৈ খোলা মিক্স লিংকতো প্ৰযোজ্য।"
+  },
+  "blockingRestoreStrict": {
+    "message": "কঠোৰ মোডৰ ডিফল্ট ছেটিংছ ঘূৰাই আনক"
+  },
+  "blockingManaged": {
+    "message": "পৰিচালিত ইনষ্টলেশ্যন"
+  },
+  "blockingLockWhenForced": {
+    "message": "বাধ্যতামূলক ইনষ্টলেশ্যনত ব্লক কৰাৰ ছেটিংছ লক কৰক"
+  },
+  "blockingLockHint": {
+    "message": "প্ৰশাসকে এই ব্ৰাউজাৰ প্ৰ’ফাইলত এক্সটেনশ্যনটো বাধ্যতামূলকভাৱে ইনষ্টল কৰিলে লক সক্ৰিয় হ’ব।"
+  },
+  "blockingPreparedHint": {
+    "message": "লক কৰিবলৈ সাজু। এই প্ৰ’ফাইলত এক্সটেনশ্যনটো বাধ্যতামূলকভাৱে ইনষ্টল কৰিলে শেহতীয়াকৈ সংৰক্ষণ কৰা ছেটিংছ লক হ’ব।"
+  },
+  "blockingLockedHint": {
+    "message": "ব্লক কৰাৰ ছেটিংছ লক হৈছে। ব্ৰাউজাৰৰ প্ৰশাসকে নীতিৰ জৰিয়তে এইবোৰ সলনি কৰিব পাৰে।"
+  },
+  "blockingForceInstalledHint": {
+    "message": "এই এক্সটেনশ্যনটো বাধ্যতামূলকভাৱে ইনষ্টল কৰা হৈছে। ব্ৰাউজাৰৰ প্ৰশাসকে নীতি প্ৰয়োগ কৰি ছেটিংছ লক কৰিব পাৰে।"
+  },
+  "blockingExportPolicy": {
+    "message": "ব্লক কৰাৰ নীতি এক্সপ’ৰ্ট কৰক"
+  },
+  "blockingExportHint": {
+    "message": "সক্ৰিয় নিয়মবোৰ ডাউনল’ড কৰক যাতে প্ৰশাসকে আন প্ৰ’ফাইল বা ডিভাইচত লক কৰা ছেটিংছ হিচাপে প্ৰয়োগ কৰিব পাৰে।"
+  },
+  "blockingLoadError": {
+    "message": "ব্লক কৰাৰ ছেটিংছ লোড কৰিব পৰা নগ’ল। এই পৃষ্ঠাখন আকৌ খোলক।"
+  },
+  "blockingSaveError": {
+    "message": "সলনি সংৰক্ষণ কৰিব পৰা নগ’ল। আকৌ চেষ্টা কৰক।"
+  },
+  "blockingModeStrict": {
+    "message": "কঠোৰ"
+  },
+  "blockingModeCustom": {
+    "message": "নিজৰ মতে"
+  },
+  "blockingModeLocked": {
+    "message": "লক কৰা"
+  },
+  "blockingPause": {
+    "message": "১৫ মিনিট বিৰতি"
+  },
+  "blockingResume": {
+    "message": "এতিয়াই পুনৰ আৰম্ভ কৰক"
+  },
+  "blockingPausedUntil": {
+    "message": "$TIME$ লৈকে ব্লক কৰা স্থগিত",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "ব্লক কৰা স্থগিত আছে। পুনৰ আৰম্ভ কৰিলে সলনিবোৰ প্ৰযোজ্য হ’ব।"
+  },
+  "popupOpenVideo": {
+    "message": "ভিডিঅ’ খোলক"
+  },
+  "popupPreviouslyHidden": {
+    "message": "আগতে লুকুওৱা মিক্স কাৰ্ড"
+  },
+  "blockingPresets": {
+    "message": "পূৰ্বনিৰ্ধাৰিত ব্লক ছেটিংছ"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "কেৱল লিংক পৰিষ্কাৰ কৰক"
+  },
+  "blockingModeLinksOnly": {
+    "message": "কেৱল লিংক"
+  },
+  "playbackHeading": {
+    "message": "প্লেবেক"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTubeৰ স্বয়ংক্ৰিয় প্লেবেক বন্ধ ৰাখক"
+  },
+  "playbackAutoplayHint": {
+    "message": "পৃথক ভিডিঅ’ত YouTubeৰ নিজা ছুইচ ব্যৱহাৰ কৰে। এই বিকল্প বন্ধ কৰাৰ পাছত YouTubeত স্বয়ংক্ৰিয় প্লেবেক আকৌ অন কৰিব পাৰিব।"
+  },
+  "browsingImagesHeading": {
+    "message": "ব্ৰাউজ কৰাৰ সময়ৰ ছবি"
+  },
+  "browsingImagesShow": {
+    "message": "দেখুৱাওক"
+  },
+  "browsingImagesBlur": {
+    "message": "অস্পষ্ট কৰক"
+  },
+  "browsingImagesHide": {
+    "message": "লুকুৱাওক"
+  },
+  "browsingImagesHint": {
+    "message": "ভিডিঅ’ৰ থাম্বনেইল, ব্ৰাউজ কৰাৰ সময়ৰ পূৰ্বদৰ্শন আৰু YouTubeৰ গেমৰ ছবিত প্ৰযোজ্য।"
+  },
+  "blockingPauseManual": {
+    "message": "বিৰতি"
+  },
+  "blockingPauseManualLabel": {
+    "message": "পুনৰ আৰম্ভ নকৰালৈকে ব্লক কৰা স্থগিত ৰাখক"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "বিৰতিৰ আন বিকল্প"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "আপুনি পুনৰ আৰম্ভ নকৰালৈকে ব্লক কৰা স্থগিত"
+  },
+  "blockingPlaylistCards": {
+    "message": "প্লেলিষ্ট কাৰ্ডো লুকুৱাওক"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "ওপৰৰ হোম, সন্ধান আৰু কাষৰ পেনেলৰ ছেটিংছ ব্যৱহাৰ কৰে।"
+  }
+}

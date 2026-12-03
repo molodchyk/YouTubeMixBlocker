@@ -7,6 +7,10 @@
     "message": "YouTube Mix をブロックし、Mix の視聴 URL を整理します。",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "ja",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -112,67 +116,67 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "このページで非表示にしたミックスのカードはまだありません。",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "レポートには YouTube の URL、カードの表示テキスト、ページ構造の一部、ブラウザとビルドの情報、カウンター、設定が含まれます。共有前に内容をご確認ください。",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "位置",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "概要",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "内訳",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "設定",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "このカードは表示されるべきでした",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "表示中のミックスが見逃されました",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "画面に表示された情報を取得中…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "ミックスとみられる項目の情報がページログに追加されました。",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "表示中のカードの情報がページログに追加されました。",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "表示中のカードは取得できませんでした。対象のミックスが見える位置までスクロールして再試行してください。",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "ページを確認できませんでした。YouTube を再読み込みして再試行してください。",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "情報を取得できませんでした。再試行してください。",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube のページが変わりました。対象のミックスを表示して再試行してください。",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "レポート用にマーク済み",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "ブロック設定"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "ミックスのカードを非表示"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "ホームとその他のおすすめ"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "選択した動画をミックスから外して開く"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "ミックスのリンクを直接開いた場合にも適用されます。"
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "厳格モードの初期設定に戻す"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "管理対象のインストール"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "強制インストール時にブロック設定をロックする"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "管理者がこのブラウザ プロファイルに拡張機能を強制インストールすると、ロックが有効になります。"
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "ロックの準備ができています。このプロファイルに強制インストールされると、最後に保存した設定がロックされます。"
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "ブロック設定はロックされています。ブラウザの管理者はポリシーを使って変更できます。"
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "この拡張機能は強制インストールされています。ブラウザの管理者はポリシーで設定をロックできます。"
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "ブロック ポリシーをエクスポート"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "管理者が別のプロファイルや端末にロック済みの設定を適用できるよう、現在のルールをダウンロードします。"
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "ブロック設定を読み込めませんでした。このページを開き直してください。"
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "変更を保存できませんでした。もう一度お試しください。"
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "厳格"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "カスタム"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "ロック中"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "15 分間一時停止"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "今すぐ再開"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "$TIME$ までブロックを一時停止中",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "ブロックは一時停止中です。変更はブロックの再開後に反映されます。"
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "動画を開く"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "以前に非表示にしたミックスのカード"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "ブロックのプリセット"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "リンクの整理のみ"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "リンクのみ"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "再生"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "YouTube の自動再生をオフに保つ"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "単体の動画にある YouTube の自動再生スイッチを使います。この設定をオフにすると、YouTube で自動再生を再度オンにできます。"
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "閲覧中の画像"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "表示"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "ぼかす"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "非表示"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "動画のサムネイル、閲覧中のプレビュー、YouTube のゲーム画像が対象です。"
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "一時停止"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "手動で再開するまでブロックを一時停止"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "その他の一時停止オプション"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "手動で再開するまでブロックを一時停止中"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "再生リストのカードも非表示"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "上のホーム、検索、サイドバーの設定に従います。"
   }
 }

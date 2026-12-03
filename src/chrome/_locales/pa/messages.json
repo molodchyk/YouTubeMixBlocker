@@ -7,6 +7,10 @@
     "message": "YouTube Mixes ਨੂੰ ਬਲਾਕ ਕਰਦਾ ਹੈ ਅਤੇ Mix watch URLs ਨੂੰ ਸਾਫ਼ ਕਰਦਾ ਹੈ।",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "pa",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, bounded page structure, browser/build details, counters, and settings. Review it before sharing.",
+    "message": "ਰਿਪੋਰਟ ਵਿੱਚ YouTube ਲਿੰਕ, ਕਾਰਡਾਂ ਉੱਤੇ ਦਿਸਦਾ ਟੈਕਸਟ, ਪੰਨੇ ਦੀ ਬਣਤਰ ਦਾ ਕੁਝ ਹਿੱਸਾ, ਬ੍ਰਾਊਜ਼ਰ ਅਤੇ ਵਰਜਨ ਦੇ ਵੇਰਵੇ, ਗਿਣਤੀਆਂ ਅਤੇ ਸੈਟਿੰਗਾਂ ਹਨ। ਸਾਂਝੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਦੇਖ ਲਵੋ।",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "ਬ੍ਰਾਊਜ਼ ਕਰਦਿਆਂ ਤਸਵੀਰਾਂ"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "ਦਿਖਾਓ"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "ਧੁੰਦਲੀਆਂ ਕਰੋ"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "ਲੁਕਾਓ"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "ਵੀਡੀਓ ਥੰਬਨੇਲਾਂ, ਬ੍ਰਾਊਜ਼ ਕਰਦਿਆਂ ਝਲਕਾਂ ਅਤੇ YouTube ਗੇਮਾਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਉੱਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।"
   },
   "blockingPauseManual": {
     "message": "Pause"

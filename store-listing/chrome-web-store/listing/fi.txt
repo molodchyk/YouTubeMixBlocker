@@ -10,10 +10,11 @@ Ominaisuudet
 - Puhdistaa Mix-katselun URL-osoitteet poistamalla Mix-soittolistan parametrit.
 - Sisältää valinnaiset laskurit estetyille sekoituksille ja puhdistetuille URL-osoitteille.
 - Pitää merkkilaskurin oletuksena pois käytöstä.
+- Valitse, missä Mix-kortit piilotetaan, keskeytä esto laajennuksen paneelista ja sumenna tai piilota kuvat selatessasi.
 
 Yksityisyys
 
-Tämä laajennus toimii vain YouTube-sivuilla. Se ei kerää, myy tai lähetä selaustietojasi.
+Laajennus toimii vain YouTubessa. Asetukset, laskurit ja vianmääritystiedot pysyvät selaimessasi. Laajennus ei lähetä näitä tietoja automaattisesti eikä myy niitä.
 
 Palaute on tervetullutta. Voit jättää arvostelun, avata ongelman GitHubissa tai kirjoittaa osoitteeseen:
 molodchykr@gmail.com

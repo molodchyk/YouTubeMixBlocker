@@ -10,10 +10,11 @@ Ciri-ciri
 - Membersihkan URL tontonan Campuran dengan mengalih keluar parameter senarai main Campur.
 - Termasuk kaunter pilihan untuk Campuran yang disekat dan URL yang dibersihkan.
 - Memastikan kaunter lencana dilumpuhkan secara lalai.
+- Pilih tempat untuk menyembunyikan kad Mix, jedakan sekatan daripada panel sambungan dan kaburkan atau sembunyikan imej semasa menyemak imbas.
 
 Privasi
 
-Sambungan ini hanya berjalan pada halaman YouTube. Ia tidak mengumpul, menjual atau menghantar data penyemakan imbas anda.
+Sambungan ini hanya berfungsi pada YouTube. Tetapan, kiraan dan data diagnostik kekal dalam penyemak imbas anda. Sambungan ini tidak menghantar data ini secara automatik atau menjualnya.
 
 Maklum balas adalah dialu-alukan. Anda boleh meninggalkan ulasan, membuka isu di GitHub, atau menulis kepada:
 molodchykr@gmail.com

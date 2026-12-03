@@ -10,10 +10,11 @@ Caracteristici
 - Curăță URL-urile de vizionare Mix prin eliminarea parametrilor listei de redare Mix.
 - Include contoare opționale pentru mixuri blocate și URL-uri curățate.
 - Menține contorul de insigna dezactivat în mod implicit.
+- Alege unde se ascund cardurile Mix, întrerupe temporar blocarea din panoul extensiei și estompează sau ascunde imaginile în timpul navigării.
 
 Confidențialitate
 
-Această extensie rulează numai pe paginile YouTube. Nu colectează, vinde și nu transmite datele dumneavoastră de navigare.
+Extensia funcționează numai pe YouTube. Setările, contoarele și datele de diagnosticare rămân în browserul tău. Extensia nu trimite automat și nu vinde aceste date.
 
 Feedback-ul este binevenit. Puteți lăsa o recenzie, puteți deschide o problemă pe GitHub sau puteți scrie la:
 molodchykr@gmail.com

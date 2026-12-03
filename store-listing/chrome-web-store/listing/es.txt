@@ -10,10 +10,11 @@ Características
 - Limpia las URL de visualización de Mix eliminando los parámetros de la lista de reproducción de Mix.
 - Incluye contadores opcionales para mezclas bloqueadas y URL limpiadas.
 - Mantiene el contador de credenciales desactivado por defecto.
+- Elige dónde ocultar tarjetas de Mix, pausa el bloqueo en el menú de la extensión y difumina u oculta imágenes al navegar.
 
 Privacidad
 
-Esta extensión sólo se ejecuta en páginas de YouTube. No recopila, vende ni transmite sus datos de navegación.
+Esta extensión solo funciona en YouTube. Los ajustes, los contadores y los datos de diagnóstico se quedan en tu navegador. La extensión no envía estos datos automáticamente ni los vende.
 
 Los comentarios son bienvenidos. Puedes dejar una reseña, abrir una incidencia en GitHub o escribir a:
 molodchykr@gmail.com

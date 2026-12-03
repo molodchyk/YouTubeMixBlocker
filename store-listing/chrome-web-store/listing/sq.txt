@@ -10,10 +10,11 @@ Veçoritë
 - Pastron URL-të e shikimit Mix duke hequr parametrat e listës Mix.
 - Përfshin numërues opsionalë për Mix të bllokuara dhe URL të pastruara.
 - E mban numëruesin e simbolit të çaktivizuar si parazgjedhje.
+- Zgjidhni ku të fshihen kartat e Mix, pezulloni bllokimin nga paneli i shtesës dhe turbulloni ose fshihni imazhet gjatë shfletimit.
 
 Privatësia
 
-Kjo shtesë funksionon vetëm në faqet e YouTube. Nuk mbledh, shet ose transmeton të dhënat tuaja të shfletimit.
+Shtesa funksionon vetëm në YouTube. Cilësimet, numëruesit dhe të dhënat diagnostikuese qëndrojnë në shfletuesin tuaj. Shtesa nuk i dërgon automatikisht dhe nuk i shet këto të dhëna.
 
 Komentet janë të mirëpritura. Mund të lini një vlerësim, të hapni një çështje në GitHub, ose të shkruani te:
 molodchykr@gmail.com

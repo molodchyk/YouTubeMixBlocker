@@ -7,6 +7,10 @@
     "message": "Blokkeert YouTube Mixes en schoont Mix-kijk-URL’s op.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "nl",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -100,7 +104,7 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Paginalogboek kopiëren",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
@@ -112,75 +116,75 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Er zijn nog geen Mix-kaarten verborgen op deze pagina.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Het rapport bevat YouTube-links, zichtbare kaarttekst, een deel van de paginastructuur, browser- en versiegegevens, tellers en instellingen. Controleer het voordat je het deelt.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "positie",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Overzicht",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Details",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Instellingen",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Deze kaart had zichtbaar moeten blijven",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Een zichtbare Mix is niet verborgen",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Zichtbare informatie wordt vastgelegd…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Informatie over een mogelijke Mix is toegevoegd aan het paginalogboek.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Informatie over de zichtbare kaart is toegevoegd aan het paginalogboek.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Er is geen zichtbare kaart vastgelegd. Scrol tot je de Mix ziet en probeer het opnieuw.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "De pagina kon niet worden bekeken. Vernieuw YouTube en probeer het opnieuw.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "De informatie kon niet worden vastgelegd. Probeer het opnieuw.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "De YouTube-pagina is gewijzigd. Scrol tot je de Mix ziet en probeer het opnieuw.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Gemarkeerd voor het rapport",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Gekopieerd",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Kopiëren mislukt",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Blokkeerinstellingen"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Mix-kaarten verbergen"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Homepage en andere aanbevelingen"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Geselecteerde video's buiten een Mix openen"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Dit geldt ook voor Mix-links die je direct opent."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Standaardwaarden voor Strikt herstellen"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Beheerde installatie"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Instellingen vergrendelen bij verplichte installatie"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "De vergrendeling gaat in zodra een beheerder de extensie verplicht installeert in dit browserprofiel."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Klaar om te vergrendelen. Je laatste opgeslagen keuzes worden vergrendeld zodra de extensie verplicht wordt geïnstalleerd in dit profiel."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "De blokkeerinstellingen zijn vergrendeld. De browserbeheerder kan ze via beleid wijzigen."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Deze extensie is verplicht geïnstalleerd. De browserbeheerder kan beleid toepassen om de instellingen te vergrendelen."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Blokkeerbeleid exporteren"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Download de actieve regels, zodat een beheerder ze als vergrendelde instellingen kan toepassen op een ander profiel of apparaat."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "De blokkeerinstellingen konden niet worden geladen. Open deze pagina opnieuw."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "De wijziging kon niet worden opgeslagen. Probeer het opnieuw."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Strikt"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Aangepast"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Vergrendeld"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "15 min pauzeren"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Nu hervatten"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Blokkering gepauzeerd tot $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "De blokkering is gepauzeerd. Wijzigingen gelden zodra je de blokkering hervat."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Video openen"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Eerder verborgen Mix-kaarten"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Voorkeursinstellingen voor blokkering"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Alleen links opschonen"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Alleen links"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Afspelen"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Automatisch afspelen op YouTube uit houden"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Gebruikt de schakelaar van YouTube bij losse video's. Zet deze optie uit om automatisch afspelen op YouTube weer te kunnen inschakelen."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Afbeeldingen tijdens het browsen"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Tonen"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Vervagen"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Verbergen"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Geldt voor videominiaturen, voorbeelden tijdens het browsen en afbeeldingen van YouTube-spellen."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Pauzeren"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Blokkering pauzeren totdat je die hervat"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Meer pauzeopties"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Blokkering gepauzeerd totdat je die hervat"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Ook afspeellijstkaarten verbergen"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Volgt de bovenstaande instellingen voor de homepage, zoekresultaten en zijbalk."
   }
 }

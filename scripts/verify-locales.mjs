@@ -53,6 +53,14 @@ function getPlaceholderNames(message) {
   return Object.keys(message.placeholders || {}).sort();
 }
 
+function getPlaceholderReferences(message) {
+  const names = new Set();
+  for (const [, name] of message.matchAll(/\$\$|\$([a-z0-9_@]+)\$/gi)) {
+    if (name) names.add(name.toLowerCase());
+  }
+  return [...names].sort();
+}
+
 function verifyMessages(localeDirectory, expectedLocales) {
   const base = parseJSON(path.join(localeDirectory, "en/messages.json"));
   if (!base) return;
@@ -69,6 +77,9 @@ function verifyMessages(localeDirectory, expectedLocales) {
 
     const keys = Object.keys(messages).sort();
     assertSameSet(`Chrome ${locale} message keys`, keys, baseKeys);
+    if (messages.appLocale?.message !== locale.replaceAll("_", "-")) {
+      fail(`Chrome ${locale}.appLocale does not match the catalog language`);
+    }
 
     for (const key of baseKeys) {
       if (!messages[key]) continue;
@@ -76,9 +87,23 @@ function verifyMessages(localeDirectory, expectedLocales) {
       const placeholders = getPlaceholderNames(messages[key]);
       assertSameSet(`Chrome ${locale}.${key} placeholders`, placeholders, basePlaceholders[key]);
 
-      if (typeof messages[key].message !== "string" || messages[key].message.trim() === "") {
-        fail(`Chrome ${locale}.${key} has an empty message`);
+      const label = `Chrome ${locale}.${key}`;
+      for (const name of basePlaceholders[key]) {
+        if (messages[key].placeholders?.[name]?.content !== base[key].placeholders[name].content) {
+          fail(`${label} has an invalid ${name} substitution`);
+        }
       }
+
+      const value = messages[key].message;
+      if (typeof value !== "string" || value.trim() === "") {
+        fail(`${label} has an empty message`);
+        continue;
+      }
+      assertSameSet(
+        `${label} placeholder references`,
+        getPlaceholderReferences(value),
+        basePlaceholders[key].map(name => name.toLowerCase())
+      );
     }
   }
 }

@@ -10,10 +10,11 @@ Features
 - Cleans Mix watch URLs by removing Mix playlist parameters.
 - Includes optional counters for blocked Mixes and cleaned URLs.
 - Keeps the badge counter disabled by default.
+- Choose where Mix cards are hidden, pause blocking from the popup, and blur or hide browsing images.
 
 Privacy
 
-This extension only runs on YouTube. Settings, counters, and troubleshooting data stay in your browser; nothing is uploaded or sold.
+This extension only runs on YouTube. Settings, counters, and troubleshooting data stay in your browser. The extension does not send this data automatically or sell it.
 
 Feedback is welcome. You can leave a review, open an issue on GitHub, or write to:
 molodchykr@gmail.com

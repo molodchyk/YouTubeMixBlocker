@@ -60,7 +60,7 @@ function getMessage(key, fallback = "", substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || fallback || key;
 }
 function getUiLanguage() {
-  return chrome.i18n.getUILanguage?.() || "en";
+  return getMessage("appLocale", chrome.i18n.getUILanguage?.() || "en");
 }
 
 // src/platform/dom/localization.js

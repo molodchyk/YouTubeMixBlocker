@@ -10,10 +10,11 @@ Xususiyatlar
 - Mix pleylist parametrlarini olib tashlab, Mix tomosha URLlarini tozalaydi.
 - Bloklangan Mixlar va tozalangan URLlar uchun ixtiyoriy hisoblagichlarni qo‘shadi.
 - Belgi hisoblagichini sukut bo‘yicha o‘chirilgan holatda saqlaydi.
+- Mix kartalari qayerda yashirilishini tanlang, kengaytma panelida bloklashni vaqtincha to‘xtating va ko‘rish paytida rasmlarni xiralashtiring yoki yashiring.
 
 Maxfiylik
 
-Bu kengaytma faqat YouTube sahifalarida ishlaydi. U brauzer ma’lumotlaringizni yig‘maydi, sotmaydi yoki uzatmaydi.
+Kengaytma faqat YouTube’da ishlaydi. Sozlamalar, hisoblagichlar va diagnostika ma’lumotlari brauzeringizda qoladi. Kengaytma bu ma’lumotlarni avtomatik yubormaydi va sotmaydi.
 
 Fikr-mulohaza mamnuniyat bilan qabul qilinadi. Sharh qoldirishingiz, GitHub’da masala ochishingiz yoki quyidagiga yozishingiz mumkin:
 molodchykr@gmail.com

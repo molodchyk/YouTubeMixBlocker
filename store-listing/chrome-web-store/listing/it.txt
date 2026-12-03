@@ -10,10 +10,11 @@ Caratteristiche
 - Pulisce gli URL di visualizzazione Mix rimuovendo i parametri della playlist Mix.
 - Include contatori opzionali per mix bloccati e URL puliti.
 - Mantiene disabilitato il contatore dei badge per impostazione predefinita.
+- Scegli dove nascondere le schede dei Mix, metti in pausa il blocco dal pannello dell’estensione e sfoca o nascondi le immagini durante la navigazione.
 
 Privacy
 
-Questa estensione funziona solo sulle pagine YouTube. Non raccoglie, vende o trasmette i tuoi dati di navigazione.
+L’estensione funziona solo su YouTube. Impostazioni, contatori e dati di diagnostica rimangono nel browser. L’estensione non invia automaticamente questi dati e non li vende.
 
 Il feedback è benvenuto. Puoi lasciare una recensione, aprire un problema su GitHub o scrivere a:
 molodchykr@gmail.com

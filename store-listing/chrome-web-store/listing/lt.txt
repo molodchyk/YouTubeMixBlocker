@@ -6,14 +6,15 @@ Savybės
 
 - Rekomendacijose blokuoja „YouTube Mix“ korteles.
 - Blokuoja „YouTube Mix“ korteles paieškos rezultatuose.
-– Blokuoja „YouTube Mix“ korteles žiūrėjimo puslapio šoninės juostos rekomendacijose.
-– Išvalo „Mix“ žiūrėjimo URL pašalindama „Mix“ grojaraščio parametrus.
+- Blokuoja „YouTube Mix“ korteles žiūrėjimo puslapio šoninės juostos rekomendacijose.
+- Išvalo „Mix“ žiūrėjimo URL pašalindama „Mix“ grojaraščio parametrus.
 - Apima pasirenkamus užblokuotų mišinių ir išvalytų URL skaitiklius.
 - Pagal numatytuosius nustatymus ženklelių skaitiklis išjungiamas.
+- Pasirinkite, kur slėpti „Mix“ korteles, pristabdykite blokavimą plėtinio skydelyje ir naršydami suliekite arba slėpkite vaizdus.
 
 Privatumas
 
-Šis plėtinys veikia tik „YouTube“ puslapiuose. Ji nerenka, neparduoda ir neperduoda jūsų naršymo duomenų.
+Plėtinys veikia tik „YouTube“. Nustatymai, skaitikliai ir diagnostikos duomenys lieka naršyklėje. Plėtinys šių duomenų automatiškai nesiunčia ir neparduoda.
 
 Atsiliepimai laukiami. Galite palikti atsiliepimą, atidaryti problemą „GitHub“ arba parašyti adresu:
 molodchykr@gmail.com

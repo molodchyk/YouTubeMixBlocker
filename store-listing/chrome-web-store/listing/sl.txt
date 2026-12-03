@@ -10,10 +10,11 @@ Lastnosti
 - Očisti URL-je za ogled Miksa z odstranitvijo parametrov seznama predvajanja Miksa.
 - Vključuje neobvezne števce za blokirane mešanice in očiščene URL-je.
 - Števec značk ostane privzeto onemogočen.
+- Izberite, kje bodo skrite kartice Mix, začasno ustavite blokiranje na plošči razširitve ter zameglite ali skrijte slike med brskanjem.
 
 Zasebnost
 
-Ta razširitev deluje samo na straneh YouTube. Ne zbira, prodaja ali prenaša vaših podatkov o brskanju.
+Razširitev deluje samo v YouTubu. Nastavitve, števci in diagnostični podatki ostanejo v brskalniku. Razširitev teh podatkov ne pošilja samodejno in jih ne prodaja.
 
 Povratne informacije so dobrodošle. Lahko pustite mnenje, odprete vprašanje na GitHubu ali pišete na:
 molodchykr@gmail.com

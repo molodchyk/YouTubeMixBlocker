@@ -7,6 +7,10 @@
     "message": "封鎖 YouTube Mixes，並清理 Mix 觀看網址。",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "zh-TW",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -112,67 +116,67 @@
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "這個頁面還沒有隱藏任何合輯卡片。",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "報告包含 YouTube 網址、卡片上可見的文字、部分頁面結構、瀏覽器和版本資訊、計數器及設定。分享前請先檢查內容。",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "位置",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "摘要",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "分類統計",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "設定",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "這張卡片應該保留",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "有可見的合輯未被隱藏",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "正在擷取畫面上的資訊…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "可能是合輯的資訊已加入頁面記錄。",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "畫面上的卡片資訊已加入頁面記錄。",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "沒有擷取到可見的卡片。請捲動到合輯可見的位置，再試一次。",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "無法檢查頁面。請重新整理 YouTube，再試一次。",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "無法擷取資訊。請再試一次。",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube 頁面已變更。請讓合輯顯示在畫面上，再試一次。",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "已標記以供回報",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
@@ -192,70 +196,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "封鎖設定"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "隱藏 YouTube 合輯卡片"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "首頁與其他推薦"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "將選取的影片從合輯中單獨開啟"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "直接開啟合輯連結時也適用。"
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "還原嚴格模式的預設值"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "受管理的安裝"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "強制安裝時鎖定封鎖設定"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "管理員在這個瀏覽器設定檔中強制安裝擴充功能後，就會啟用鎖定。"
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "已準備好鎖定。此擴充功能在這個設定檔中被強制安裝後，將鎖定上次儲存的設定。"
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "封鎖設定已鎖定。瀏覽器管理員可以透過政策變更設定。"
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "這個擴充功能是強制安裝的。瀏覽器管理員可以透過政策鎖定這些設定。"
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "匯出封鎖政策"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "下載目前使用的規則，方便管理員在其他設定檔或裝置套用鎖定的設定。"
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "無法載入封鎖設定。請重新開啟此頁面。"
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "無法儲存變更。請再試一次。"
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "嚴格"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "自訂"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "已鎖定"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "暫停 15 分鐘"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "立即恢復"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "封鎖已暫停至 $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -263,63 +267,63 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "封鎖已暫停。恢復封鎖後才會套用變更。"
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "開啟影片"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "先前隱藏的合輯卡片"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "封鎖預設設定"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "只整理連結"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "僅連結"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "播放"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "保持關閉 YouTube 自動播放"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "使用 YouTube 個別影片的自動播放開關。停用此選項後，可以在 YouTube 重新開啟自動播放。"
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "瀏覽時的圖片"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "顯示"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "模糊"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "隱藏"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "適用於影片縮圖、瀏覽時的預覽和 YouTube 小遊戲的圖片。"
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "暫停"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "暫停封鎖直到手動恢復"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "更多暫停選項"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "封鎖已暫停，等待手動恢復"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "也隱藏播放清單卡片"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "套用上方的首頁、搜尋和側欄設定。"
   }
 }

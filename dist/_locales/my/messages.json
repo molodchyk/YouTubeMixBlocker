@@ -1,0 +1,329 @@
+{
+  "appName": {
+    "message": "YouTube Mix Blocker",
+    "description": "Extension name."
+  },
+  "appDescription": {
+    "message": "YouTube ၏ Mix အကြံပြုချက်များကို ဝှက်ပြီး Mix လင့်ခ်များကို ရှင်းပေးသည်။",
+    "description": "Short extension description shown by Chrome and the Chrome Web Store."
+  },
+  "appLocale": {
+    "message": "my",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
+  "popupTitle": {
+    "message": "YouTube Mix Blocker",
+    "description": "Popup heading."
+  },
+  "popupStatus": {
+    "message": "ဖွင့်ထားသည်",
+    "description": "Popup status text."
+  },
+  "popupCurrentPage": {
+    "message": "လက်ရှိစာမျက်နှာ",
+    "description": "Current page section heading."
+  },
+  "popupAllTime": {
+    "message": "စုစုပေါင်း",
+    "description": "All-time counter section heading."
+  },
+  "popupAllTimeByArea": {
+    "message": "နေရာအလိုက် စုစုပေါင်း",
+    "description": "All-time surface breakdown section heading."
+  },
+  "popupMixCardsBlocked": {
+    "message": "ဝှက်ထားသည့် Mix ကတ်များ",
+    "description": "Total blocked Mix card counter label."
+  },
+  "popupMixUrlsCleaned": {
+    "message": "ရှင်းထားသည့် Mix လင့်ခ်များ",
+    "description": "Cleaned Mix URL counter label."
+  },
+  "popupCleanedWatchLink": {
+    "message": "ဗီဒီယိုလင့်ခ်မှ Mix ကို ဖယ်ရှားပြီး",
+    "description": "Status for a video link whose Mix playlist was removed on the current page."
+  },
+  "popupThisPage": {
+    "message": "ဝှက်ထားသည့် Mix စာရင်းများ",
+    "description": "Counts distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupBlockedPlacements": {
+    "message": "ဝှက်ထားသည့် Mix ကတ်များ",
+    "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
+  },
+  "popupPageEvidence": {
+    "message": "ဤစာမျက်နှာတွင် ဝှက်ထားသည်",
+    "description": "Expandable current page evidence section label."
+  },
+  "popupUniqueMixLists": {
+    "message": "ဝှက်ထားသည့် Mix စာရင်းများ",
+    "description": "Short label for distinct Mix playlist IDs hidden on the current page."
+  },
+  "popupRecommendations": {
+    "message": "အကြံပြုချက်များ",
+    "description": "Recommendations counter label."
+  },
+  "popupSearchResults": {
+    "message": "ရှာဖွေမှုရလဒ်များ",
+    "description": "Search results counter label."
+  },
+  "popupWatchSidebar": {
+    "message": "ဗီဒီယိုဘေးဘက်ရှိ အကြံပြုချက်များ",
+    "description": "Watch page sidebar counter label."
+  },
+  "popupEndScreen": {
+    "message": "အဆုံးမျက်နှာပြင်",
+    "description": "End-of-video player suggestions counter label."
+  },
+  "popupShowBadge": {
+    "message": "ဤစာမျက်နှာ၏ အရေအတွက်ကို အိုင်ကွန်ပေါ်တွင် ပြပါ",
+    "description": "Setting label for optional badge counter."
+  },
+  "popupTheme": {
+    "message": "အပြင်အဆင်",
+    "description": "Theme setting label."
+  },
+  "popupThemeSystem": {
+    "message": "စနစ်အတိုင်း",
+    "description": "Use the system theme."
+  },
+  "popupThemeLight": {
+    "message": "အလင်း",
+    "description": "Use light theme."
+  },
+  "popupThemeDark": {
+    "message": "အမှောင်",
+    "description": "Use dark theme."
+  },
+  "popupShowDetails": {
+    "message": "နေရာအလိုက် အရေအတွက်ပြပါ",
+    "description": "Setting label for the optional all-time area breakdown."
+  },
+  "popupResetCounters": {
+    "message": "ရေတွက်မှုကို ပြန်စပါ",
+    "description": "Button label for resetting all counters."
+  },
+  "popupCopyPageLog": {
+    "message": "စာမျက်နှာမှတ်တမ်းကို ကူးပါ",
+    "description": "Button label for copying the current page debug log."
+  },
+  "popupEmailFeedback": {
+    "message": "အီးမေးလ်ဖြင့် အကြံပြုချက်ပေးပါ",
+    "description": "Link label for opening a feedback draft in the user's email app."
+  },
+  "popupFeedbackEmailBody": {
+    "message": "ဘာဖြစ်ခဲ့ပါသလဲ။\r\n\r\nစာမျက်နှာမှတ်တမ်း ထည့်လိုပါက အရင်စစ်ဆေးပြီး ဤနေရာတွင် ကူးထည့်ပါ။\r\n",
+    "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
+  },
+  "popupNoPageEvidence": {
+    "message": "ဤစာမျက်နှာတွင် Mix ကတ်တစ်ခုမျှ မဝှက်ရသေးပါ။",
+    "description": "Empty-state text shown before any Mix card is hidden on the current page."
+  },
+  "popupDiagnosticsPrivacy": {
+    "message": "အစီရင်ခံစာတွင် YouTube လင့်ခ်များ၊ ကတ်များပေါ်ရှိ မြင်ရသောစာသား၊ စာမျက်နှာဖွဲ့စည်းပုံတစ်စိတ်တစ်ပိုင်း၊ ဘရောက်ဇာနှင့် ဗားရှင်းအချက်အလက်၊ အရေအတွက်နှင့် ဆက်တင်များ ပါဝင်သည်။ မျှဝေမီ ပြန်စစ်ပါ။",
+    "description": "Privacy notice shown next to the voluntary diagnostic export."
+  },
+  "popupSlotLabel": {
+    "message": "နေရာ",
+    "description": "Label before a card's position within its YouTube container."
+  },
+  "popupSummaryLabel": {
+    "message": "အနှစ်ချုပ်",
+    "description": "Accessible label for the all-time summary section."
+  },
+  "popupBreakdownLabel": {
+    "message": "အသေးစိတ်",
+    "description": "Accessible label for the area breakdown section."
+  },
+  "popupSettingsLabel": {
+    "message": "ဆက်တင်များ",
+    "description": "Accessible label for the popup settings section."
+  },
+  "popupMarkIncorrect": {
+    "message": "ဤကတ်ကို ဆက်ပြသင့်သည်",
+    "description": "Marks one blocked card as a possible false positive in the diagnostic report."
+  },
+  "popupMarkMissed": {
+    "message": "မြင်ရသော Mix တစ်ခုကို မဝှက်ခဲ့ပါ",
+    "description": "Captures visible page evidence for a Mix that the extension did not block."
+  },
+  "popupCapturingEvidence": {
+    "message": "မြင်ရသော အချက်အလက်များကို မှတ်တမ်းတင်နေသည်…",
+    "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
+  },
+  "popupEvidenceCaptured": {
+    "message": "Mix ဖြစ်နိုင်သော အချက်အလက်ကို စာမျက်နှာမှတ်တမ်းထဲ ထည့်ထားသည်။",
+    "description": "Shown after a manual capture found likely Mix evidence."
+  },
+  "popupContextCaptured": {
+    "message": "မြင်ရသော ကတ်၏ အချက်အလက်ကို စာမျက်နှာမှတ်တမ်းထဲ ထည့်ထားသည်။",
+    "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
+  },
+  "popupNoVisibleCards": {
+    "message": "မြင်ရသော ကတ်တစ်ခုမျှ မှတ်တမ်းမတင်နိုင်ပါ။ Mix ပေါ်လာသည်အထိ စာမျက်နှာကို ရွှေ့ပြီး ထပ်စမ်းပါ။",
+    "description": "Shown when a manual capture found no visible YouTube card."
+  },
+  "popupCaptureUnavailable": {
+    "message": "စာမျက်နှာကို မစစ်ဆေးနိုင်ပါ။ YouTube ကို ပြန်ဖွင့်ပြီး ထပ်စမ်းပါ။",
+    "description": "Shown when the content script is unavailable for manual capture."
+  },
+  "popupCaptureFailed": {
+    "message": "အချက်အလက်ကို မှတ်တမ်းမတင်နိုင်ပါ။ ထပ်စမ်းပါ။",
+    "description": "Shown when a manual capture response is invalid or fails."
+  },
+  "popupPageChangedRetry": {
+    "message": "YouTube စာမျက်နှာ ပြောင်းသွားသည်။ Mix ကို မြင်ရအောင် ရွှေ့ပြီး ထပ်စမ်းပါ။",
+    "description": "Shown when navigation makes a manual capture request stale."
+  },
+  "popupIssueMarked": {
+    "message": "အစီရင်ခံစာအတွက် မှတ်ထားသည်",
+    "description": "Shown after the user marks a diagnostic issue."
+  },
+  "popupCopied": {
+    "message": "ကူးပြီး",
+    "description": "Temporary button label after copying the current page debug log."
+  },
+  "popupCopyFailed": {
+    "message": "ကူး၍မရပါ",
+    "description": "Temporary button label when copying the current page debug log fails."
+  },
+  "popupResetConfirm": {
+    "message": "YouTube Mix Blocker ၏ ရေတွက်မှုအားလုံးကို ပြန်စမလား။",
+    "description": "Confirmation message before resetting counters."
+  },
+  "popupStatsUnavailable": {
+    "message": "စာရင်းအင်း မရနိုင်ပါ",
+    "description": "Shown when popup stats cannot be loaded."
+  },
+  "blockingSettingsTitle": {
+    "message": "ပိတ်ဆို့မှု ဆက်တင်များ"
+  },
+  "blockingWhere": {
+    "message": "Mix ကတ်များကို ဝှက်ပါ"
+  },
+  "blockingHome": {
+    "message": "ပင်မစာမျက်နှာနှင့် အခြားအကြံပြုချက်များ"
+  },
+  "blockingCleanLinks": {
+    "message": "ရွေးထားသော ဗီဒီယိုများကို Mix မပါဘဲ ဖွင့်ပါ"
+  },
+  "blockingCleanLinksHint": {
+    "message": "တိုက်ရိုက်ဖွင့်သော Mix လင့်ခ်များတွင်လည်း အကျုံးဝင်သည်။"
+  },
+  "blockingRestoreStrict": {
+    "message": "တင်းကျပ်မုဒ်၏ မူလဆက်တင်များကို ပြန်ထားပါ"
+  },
+  "blockingManaged": {
+    "message": "စီမံထားသော ထည့်သွင်းမှု"
+  },
+  "blockingLockWhenForced": {
+    "message": "မဖြစ်မနေ ထည့်သွင်းချိန်တွင် ပိတ်ဆို့မှုဆက်တင်များကို လော့ခ်ချပါ"
+  },
+  "blockingLockHint": {
+    "message": "စီမံသူက ဤဘရောက်ဇာ ပရိုဖိုင်တွင် တိုးချဲ့ပရိုဂရမ်ကို မဖြစ်မနေ ထည့်သွင်းစေချိန်တွင် လော့ခ် စတင်အလုပ်လုပ်သည်။"
+  },
+  "blockingPreparedHint": {
+    "message": "လော့ခ်ချရန် အသင့်ဖြစ်သည်။ ဤပရိုဖိုင်တွင် မဖြစ်မနေ ထည့်သွင်းသောအခါ နောက်ဆုံးသိမ်းထားသော ဆက်တင်များ လော့ခ်ကျမည်။"
+  },
+  "blockingLockedHint": {
+    "message": "ပိတ်ဆို့မှု ဆက်တင်များကို လော့ခ်ချထားသည်။ ဘရောက်ဇာစီမံသူက မူဝါဒဖြင့် ပြောင်းနိုင်သည်။"
+  },
+  "blockingForceInstalledHint": {
+    "message": "ဤတိုးချဲ့ပရိုဂရမ်ကို မဖြစ်မနေ ထည့်သွင်းထားသည်။ ဘရောက်ဇာစီမံသူက မူဝါဒဖြင့် ဤဆက်တင်များကို လော့ခ်ချနိုင်သည်။"
+  },
+  "blockingExportPolicy": {
+    "message": "ပိတ်ဆို့မှု မူဝါဒကို ထုတ်ယူပါ"
+  },
+  "blockingExportHint": {
+    "message": "စီမံသူက အခြားပရိုဖိုင် သို့မဟုတ် စက်တွင် လော့ခ်ချထားသော ဆက်တင်များအဖြစ် သုံးနိုင်ရန် လက်ရှိစည်းမျဉ်းများကို ဒေါင်းလုဒ်လုပ်ပါ။"
+  },
+  "blockingLoadError": {
+    "message": "ပိတ်ဆို့မှု ဆက်တင်များကို ဖွင့်၍မရပါ။ ဤစာမျက်နှာကို ပြန်ဖွင့်ပါ။"
+  },
+  "blockingSaveError": {
+    "message": "ပြောင်းလဲချက်ကို မသိမ်းနိုင်ပါ။ ထပ်စမ်းပါ။"
+  },
+  "blockingModeStrict": {
+    "message": "တင်းကျပ်"
+  },
+  "blockingModeCustom": {
+    "message": "စိတ်ကြိုက်"
+  },
+  "blockingModeLocked": {
+    "message": "လော့ခ်ချထားသည်"
+  },
+  "blockingPause": {
+    "message": "၁၅ မိနစ် ခေတ္တရပ်"
+  },
+  "blockingResume": {
+    "message": "ယခု ပြန်စပါ"
+  },
+  "blockingPausedUntil": {
+    "message": "$TIME$ အထိ ပိတ်ဆို့မှုကို ခေတ္တရပ်ထားသည်",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockingPausedSettings": {
+    "message": "ပိတ်ဆို့မှုကို ခေတ္တရပ်ထားသည်။ ပြန်စသည့်အခါ ပြောင်းလဲချက်များ အကျိုးသက်ရောက်မည်။"
+  },
+  "popupOpenVideo": {
+    "message": "ဗီဒီယို ဖွင့်ပါ"
+  },
+  "popupPreviouslyHidden": {
+    "message": "ယခင်က ဝှက်ထားသည့် Mix ကတ်များ"
+  },
+  "blockingPresets": {
+    "message": "အသင့်သုံး ပိတ်ဆို့မှု ဆက်တင်များ"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "လင့်ခ်များကိုသာ ရှင်းပါ"
+  },
+  "blockingModeLinksOnly": {
+    "message": "လင့်ခ်များသာ"
+  },
+  "playbackHeading": {
+    "message": "ဖွင့်ခြင်း"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube အလိုအလျောက်ဖွင့်ခြင်းကို ပိတ်ထားပါ"
+  },
+  "playbackAutoplayHint": {
+    "message": "တစ်ခုချင်းဖွင့်သော ဗီဒီယိုများရှိ YouTube ခလုတ်ကို သုံးသည်။ ဤရွေးချယ်မှုကို ပိတ်ပြီးနောက် YouTube တွင် အလိုအလျောက်ဖွင့်ခြင်းကို ပြန်ဖွင့်နိုင်သည်။"
+  },
+  "browsingImagesHeading": {
+    "message": "ကြည့်ရှုစဉ် ပုံများ"
+  },
+  "browsingImagesShow": {
+    "message": "ပြပါ"
+  },
+  "browsingImagesBlur": {
+    "message": "ဝါးအောင်လုပ်ပါ"
+  },
+  "browsingImagesHide": {
+    "message": "ဝှက်ပါ"
+  },
+  "browsingImagesHint": {
+    "message": "ဗီဒီယိုပုံငယ်များ၊ ကြည့်ရှုစဉ် အစမ်းပြသမှုများနှင့် YouTube ဂိမ်းပုံများတွင် အကျုံးဝင်သည်။"
+  },
+  "blockingPauseManual": {
+    "message": "ခေတ္တရပ်"
+  },
+  "blockingPauseManualLabel": {
+    "message": "သင် ပြန်မစမချင်း ပိတ်ဆို့မှုကို ခေတ္တရပ်ပါ"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "ခေတ္တရပ်ရန် အခြားရွေးချယ်မှုများ"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "သင် ပြန်မစမချင်း ပိတ်ဆို့မှုကို ခေတ္တရပ်ထားသည်"
+  },
+  "blockingPlaylistCards": {
+    "message": "ဖွင့်ရန်စာရင်းကတ်များကိုလည်း ဝှက်ပါ"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "အပေါ်ရှိ ပင်မစာမျက်နှာ၊ ရှာဖွေမှုနှင့် ဘေးဘက်အကန့် ဆက်တင်များကို သုံးသည်။"
+  }
+}

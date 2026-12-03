@@ -10,14 +10,22 @@
 .blocking-settings-shortcut {
   display: flex;
   flex: 1;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   min-inline-size: 0;
-  gap: 10px;
+  gap: 2px 8px;
   text-align: start;
 }
 
+.blocking-settings-shortcut > span:first-child {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
 #blockingMode {
+  max-inline-size: 100%;
+  margin-inline-start: auto;
   color: var(--text-muted);
   font-weight: 500;
   text-align: end;

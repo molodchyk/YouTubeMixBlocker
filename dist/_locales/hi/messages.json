@@ -7,6 +7,10 @@
     "message": "YouTube Mixes को ब्लॉक करता है और Mix watch URL साफ करता है।",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "hi",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "रिपोर्ट में YouTube लिंक, कार्ड पर दिखने वाला टेक्स्ट, पेज की संरचना का एक हिस्सा, ब्राउज़र और वर्शन की जानकारी, गिनती और सेटिंग शामिल हैं। शेयर करने से पहले देख लें।",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "ब्राउज़ करते समय तस्वीरें"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "दिखाएँ"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "धुंधली करें"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "छिपाएँ"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "वीडियो थंबनेल, ब्राउज़िंग प्रीव्यू और YouTube गेम की तस्वीरों पर लागू होता है।"
   },
   "blockingPauseManual": {
     "message": "Pause"

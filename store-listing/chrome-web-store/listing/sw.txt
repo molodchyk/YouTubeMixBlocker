@@ -10,10 +10,11 @@ Vipengele
 - Husafisha URL za saa za Mchanganyiko kwa kuondoa vigezo vya orodha ya kucheza.
 - Inajumuisha vihesabio vya hiari vya Mchanganyiko uliozuiwa na URL zilizosafishwa.
 - Huweka kihesabu cha beji kimezimwa kwa chaguomsingi.
+- Chagua mahali pa kuficha kadi za Mix, sitisha uzuiaji kwa muda kwenye paneli ya kiendelezi, na utie ukungu au ufiche picha unapovinjari.
 
 Faragha
 
-Kiendelezi hiki kinatumia kurasa za YouTube pekee. Haikusanyi, kuuza, au kusambaza data yako ya kuvinjari.
+Kiendelezi hiki hufanya kazi kwenye YouTube pekee. Mipangilio, vihesabu na data ya uchunguzi hubaki kwenye kivinjari chako. Kiendelezi hakitumi data hii kiotomatiki wala kuiuza.
 
 Maoni yanakaribishwa. Unaweza kuacha ukaguzi, kufungua suala kwenye GitHub, au kuandika kwa:
 molodchykr@gmail.com

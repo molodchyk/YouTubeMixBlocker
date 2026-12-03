@@ -10,10 +10,11 @@ Funkcijas
 - Notīra Mix skatīšanās URL, noņemot Mix atskaņošanas saraksta parametrus.
 - Ietver izvēles skaitītājus bloķētajiem maisījumiem un notīrītajiem URL.
 - Pēc noklusējuma tiek atspējots emblēmu skaitītājs.
+- Izvēlieties, kur paslēpt Mix kartītes, pauzējiet bloķēšanu paplašinājuma panelī un pārlūkošanas laikā aizmiglojiet vai paslēpiet attēlus.
 
 Privātums
 
-Šis paplašinājums darbojas tikai YouTube lapās. Tas neapkopo, nepārdod un nepārsūta jūsu pārlūkošanas datus.
+Paplašinājums darbojas tikai pakalpojumā YouTube. Iestatījumi, skaitītāji un diagnostikas dati paliek jūsu pārlūkprogrammā. Paplašinājums šos datus automātiski nenosūta un nepārdod.
 
 Atsauksmes ir apsveicamas. Varat atstāt atsauksmi, atvērt problēmu vietnē GitHub vai rakstīt uz:
 molodchykr@gmail.com

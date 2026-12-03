@@ -7,6 +7,10 @@
     "message": "YouTube మిక్స్‌లను బ్లాక్ చేస్తుంది మరియు మిక్స్ వాచ్ URLలను క్లీన్ చేస్తుంది.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "te",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube మిక్స్ బ్లాకర్",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "నివేదికలో YouTube లింక్‌లు, కార్డ్‌లపై కనిపించే వచనం, పేజీ నిర్మాణంలో కొంత భాగం, బ్రౌజర్, వెర్షన్ వివరాలు, గణనలు, సెట్టింగ్‌లు ఉంటాయి. షేర్ చేసే ముందు చూడండి.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "బ్రౌజ్ చేసేటప్పుడు చిత్రాలు"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "చూపించండి"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "మసకబార్చండి"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "దాచండి"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "వీడియో థంబ్‌నెయిల్‌లు, బ్రౌజింగ్ ప్రివ్యూలు, YouTube గేమ్‌ల చిత్రాలకు వర్తిస్తుంది."
   },
   "blockingPauseManual": {
     "message": "Pause"

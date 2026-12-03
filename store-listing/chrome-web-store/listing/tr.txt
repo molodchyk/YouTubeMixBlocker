@@ -10,10 +10,11 @@ Sessiz ve minimum düzeyde kalacak şekilde tasarlanmıştır: Açılır pencere
 - Mix çalma listesi parametrelerini kaldırarak Mix izleme URL'lerini temizler.
 - Engellenen Karışımlar ve temizlenen URL'ler için isteğe bağlı sayaçlar içerir.
 - Rozet sayacını varsayılan olarak devre dışı bırakır.
+- Mix kartlarının nerede gizleneceğini seçin, uzantı panelinden engellemeyi duraklatın ve gezinirken görselleri bulanıklaştırın veya gizleyin.
 
 Gizlilik
 
-Bu uzantı yalnızca YouTube sayfalarında çalışır. Tarama verilerinizi toplamaz, satmaz veya iletmez.
+Bu uzantı yalnızca YouTube'da çalışır. Ayarlar, sayaçlar ve tanılama verileri tarayıcınızda kalır. Uzantı bu verileri otomatik olarak göndermez veya satmaz.
 
 Geri bildirim memnuniyetle karşılanır. GitHub'da bir inceleme bırakabilir, bir sayı açabilir veya şu adrese yazabilirsiniz:
 molodchykr@gmail.com

@@ -7,6 +7,10 @@
     "message": "Αποκλείει τις μίξεις YouTube και καθαρίζει τις διευθύνσεις URL ρολογιού Mix.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "el",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube Mix Blocker",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Η αναφορά περιλαμβάνει συνδέσμους YouTube, ορατό κείμενο καρτών, μέρος της δομής της σελίδας, στοιχεία προγράμματος περιήγησης και έκδοσης, μετρητές και ρυθμίσεις. Ελέγξτε την πριν την κοινοποιήσετε.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Εικόνες κατά την περιήγηση"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Εμφάνιση"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Θόλωση"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Απόκρυψη"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Ισχύει για μικρογραφίες βίντεο, προεπισκοπήσεις κατά την περιήγηση και εικόνες παιχνιδιών YouTube."
   },
   "blockingPauseManual": {
     "message": "Pause"

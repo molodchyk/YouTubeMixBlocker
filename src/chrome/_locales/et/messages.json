@@ -7,6 +7,10 @@
     "message": "Blokeerib YouTube'i miksid ja puhastab Mixi vaatamise URL-id.",
     "description": "Short extension description shown by Chrome and the Chrome Web Store."
   },
+  "appLocale": {
+    "message": "et",
+    "description": "Language tag of this message catalog. Generated from the locale folder."
+  },
   "popupTitle": {
     "message": "YouTube'i mikside blokeerija",
     "description": "Popup heading."
@@ -116,7 +120,7 @@
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
-    "message": "The copied report contains YouTube URLs, visible card text, and bounded page structure. Review it before sharing.",
+    "message": "Aruanne sisaldab YouTube’i linke, kaartidel nähtavat teksti, osa lehe struktuurist, brauseri ja versiooni andmeid, loendureid ning seadeid. Vaata see enne jagamist üle.",
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
@@ -290,19 +294,19 @@
     "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
   },
   "browsingImagesHeading": {
-    "message": "Browsing images"
+    "message": "Pildid sirvimise ajal"
   },
   "browsingImagesShow": {
-    "message": "Show"
+    "message": "Kuva"
   },
   "browsingImagesBlur": {
-    "message": "Blur"
+    "message": "Hägusta"
   },
   "browsingImagesHide": {
-    "message": "Hide"
+    "message": "Peida"
   },
   "browsingImagesHint": {
-    "message": "Covers video thumbnails, browsing previews and Playables artwork."
+    "message": "Kehtib videote pisipiltidele, sirvimiseelvaadetele ja YouTube’i mängude piltidele."
   },
   "blockingPauseManual": {
     "message": "Pause"
