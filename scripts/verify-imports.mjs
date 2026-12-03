@@ -21,6 +21,7 @@ async function verify(entryPoint, options = {}) {
 }
 
 await Promise.all([
+  verify("src/features/browsing-images/content/index.js", { format: "iife" }),
   verify("src/app/content/index.js", { format: "iife" }),
   verify("src/app/background/index.js", { format: "esm" }),
   verify("src/app/popup/index.js", { format: "esm" }),

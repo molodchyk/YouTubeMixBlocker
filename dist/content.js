@@ -65,6 +65,81 @@
     );
   }
 
+  // src/platform/chrome/localPreference.js
+  function watchLocalPreference(key, onChange, onError) {
+    let receivedChange = false;
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== "local" || !Object.hasOwn(changes, key)) return;
+      receivedChange = true;
+      onChange(changes[key].newValue);
+    });
+    chrome.storage.local.get(key).then((values) => {
+      if (!receivedChange) onChange(values[key]);
+    }, () => {
+      if (!receivedChange) onError?.();
+    });
+  }
+
+  // src/features/autoplay/preferences.js
+  var AUTOPLAY_OFF_KEY = "keepAutoplayOff";
+  var isAutoplayOff = (value) => value === true;
+
+  // src/features/autoplay/content/control.js
+  var AUTOPLAY_BUTTON = "#movie_player button.ytp-autonav-toggle";
+  function standaloneVideoId(url) {
+    const { pathname, searchParams } = new URL(url);
+    return pathname === "/watch" && !searchParams.get("list") ? searchParams.get("v") || "" : "";
+  }
+  function connectAutoplayControl() {
+    let enabled = false;
+    let lastUrl;
+    let videoId = "";
+    let button;
+    let indicator;
+    let attempted = false;
+    const observer = new MutationObserver(apply);
+    function watchButton(nextButton) {
+      observer.disconnect();
+      button = nextButton;
+      indicator = button?.matches("[aria-checked]") ? button : button?.querySelector(".ytp-autonav-toggle-button");
+      attempted = false;
+      if (!button) return;
+      observer.observe(button, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["aria-checked", "aria-disabled", "aria-label", "disabled", "style"]
+      });
+    }
+    function apply() {
+      if (!enabled) return;
+      const url = window.location.href;
+      if (url !== lastUrl) {
+        lastUrl = url;
+        const currentVideo = standaloneVideoId(url);
+        if (currentVideo !== videoId) {
+          videoId = currentVideo;
+          watchButton(null);
+        }
+      }
+      if (!videoId) return;
+      if (!indicator?.isConnected) watchButton(document.querySelector(AUTOPLAY_BUTTON));
+      if (indicator?.getAttribute("aria-checked") !== "true") {
+        attempted = false;
+        return;
+      }
+      if (attempted || !button.hasAttribute("aria-label") || button.matches(":disabled, [aria-disabled='true']") || !button.getClientRects().length) return;
+      attempted = true;
+      button.click();
+    }
+    watchLocalPreference(AUTOPLAY_OFF_KEY, (value) => {
+      enabled = isAutoplayOff(value);
+      if (enabled) apply();
+      else watchButton(null);
+    });
+    return apply;
+  }
+
   // src/features/blocking-settings/core/model.js
   var BLOCKING_PREFERENCES_KEY = "blockingPreferences";
   var STRICT_BLOCKING_RULES = Object.freeze({
@@ -77,6 +152,10 @@
   var PAUSED_BLOCKING_RULES = Object.freeze(
     Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
   );
+  var LINKS_ONLY_BLOCKING_RULES = Object.freeze({
+    ...PAUSED_BLOCKING_RULES,
+    cleanMixLinks: true
+  });
   function readBlockingRulePatch(value) {
     const patch = {};
     for (const key of Object.keys(STRICT_BLOCKING_RULES)) {
@@ -2427,6 +2506,7 @@
   var pausedUntil = 0;
   var rulesRequest = 0;
   var navigationScanGate = createNavigationScanGate();
+  var syncAutoplay = connectAutoplayControl();
   var getRules = () => pausedUntil && getActivePauseDeadline(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules;
   var schedulePauseEnd = createPauseTimer(applyBlockingRules);
   function reportPageChanged(reason, force = false) {
@@ -2443,6 +2523,7 @@
     }).then(() => ({ changed: true, generation }));
   }
   async function onNavigation(reason = "navigation", force = false) {
+    syncAutoplay();
     const navigationUrl = window.location.href;
     const navigation = await reportPageChanged(reason, force);
     if (!navigation.changed) return;
@@ -2471,6 +2552,7 @@
         onNavigation("dom-url-change");
         return;
       }
+      syncAutoplay();
       if (navigationScanGate.defer(health)) return;
       scanForMixes(roots, health, getRules);
     }, {

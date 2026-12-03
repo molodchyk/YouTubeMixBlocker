@@ -15,6 +15,11 @@ export const PAUSED_BLOCKING_RULES = Object.freeze(
   Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map(key => [key, false]))
 );
 
+export const LINKS_ONLY_BLOCKING_RULES = Object.freeze({
+  ...PAUSED_BLOCKING_RULES,
+  cleanMixLinks: true
+});
+
 export function readBlockingRulePatch(value) {
   const patch = {};
   for (const key of Object.keys(STRICT_BLOCKING_RULES)) {

@@ -270,5 +270,38 @@
   },
   "popupPreviouslyHidden": {
     "message": "Mix cards hidden earlier"
+  },
+  "blockingPresets": {
+    "message": "Ajustes de bloqueo predefinidos"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Solo limpiar enlaces"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Solo enlaces"
+  },
+  "playbackHeading": {
+    "message": "Reproducción"
+  },
+  "playbackAutoplayOff": {
+    "message": "Mantener desactivada la reproducción automática de YouTube"
+  },
+  "playbackAutoplayHint": {
+    "message": "Usa el interruptor de YouTube en vídeos fuera de listas. Al desactivar esta opción, podrás volver a activar la reproducción automática en YouTube."
+  },
+  "browsingImagesHeading": {
+    "message": "Imágenes al navegar"
+  },
+  "browsingImagesShow": {
+    "message": "Mostrar"
+  },
+  "browsingImagesBlur": {
+    "message": "Difuminar"
+  },
+  "browsingImagesHide": {
+    "message": "Ocultar"
+  },
+  "browsingImagesHint": {
+    "message": "Se aplica a las miniaturas, las vistas previas y las imágenes de Playables."
   }
 }

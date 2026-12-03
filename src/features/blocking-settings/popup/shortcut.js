@@ -3,6 +3,7 @@
 
 import { getMessage, sendPopupMessage } from "../../../platform/chrome/popup.js";
 import {
+  LINKS_ONLY_BLOCKING_RULES,
   STRICT_BLOCKING_RULES,
   blockingSettingsChanged,
   sameBlockingRules
@@ -21,6 +22,13 @@ export function connectBlockingSettingsShortcut({
   let revision = 0;
   const schedulePauseEnd = createPauseTimer(render);
 
+  function getModeLabel({ rules, lockSource }) {
+    if (lockSource) return "blockingModeLocked";
+    if (sameBlockingRules(rules, STRICT_BLOCKING_RULES)) return "blockingModeStrict";
+    if (sameBlockingRules(rules, LINKS_ONLY_BLOCKING_RULES)) return "blockingModeLinksOnly";
+    return "blockingModeCustom";
+  }
+
   function render() {
     const pausedUntil = getActivePauseDeadline(latest?.pausedUntil);
     schedulePauseEnd(pausedUntil);
@@ -28,12 +36,7 @@ export function connectBlockingSettingsShortcut({
     pauseButton.toggleAttribute("data-paused", Boolean(pausedUntil));
     pauseButton.disabled = pending || !latest;
     pauseButton.textContent = getMessage(pausedUntil ? "blockingResume" : "blockingPause");
-    if (latest) {
-      const strict = sameBlockingRules(latest.rules, STRICT_BLOCKING_RULES);
-      const label = latest.lockSource ? "blockingModeLocked"
-        : strict ? "blockingModeStrict" : "blockingModeCustom";
-      mode.textContent = getMessage(label);
-    }
+    if (latest) mode.textContent = getMessage(getModeLabel(latest));
     onPauseChanged(pausedUntil);
   }
 

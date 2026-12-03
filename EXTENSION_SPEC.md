@@ -22,10 +22,18 @@ This document records Chrome behavior that should stay stable across releases, e
 ## Blocking Settings
 
 - Strict defaults enable all card surfaces and Mix link cleanup. The options page can change each rule independently.
+- **Clean links only** turns off all four card rules and leaves Mix link cleanup active. The popup shows **Links only** for that rule set.
 - Turning off a card surface restores extension-hidden renderers in open YouTube tabs. Link changes apply to subsequent navigation.
 - A pause suspends all blocking rules for 15 minutes. Open tabs restore hidden cards, and subsequent navigation keeps Mix links intact until the pause expires or the user resumes blocking.
 - A prepared or administrator lock cancels any active pause. While the lock is active, the background rejects pause requests.
 - Extension settings writes enforce the effective install and policy state. See [managed installation](docs/managed-installation.md) for how a prepared or policy-provided lock is applied.
+
+## Browsing images and playback
+
+- **Browsing images** defaults to **Show**. **Blur** softens and desaturates video thumbnails, inline previews, end-screen artwork, and Playables covers. **Hide** uses neutral backgrounds in those image slots. Card titles, links, and controls remain available.
+- The image stylesheet loads before page content is displayed. The saved mode applies as soon as local storage responds and updates in open YouTube tabs.
+- **Keep YouTube Autoplay off** uses the player’s native switch on standalone watch pages. Users who turn the extension option off can use YouTube’s switch to turn Autoplay back on. [YouTube Autoplay help](https://support.google.com/youtube/answer/6327615?hl=en)
+- Browsing images and Autoplay are local preferences. The managed policy and pause govern the Mix blocking rules.
 
 ## Mix Detection
 

@@ -39,6 +39,11 @@ body {
   align-items: start;
 }
 
+.options-side {
+  display: grid;
+  gap: 16px;
+}
+
 .options-panel {
   padding: 18px;
   border: 1px solid var(--border);
@@ -82,10 +87,44 @@ body {
 }
 
 .playback-row,
+.playback-settings,
 .policy-export {
   margin-block-start: 10px;
   padding-block-start: 12px;
   border-block-start: 1px solid var(--border);
+}
+
+.playback-settings h2 {
+  margin-block-end: 6px;
+}
+
+.preference-error {
+  margin-block-start: 8px;
+  color: var(--danger);
+}
+
+.browsing-images-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-block-end: 8px;
+}
+
+.browsing-images-row h2 {
+  margin: 0;
+}
+
+.browsing-images-row select {
+  min-block-size: 40px;
+  min-inline-size: 88px;
+  max-inline-size: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--button-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  background: var(--control-background);
 }
 
 .options-row small {
@@ -102,6 +141,24 @@ body {
   inline-size: auto;
   min-block-size: 40px;
   margin-block-start: 10px;
+}
+
+.blocking-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-block-end: 8px;
+}
+
+.blocking-presets button {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.blocking-presets button[aria-pressed="true"] {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .policy-export p {

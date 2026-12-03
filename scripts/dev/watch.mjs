@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import { createHash } from "node:crypto";
 import { unlinkSync, watch } from "node:fs";
 import { lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildChromeExtension } from "../build-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outputDirectory = path.join(root, "dist-dev");
@@ -62,6 +62,10 @@ async function rebuild(isCurrent) {
   let previousInStaging = false;
 
   try {
+    const builder = new URL("../build-content.mjs", import.meta.url);
+    const revision = createHash("sha256").update(await readFile(builder)).digest("hex");
+    builder.searchParams.set("revision", revision);
+    const { buildChromeExtension } = await import(builder);
     const version = await buildChromeExtension(candidate, { development: true });
     const currentVersion = await publishedVersion();
     if (!isCurrent() || currentVersion === version) return;
@@ -116,6 +120,9 @@ function startWatcher() {
 
   const watchers = [
     watch(path.join(root, "src"), { recursive: true }, scheduleBuild),
+    watch(path.join(root, "scripts"), (_event, fileName) => {
+      if (!fileName || fileName === "build-content.mjs") scheduleBuild();
+    }),
     watch(path.join(root, "scripts/dev"), (_event, fileName) => {
       if (!fileName || fileName === "background.js") scheduleBuild();
     }),

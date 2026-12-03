@@ -70,6 +70,10 @@ var STRICT_BLOCKING_RULES = Object.freeze({
 var PAUSED_BLOCKING_RULES = Object.freeze(
   Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
 );
+var LINKS_ONLY_BLOCKING_RULES = Object.freeze({
+  ...PAUSED_BLOCKING_RULES,
+  cleanMixLinks: true
+});
 function sameBlockingRules(first, second) {
   return Object.keys(STRICT_BLOCKING_RULES).every((key) => first[key] === second[key]);
 }
@@ -104,6 +108,12 @@ function connectBlockingSettingsShortcut({
   let pending = false;
   let revision = 0;
   const schedulePauseEnd = createPauseTimer(render2);
+  function getModeLabel({ rules, lockSource }) {
+    if (lockSource) return "blockingModeLocked";
+    if (sameBlockingRules(rules, STRICT_BLOCKING_RULES)) return "blockingModeStrict";
+    if (sameBlockingRules(rules, LINKS_ONLY_BLOCKING_RULES)) return "blockingModeLinksOnly";
+    return "blockingModeCustom";
+  }
   function render2() {
     const pausedUntil2 = getActivePauseDeadline(latest?.pausedUntil);
     schedulePauseEnd(pausedUntil2);
@@ -111,11 +121,7 @@ function connectBlockingSettingsShortcut({
     pauseButton.toggleAttribute("data-paused", Boolean(pausedUntil2));
     pauseButton.disabled = pending || !latest;
     pauseButton.textContent = getMessage(pausedUntil2 ? "blockingResume" : "blockingPause");
-    if (latest) {
-      const strict = sameBlockingRules(latest.rules, STRICT_BLOCKING_RULES);
-      const label = latest.lockSource ? "blockingModeLocked" : strict ? "blockingModeStrict" : "blockingModeCustom";
-      mode.textContent = getMessage(label);
-    }
+    if (latest) mode.textContent = getMessage(getModeLabel(latest));
     onPauseChanged(pausedUntil2);
   }
   async function refreshSettings() {

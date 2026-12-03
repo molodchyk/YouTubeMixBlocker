@@ -11,6 +11,7 @@ const scriptPath = fileURLToPath(import.meta.url);
 const root = path.resolve(path.dirname(scriptPath), "..");
 const sourceDirectory = path.join(root, "src");
 const developmentWorker = path.join(root, "scripts/dev/background.js");
+const developmentWatcher = path.join(root, "scripts/dev/watch.mjs");
 const banner = [
   "// SPDX-License-Identifier: GPL-3.0-only",
   "// Copyright (C) 2023-2026 Oleksandr Molodchyk"
@@ -43,6 +44,12 @@ function createManifest(version, buildId, development) {
       open_in_tab: true
     },
     content_scripts: [
+      {
+        matches: ["*://www.youtube.com/*"],
+        css: ["browsing-images.css"],
+        js: ["browsing-images.js"],
+        run_at: "document_start"
+      },
       {
         matches: ["*://www.youtube.com/*"],
         js: ["content.js"]
@@ -79,7 +86,7 @@ export async function buildChromeExtension(outputDirectory, { development = fals
     buildScriptPath: scriptPath,
     root,
     sourceDirectory,
-    additionalFiles: development ? [developmentWorker] : []
+    additionalFiles: development ? [developmentWorker, developmentWatcher] : []
   });
   const manifest = createManifest(version, buildId, development);
   const environment = development ? "development" : "production";
@@ -88,6 +95,12 @@ export async function buildChromeExtension(outputDirectory, { development = fals
   )));
 
   await Promise.all([
+    bundleJavaScript(
+      path.join(sourceDirectory, "features/browsing-images/content/index.js"),
+      path.join(outputDirectory, "browsing-images.js"),
+      "iife",
+      environment
+    ),
     bundleJavaScript(
       path.join(sourceDirectory, "app/content/index.js"),
       path.join(outputDirectory, "content.js"),
@@ -118,6 +131,10 @@ export async function buildChromeExtension(outputDirectory, { development = fals
   ]);
 
   await Promise.all([
+    cp(
+      path.join(sourceDirectory, "features/browsing-images/content/browsing-images.css"),
+      path.join(outputDirectory, "browsing-images.css")
+    ),
     writeFile(
       path.join(outputDirectory, "manifest.json"),
       JSON.stringify(manifest, null, 2) + "\n"

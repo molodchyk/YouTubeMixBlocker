@@ -21,6 +21,9 @@ A small Chrome extension that removes YouTube Mix recommendations from YouTube p
 - Offers individual blocking controls and an optional [force-install settings lock](docs/managed-installation.md) in **Blocking settings** in development builds.
 - Lets users pause blocking for 15 minutes from the popup when their settings are unlocked.
 - Opens an individual video without its Mix from **Hidden on this page** when the card identifies a video.
+- Offers **Clean links only** to keep Mix cards visible and open selected videos as standalone links.
+- Offers **Browsing images** settings to blur or hide thumbnails, browsing previews and Playables artwork.
+- Can keep YouTube’s own Autoplay switch off on standalone watch pages.
 - Includes an optional popup with counters for blocked Mixes and cleaned URLs.
 - Includes bounded, local-only page diagnostics with explicit visible-card capture for missed Mixes; reports can be copied voluntarily when troubleshooting.
 - Keeps the badge counter disabled by default.

@@ -50,6 +50,12 @@ shape, migration, retention, and quota policy.
 - `pausedUntil` is the optional local expiration time in epoch milliseconds. The background ignores and clears it after expiry or lock activation. The configured rules remain available to resume or export.
 - The background resolves and validates every write. Administrator values come from the read-only managed schema. The options page, popup, and YouTube content scripts read the effective configuration from the background.
 
+### `browsingImagesMode` and `keepAutoplayOff`
+
+- Storage area is `chrome.storage.local`. The options page writes each preference, and the matching YouTube content script reads it and listens for changes.
+- `browsingImagesMode` accepts `normal`, `blur`, and `hide`. Missing or invalid values use `normal`.
+- `keepAutoplayOff` accepts a boolean and defaults to `false`. When active, the extension uses YouTube’s own switch to keep Autoplay off on standalone watch pages.
+
 ## Per-Tab Session Diagnostics
 
 ### `tabDiagnostics:<tabId>`

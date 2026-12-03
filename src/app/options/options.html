@@ -22,6 +22,10 @@
           <h2 id="rulesHeading" data-i18n="blockingWhere">Hide Mix cards</h2>
           <p id="pauseNotice" role="status" hidden data-i18n="blockingPausedSettings">Blocking is paused. Changes take effect when blocking resumes.</p>
           <fieldset id="blockingRules" aria-labelledby="rulesHeading" disabled>
+            <div class="blocking-presets" role="group" data-i18n-aria-label="blockingPresets">
+              <button type="button" id="restoreStrict" aria-pressed="false" data-i18n="blockingModeStrict">Strict</button>
+              <button type="button" id="cleanLinksOnly" aria-pressed="false" data-i18n="blockingPresetLinksOnly">Clean links only</button>
+            </div>
             <label class="options-row"><span data-i18n="blockingHome">Home and other recommendations</span><input type="checkbox" data-rule="recommendations" checked></label>
             <label class="options-row"><span data-i18n="popupSearchResults">Search results</span><input type="checkbox" data-rule="search" checked></label>
             <label class="options-row"><span data-i18n="popupWatchSidebar">Watch sidebar</span><input type="checkbox" data-rule="watchSidebar" checked></label>
@@ -33,22 +37,47 @@
               </span>
               <input type="checkbox" data-rule="cleanMixLinks" checked>
             </label>
-            <button type="button" id="restoreStrict" data-i18n="blockingRestoreStrict">Restore Strict defaults</button>
           </fieldset>
+
+          <section class="playback-settings" aria-labelledby="playbackHeading">
+            <h2 id="playbackHeading" data-i18n="playbackHeading">Playback</h2>
+            <div class="options-row">
+              <span>
+                <label for="keepAutoplayOff" data-i18n="playbackAutoplayOff">Keep YouTube Autoplay off</label>
+                <small id="autoplayHint" data-i18n="playbackAutoplayHint">Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option.</small>
+              </span>
+              <input id="keepAutoplayOff" type="checkbox" aria-describedby="autoplayHint" disabled>
+            </div>
+            <p id="playbackError" class="preference-error" role="status" hidden></p>
+          </section>
         </section>
 
-        <section class="options-panel" aria-labelledby="lockHeading">
-          <h2 id="lockHeading" data-i18n="blockingManaged">Managed installation</h2>
-          <label class="options-row lock-row" id="prepareLockRow">
-            <span data-i18n="blockingLockWhenForced">Lock blocking settings when force-installed</span>
-            <input id="prepareLock" type="checkbox" aria-describedby="lockStatus" disabled>
-          </label>
-          <p id="lockStatus" role="status" data-i18n="blockingLockHint">The lock activates after an administrator force-installs the extension in this browser profile.</p>
-          <div class="policy-export">
-            <button type="button" id="exportPolicy" data-i18n="blockingExportPolicy" aria-describedby="policyHint" disabled>Export blocking policy</button>
-            <p id="policyHint" data-i18n="blockingExportHint">Download the active rules for an administrator to apply as a locked configuration on another profile or device.</p>
-          </div>
-        </section>
+        <div class="options-side">
+          <section class="options-panel" aria-labelledby="browsingImagesHeading">
+            <div class="browsing-images-row">
+              <h2 id="browsingImagesHeading" data-i18n="browsingImagesHeading">Browsing images</h2>
+              <select id="browsingImagesMode" aria-labelledby="browsingImagesHeading" aria-describedby="browsingImagesHint" disabled>
+                <option value="normal" data-i18n="browsingImagesShow">Show</option>
+                <option value="blur" data-i18n="browsingImagesBlur">Blur</option>
+                <option value="hide" data-i18n="browsingImagesHide">Hide</option>
+              </select>
+            </div>
+            <p id="browsingImagesHint" data-i18n="browsingImagesHint">Covers video thumbnails, browsing previews and Playables artwork.</p>
+            <p id="browsingImagesError" class="preference-error" role="status" hidden></p>
+          </section>
+          <section class="options-panel" aria-labelledby="lockHeading">
+            <h2 id="lockHeading" data-i18n="blockingManaged">Managed installation</h2>
+            <label class="options-row lock-row" id="prepareLockRow">
+              <span data-i18n="blockingLockWhenForced">Lock blocking settings when force-installed</span>
+              <input id="prepareLock" type="checkbox" aria-describedby="lockStatus" disabled>
+            </label>
+            <p id="lockStatus" role="status" data-i18n="blockingLockHint">The lock activates after an administrator force-installs the extension in this browser profile.</p>
+            <div class="policy-export">
+              <button type="button" id="exportPolicy" data-i18n="blockingExportPolicy" aria-describedby="policyHint" disabled>Export blocking policy</button>
+              <p id="policyHint" data-i18n="blockingExportHint">Download the active rules for an administrator to apply as a locked configuration on another profile or device.</p>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
     <script type="module" src="options.js"></script>

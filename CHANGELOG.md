@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adds Show, Blur, and Hide for browsing images, including video thumbnails, inline previews, and Playables artwork.
+- Adds a Clean links only preset and an optional setting to keep YouTube Autoplay off for standalone videos.
 - Adds a 15-minute pause with early resume. Hidden Mix cards return in open tabs during the pause. A settings lock cancels the pause and prevents a new one.
 - Adds Open video for hidden cards with an identifiable video. The link opens that video in a new tab without starting its Mix.
 - Adds a Blocking settings page. Strict defaults hide Mix cards on all supported surfaces and clean Mix links. Each rule can also be set independently.

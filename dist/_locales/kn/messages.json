@@ -270,5 +270,38 @@
   },
   "popupPreviouslyHidden": {
     "message": "Mix cards hidden earlier"
+  },
+  "blockingPresets": {
+    "message": "Blocking presets"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Clean links only"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Links only"
+  },
+  "playbackHeading": {
+    "message": "Playback"
+  },
+  "playbackAutoplayOff": {
+    "message": "Keep YouTube Autoplay off"
+  },
+  "playbackAutoplayHint": {
+    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+  },
+  "browsingImagesHeading": {
+    "message": "Browsing images"
+  },
+  "browsingImagesShow": {
+    "message": "Show"
+  },
+  "browsingImagesBlur": {
+    "message": "Blur"
+  },
+  "browsingImagesHide": {
+    "message": "Hide"
+  },
+  "browsingImagesHint": {
+    "message": "Covers video thumbnails, browsing previews and Playables artwork."
   }
 }
