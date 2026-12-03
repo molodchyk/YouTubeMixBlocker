@@ -120,7 +120,7 @@ The extension is intended to:
   intended to distinguish expected Mix-card blocking from browser/DOM-specific
   false positives, missed candidates, and target-resolution mistakes before
   product behavior is changed.
-  See `docs/uninstall-feedback-2026-07-26.md`.
+  The original submissions are in the private project archive.
 
 ## Missing / Planned
 
