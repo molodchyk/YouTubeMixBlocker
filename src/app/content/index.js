@@ -2,6 +2,7 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import { sendRuntimeMessage } from "../../platform/chrome/runtime.js";
+import { connectAutoplayControl } from "../../features/autoplay/content/control.js";
 import {
   PAUSED_BLOCKING_RULES,
   blockingSettingsChanged,
@@ -29,10 +30,7 @@ import {
   observePageChanges,
   watchNavigation
 } from "../../features/youtube-navigation/content/index.js";
-import {
-  createNavigationScanGate,
-  finishNavigationScan
-} from "./navigationScan.js";
+import { createNavigationScanGate, finishNavigationScan } from "./navigationScan.js";
 import { registerContentRuntimeMessages } from "./runtimeMessages.js";
 
 let lastPageUrl = null;
@@ -42,6 +40,7 @@ let appliedRules;
 let pausedUntil = 0;
 let rulesRequest = 0;
 const navigationScanGate = createNavigationScanGate();
+const syncAutoplay = connectAutoplayControl();
 const getRules = () => (
   pausedUntil && getActivePauseDeadline(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules
 );
@@ -63,6 +62,7 @@ function reportPageChanged(reason, force = false) {
 }
 
 async function onNavigation(reason = "navigation", force = false) {
+  syncAutoplay();
   const navigationUrl = window.location.href;
   const navigation = await reportPageChanged(reason, force);
   if (!navigation.changed) return;
@@ -98,6 +98,7 @@ function start() {
       return;
     }
 
+    syncAutoplay();
     if (navigationScanGate.defer(health)) return;
     scanForMixes(roots, health, getRules);
   }, {

@@ -2,6 +2,7 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import {
+  LINKS_ONLY_BLOCKING_RULES,
   STRICT_BLOCKING_RULES,
   blockingSettingsChanged,
   createBlockingPolicy,
@@ -13,10 +14,19 @@ import {
 } from "../../features/blocking-settings/core/pause.js";
 import { getMessage, getUiLanguage } from "../../platform/chrome/popup.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
+import { AUTOPLAY_OFF_KEY, isAutoplayOff } from "../../features/autoplay/preferences.js";
+import {
+  BROWSING_IMAGES_KEY,
+  normalizeBrowsingImages
+} from "../../features/browsing-images/preferences.js";
+import { connectPreferenceControl } from "./preferences.js";
 
 const ruleFields = document.getElementById("blockingRules");
 const ruleInputs = ruleFields.querySelectorAll("[data-rule]");
-const restoreStrict = document.getElementById("restoreStrict");
+const presetButtons = new Map([
+  [document.getElementById("restoreStrict"), STRICT_BLOCKING_RULES],
+  [document.getElementById("cleanLinksOnly"), LINKS_ONLY_BLOCKING_RULES]
+]);
 const prepareLock = document.getElementById("prepareLock");
 const prepareLockRow = document.getElementById("prepareLockRow");
 const lockStatus = document.getElementById("lockStatus");
@@ -40,7 +50,9 @@ function render(state) {
   ruleFields.disabled = locked;
   renderPauseNotice();
   for (const input of ruleInputs) input.checked = state.rules[input.dataset.rule];
-  restoreStrict.disabled = sameBlockingRules(state.rules, STRICT_BLOCKING_RULES);
+  for (const [button, rules] of presetButtons) {
+    button.setAttribute("aria-pressed", String(sameBlockingRules(state.rules, rules)));
+  }
   prepareLock.checked = state.lockOnForceInstall;
   prepareLock.disabled = state.forceInstalled;
   prepareLockRow.hidden = state.forceInstalled;
@@ -82,7 +94,9 @@ ruleFields.addEventListener("change", ({ target }) => {
     loadSettings({ rules: { [target.dataset.rule]: target.checked } });
   }
 });
-restoreStrict.addEventListener("click", () => loadSettings({ rules: STRICT_BLOCKING_RULES }));
+for (const [button, rules] of presetButtons) {
+  button.addEventListener("click", () => loadSettings({ rules }));
+}
 prepareLock.addEventListener("change", () => loadSettings({
   lockOnForceInstall: prepareLock.checked
 }));
@@ -102,4 +116,16 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (blockingSettingsChanged(changes, area)) loadSettings();
 });
 localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
+connectPreferenceControl({
+  control: document.getElementById("keepAutoplayOff"),
+  error: document.getElementById("playbackError"),
+  key: AUTOPLAY_OFF_KEY,
+  normalize: isAutoplayOff
+});
+connectPreferenceControl({
+  control: document.getElementById("browsingImagesMode"),
+  error: document.getElementById("browsingImagesError"),
+  key: BROWSING_IMAGES_KEY,
+  normalize: normalizeBrowsingImages
+});
 loadSettings();

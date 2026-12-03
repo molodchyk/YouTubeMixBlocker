@@ -1322,6 +1322,10 @@ var STRICT_BLOCKING_RULES = Object.freeze({
 var PAUSED_BLOCKING_RULES = Object.freeze(
   Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
 );
+var LINKS_ONLY_BLOCKING_RULES = Object.freeze({
+  ...PAUSED_BLOCKING_RULES,
+  cleanMixLinks: true
+});
 function readBlockingRulePatch(value) {
   const patch = {};
   for (const key of Object.keys(STRICT_BLOCKING_RULES)) {

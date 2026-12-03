@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright (C) 2023-2026 Oleksandr Molodchyk */
+
+:root {
+  --ymb-browsing-image-filter: opacity(0);
+  --ymb-browsing-image-background: var(--yt-spec-badge-chip-background, color-mix(in srgb, Canvas 91%, CanvasText));
+}
+
+:root[data-ymb-browsing-images="blur"] {
+  --ymb-browsing-image-filter: blur(28px) saturate(0.25) brightness(0.68);
+}
+
+/* Preserve layout geometry and the interactive card above the artwork. */
+:root:not([data-ymb-browsing-images="normal"]) :is(
+  :is(ytd-thumbnail, ytm-thumbnail, yt-thumbnail-view-model, yt-collection-thumbnail-view-model) img,
+  :is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image) img,
+  :is(ytd-expandable-metadata-renderer, ytd-macro-markers-list-item-renderer) #thumbnail img,
+  :is(ytd-rich-grid-media, ytd-video-renderer, yt-lockup-view-model) :is(#avatar, #channel-thumbnail, yt-avatar-shape) img,
+  :is(ytd-mini-game-card-view-model, yt-mini-game-card-view-model, ytd-mini-game-card-renderer) img,
+  .ytMiniGameCardViewModelThumbnailImage,
+  :is(ytd-video-preview, ytd-video-preview-loader, #inline-preview-player) :is(img, video, .ytp-cued-thumbnail-overlay-image),
+  #movie_player :is(.ytp-videowall-still-image, .ytp-modern-videowall-still-image, .ytp-ce-covering-image, .ytp-ce-expanding-image)
+) {
+  filter: var(--ymb-browsing-image-filter) !important;
+  transition: none !important;
+  clip-path: inset(0);
+}
+
+:root:not([data-ymb-browsing-images="normal"]) :is(
+  ytd-thumbnail #thumbnail,
+  .ytThumbnailViewModelImage,
+  .ytMiniGameCardViewModelThumbnailWrapper,
+  ytd-video-preview,
+  #inline-preview-player
+) {
+  background-color: var(--ymb-browsing-image-background);
+}
+
+:root:not([data-ymb-browsing-images="normal"]) .ytMiniGameCardViewModelBackgroundBlur {
+  background-image: none !important;
+}

@@ -18,6 +18,8 @@ const failures = [];
 const expectedRootEntries = [
   "_locales",
   "background.js",
+  "browsing-images.css",
+  "browsing-images.js",
   "content.js",
   "icon-128.png",
   "icon-16.png",
@@ -216,10 +218,18 @@ function verifyManifest(manifest) {
   );
   assertDeepEqual(
     manifest.content_scripts,
-    [{
-      matches: ["*://www.youtube.com/*"],
-      js: ["content.js"]
-    }],
+    [
+      {
+        matches: ["*://www.youtube.com/*"],
+        css: ["browsing-images.css"],
+        js: ["browsing-images.js"],
+        run_at: "document_start"
+      },
+      {
+        matches: ["*://www.youtube.com/*"],
+        js: ["content.js"]
+      }
+    ],
     "content_scripts"
   );
   assertDeepEqual(
@@ -265,6 +275,9 @@ function verifyManifest(manifest) {
   assertFile(manifest.background?.service_worker || "", "Chrome service worker");
 
   for (const [index, contentScript] of (manifest.content_scripts || []).entries()) {
+    for (const stylePath of contentScript.css || []) {
+      assertFile(stylePath, `Chrome content stylesheet ${index}`);
+    }
     for (const scriptPath of contentScript.js || []) {
       assertFile(scriptPath, `Chrome content script ${index}`);
     }

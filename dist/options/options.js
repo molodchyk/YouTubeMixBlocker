@@ -13,6 +13,10 @@ var STRICT_BLOCKING_RULES = Object.freeze({
 var PAUSED_BLOCKING_RULES = Object.freeze(
   Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
 );
+var LINKS_ONLY_BLOCKING_RULES = Object.freeze({
+  ...PAUSED_BLOCKING_RULES,
+  cleanMixLinks: true
+});
 function readBlockingRulePatch(value) {
   const patch = {};
   for (const key of Object.keys(STRICT_BLOCKING_RULES)) {
@@ -73,10 +77,69 @@ function localizeDocument({ getMessage: getMessage2, uiLanguage }) {
   });
 }
 
+// src/features/autoplay/preferences.js
+var AUTOPLAY_OFF_KEY = "keepAutoplayOff";
+var isAutoplayOff = (value) => value === true;
+
+// src/features/browsing-images/preferences.js
+var BROWSING_IMAGES_KEY = "browsingImagesMode";
+function normalizeBrowsingImages(value) {
+  return value === "blur" || value === "hide" ? value : "normal";
+}
+
+// src/platform/chrome/localPreference.js
+function watchLocalPreference(key, onChange, onError) {
+  let receivedChange = false;
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !Object.hasOwn(changes, key)) return;
+    receivedChange = true;
+    onChange(changes[key].newValue);
+  });
+  chrome.storage.local.get(key).then((values) => {
+    if (!receivedChange) onChange(values[key]);
+  }, () => {
+    if (!receivedChange) onError?.();
+  });
+}
+
+// src/app/options/preferences.js
+function connectPreferenceControl({ control, error: error2, key, normalize }) {
+  const property = control.type === "checkbox" ? "checked" : "value";
+  let saved = normalize(void 0);
+  let saving = false;
+  function showError(message) {
+    error2.textContent = getMessage(message);
+    error2.hidden = false;
+  }
+  watchLocalPreference(key, (value) => {
+    saved = normalize(value);
+    control[property] = saved;
+    control.disabled = saving;
+    error2.hidden = true;
+  }, () => showError("blockingLoadError"));
+  control.addEventListener("change", async () => {
+    saving = true;
+    control.disabled = true;
+    error2.hidden = true;
+    try {
+      await chrome.storage.local.set({ [key]: normalize(control[property]) });
+    } catch (_error) {
+      control[property] = saved;
+      showError("blockingSaveError");
+    } finally {
+      saving = false;
+      control.disabled = false;
+    }
+  });
+}
+
 // src/app/options/index.js
 var ruleFields = document.getElementById("blockingRules");
 var ruleInputs = ruleFields.querySelectorAll("[data-rule]");
-var restoreStrict = document.getElementById("restoreStrict");
+var presetButtons = /* @__PURE__ */ new Map([
+  [document.getElementById("restoreStrict"), STRICT_BLOCKING_RULES],
+  [document.getElementById("cleanLinksOnly"), LINKS_ONLY_BLOCKING_RULES]
+]);
 var prepareLock = document.getElementById("prepareLock");
 var prepareLockRow = document.getElementById("prepareLockRow");
 var lockStatus = document.getElementById("lockStatus");
@@ -97,7 +160,9 @@ function render(state) {
   ruleFields.disabled = locked;
   renderPauseNotice();
   for (const input of ruleInputs) input.checked = state.rules[input.dataset.rule];
-  restoreStrict.disabled = sameBlockingRules(state.rules, STRICT_BLOCKING_RULES);
+  for (const [button, rules] of presetButtons) {
+    button.setAttribute("aria-pressed", String(sameBlockingRules(state.rules, rules)));
+  }
   prepareLock.checked = state.lockOnForceInstall;
   prepareLock.disabled = state.forceInstalled;
   prepareLockRow.hidden = state.forceInstalled;
@@ -130,7 +195,9 @@ ruleFields.addEventListener("change", ({ target }) => {
     loadSettings({ rules: { [target.dataset.rule]: target.checked } });
   }
 });
-restoreStrict.addEventListener("click", () => loadSettings({ rules: STRICT_BLOCKING_RULES }));
+for (const [button, rules] of presetButtons) {
+  button.addEventListener("click", () => loadSettings({ rules }));
+}
 prepareLock.addEventListener("change", () => loadSettings({
   lockOnForceInstall: prepareLock.checked
 }));
@@ -148,4 +215,16 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (blockingSettingsChanged(changes, area)) loadSettings();
 });
 localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
+connectPreferenceControl({
+  control: document.getElementById("keepAutoplayOff"),
+  error: document.getElementById("playbackError"),
+  key: AUTOPLAY_OFF_KEY,
+  normalize: isAutoplayOff
+});
+connectPreferenceControl({
+  control: document.getElementById("browsingImagesMode"),
+  error: document.getElementById("browsingImagesError"),
+  key: BROWSING_IMAGES_KEY,
+  normalize: normalizeBrowsingImages
+});
 loadSettings();

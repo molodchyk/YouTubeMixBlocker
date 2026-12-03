@@ -270,5 +270,38 @@
   },
   "popupPreviouslyHidden": {
     "message": "Zuvor ausgeblendete Mix-Karten"
+  },
+  "blockingPresets": {
+    "message": "Voreinstellungen für Mixes"
+  },
+  "blockingPresetLinksOnly": {
+    "message": "Nur Links bereinigen"
+  },
+  "blockingModeLinksOnly": {
+    "message": "Nur Links"
+  },
+  "playbackHeading": {
+    "message": "Wiedergabe"
+  },
+  "playbackAutoplayOff": {
+    "message": "YouTube-Autoplay ausgeschaltet lassen"
+  },
+  "playbackAutoplayHint": {
+    "message": "Verwendet den Autoplay-Schalter von YouTube bei einzelnen Videos. Nach dem Deaktivieren kannst du Autoplay in YouTube wieder einschalten."
+  },
+  "browsingImagesHeading": {
+    "message": "Bilder beim Stöbern"
+  },
+  "browsingImagesShow": {
+    "message": "Anzeigen"
+  },
+  "browsingImagesBlur": {
+    "message": "Weichzeichnen"
+  },
+  "browsingImagesHide": {
+    "message": "Ausblenden"
+  },
+  "browsingImagesHint": {
+    "message": "Gilt für Videovorschaubilder, Vorschauen beim Stöbern und Bilder von Playables."
   }
 }
