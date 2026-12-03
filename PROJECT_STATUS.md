@@ -25,7 +25,7 @@ The extension is intended to:
 | Block Mix cards on recommendations | Yes | Yes | Chrome manually verified | Soft-collapses the outer `ytd-rich-item-renderer` on the home grid and visually compacts the early feed rows without DOM reordering. |
 | Block Mix cards in watch-page sidebar | Yes | Yes | Chrome manually verified | Soft-collapses sidebar Mix renderers instead of removing them so YouTube continuation loading does not leave stuck spinners. |
 | Fill gaps in early Home feed rows | Yes | Yes | Chromium and Brave fixtures | Compacts the ready recommendations across hidden Mixes and hollow slots while preserving loading cards for YouTube to fill. |
-| Block Mix cards added after page load | Yes | Yes | Needs retest | Uses a `MutationObserver` because YouTube is a SPA. |
+| Block Mix cards added after page load | Yes | Yes | Chromium, Brave and Vivaldi engine fixtures, 3 December 2026 | Dev build `1.5.4+9cdd839864f9-dev` hid a Mix inserted after page load and restored the same card when its link became an ordinary video link. |
 | Clean watch URLs | Yes | Yes | Browser fixtures and live Chromium, 3 December 2026 | The browser navigation event cleaned a same-document Mix route. A live watch URL retained its video and timestamp. |
 | Popup all-time counters | Yes | Yes | Chromium toolbar fixture | Tracks total blocked Mix cards, surface breakdown, and cleaned Mix URLs; updates live while popup is open. |
 | Per-page diagnostic log | Yes | Yes | Unit tests and Chromium toolbar fixture | Schema v2 records build/environment, card evidence, decisions, URL cleanup, scan health, capture results, issue markers, and retention. The popup exposes a local copy and a feedback email draft. |
