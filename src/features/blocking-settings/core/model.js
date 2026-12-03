@@ -8,7 +8,8 @@ export const STRICT_BLOCKING_RULES = Object.freeze({
   search: true,
   watchSidebar: true,
   endScreen: true,
-  cleanMixLinks: true
+  cleanMixLinks: true,
+  hidePlaylistCards: false
 });
 
 export const PAUSED_BLOCKING_RULES = Object.freeze(

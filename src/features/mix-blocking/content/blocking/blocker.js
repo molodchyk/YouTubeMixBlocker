@@ -3,7 +3,7 @@
 
 import { sendRuntimeMessage } from "../../../../platform/chrome/runtime.js";
 import { STRICT_BLOCKING_RULES } from "../../../blocking-settings/core/model.js";
-import { getMixKey, isMixUrl } from "../../core/mixUrl.js";
+import { getMixKey, getWatchOrPlaylistListId } from "../../core/mixUrl.js";
 import {
   createBlockDecisionRecord,
   createUnresolvedCandidate
@@ -17,15 +17,24 @@ import {
   getBlockEligibility,
   isPreviouslyHandledMix
 } from "./eligibility.js";
+import { isPlaylistCardAction } from "./playlist.js";
 import { resolveRemovalTarget } from "../targetResolver.js";
 import {
   getLinkSurface,
   hideEndScreenSuggestion,
+  isInPlaybackQueue,
   isInVideoPreview
 } from "../surface.js";
 
 const blockedMixKeys = new Set();
 let reportedPlacements = new WeakMap();
+const noMatch = Object.freeze({
+  matched: false,
+  removed: false,
+  alreadyBlocked: false,
+  unresolved: false,
+  candidate: null
+});
 
 export function resetBlockedMixKeys() {
   blockedMixKeys.clear();
@@ -40,17 +49,18 @@ function reportBlocked(surface, event) {
   });
 }
 
-function applyBlock(target, surface, mixKey, triggerLink, eligibility) {
+function applyBlock(target, surface, mixKey, triggerLink, eligibility, kind = "mix") {
   const element = target.element;
   const statsKey = `${surface}|${mixKey}`;
-  const event = reportedPlacements.get(element) === statsKey
-    ? null
-    : createBlockDecisionRecord(triggerLink, surface, target, eligibility);
+  const event = kind === "mix" && reportedPlacements.get(element) !== statsKey
+    ? createBlockDecisionRecord(triggerLink, surface, target, eligibility)
+    : null;
   markRendererBlocked(element, {
     action: target.action,
     mixKey,
     surface,
-    triggerLink
+    triggerLink,
+    kind
   });
 
   if (surface === "endScreen") {
@@ -60,7 +70,8 @@ function applyBlock(target, surface, mixKey, triggerLink, eligibility) {
     element.style.setProperty("display", "none", "important");
   }
 
-  const isNewMix = !blockedMixKeys.has(statsKey);
+  const isNewMix = Boolean(event && !blockedMixKeys.has(statsKey));
+  reportedPlacements.set(element, statsKey);
   if (event) {
     event.result = {
       applied: true,
@@ -69,9 +80,7 @@ function applyBlock(target, surface, mixKey, triggerLink, eligibility) {
       duplicatePlacement: !isNewMix
     };
     blockedMixKeys.add(statsKey);
-    reportedPlacements.set(element, statsKey);
     reportBlocked(surface, event);
-    console.log(isNewMix ? "Mix removed:" : "Duplicate Mix placement removed:", event);
   }
 
   return {
@@ -80,6 +89,7 @@ function applyBlock(target, surface, mixKey, triggerLink, eligibility) {
     alreadyBlocked: false,
     unresolved: false,
     candidate: null,
+    playlist: kind === "playlist",
     reported: Boolean(event),
     countLifetime: isNewMix
   };
@@ -89,21 +99,17 @@ export function handleMixLink(link, {
   captureCandidate = true,
   rules = STRICT_BLOCKING_RULES
 } = {}) {
-  const surface = isMixUrl(link.href, window.location.href) && getLinkSurface(link);
-  if (!surface || !rules[surface] || isInVideoPreview(link)) {
-    return {
-      matched: false,
-      removed: false,
-      alreadyBlocked: false,
-      unresolved: false,
-      candidate: null
-    };
-  }
+  const listId = getWatchOrPlaylistListId(link.getAttribute("href"), window.location.href);
+  const isMix = listId.startsWith("RD");
+  if (!listId || (!isMix && !rules.hidePlaylistCards)) return noMatch;
+  const surface = getLinkSurface(link);
+  if (!rules[surface] || isInVideoPreview(link) || isInPlaybackQueue(link)) return noMatch;
 
   const target = resolveRemovalTarget(link, surface);
   const mixKey = getMixKey(link.href, window.location.href);
 
   if (!target) {
+    if (!isMix) return noMatch;
     return {
       matched: true,
       removed: false,
@@ -133,8 +139,14 @@ export function handleMixLink(link, {
       removed: false,
       alreadyBlocked: true,
       unresolved: false,
-      candidate: null
+      candidate: null,
+      playlist: !isMix
     };
+  }
+
+  if (!isMix) {
+    if (surface === "endScreen" || !isPlaylistCardAction(link, target.element)) return noMatch;
+    return applyBlock(target, surface, mixKey, link, null, "playlist");
   }
 
   const eligibility = getBlockEligibility(link, target.element, {

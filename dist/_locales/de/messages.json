@@ -303,5 +303,23 @@
   },
   "browsingImagesHint": {
     "message": "Gilt für Videovorschaubilder, Vorschauen beim Stöbern und Bilder von Playables."
+  },
+  "blockingPauseManual": {
+    "message": "Pausieren"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Mix-Blockierung bis zum Fortsetzen pausieren"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Weitere Pausenoptionen"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Mix-Blockierung pausiert bis zum Fortsetzen"
+  },
+  "blockingPlaylistCards": {
+    "message": "Auch Wiedergabelisten-Karten ausblenden"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Verwendet die Auswahl für Startseite, Suche und Seitenleiste."
   }
 }

@@ -50,7 +50,7 @@ function withDomGlobals(callback) {
   }
 
   globalThis.document = { body: {} };
-  globalThis.window = { location: { pathname: "/" } };
+  globalThis.window = { location: { pathname: "/", href: "https://www.youtube.com/" } };
 
   try {
     callback();
@@ -128,6 +128,7 @@ test("leaves a search section containing an unknown radio link intact", () => {
     section.querySelectorAll = () => [link, {}];
     section.parentElement = document.body;
     link.href = "https://www.youtube.com/watch?v=unknown&list=RDunknown";
+    link.getAttribute = () => link.href;
     link.parentElement = section;
 
     const result = handleMixLink(link, { captureCandidate: false });

@@ -8,12 +8,15 @@ import {
   blockingSettingsChanged,
   sameBlockingRules
 } from "../core/model.js";
-import { createPauseTimer, getActivePauseDeadline } from "../core/pause.js";
+import { createPauseTimer, getActivePause } from "../core/pause.js";
 
 export function connectBlockingSettingsShortcut({
   button,
   mode,
   pauseButton,
+  pauseControls,
+  pauseOptions,
+  timedButton,
   pauseError,
   onPauseChanged
 }) {
@@ -30,12 +33,15 @@ export function connectBlockingSettingsShortcut({
   }
 
   function render() {
-    const pausedUntil = getActivePauseDeadline(latest?.pausedUntil);
+    const pausedUntil = getActivePause(latest?.pausedUntil);
     schedulePauseEnd(pausedUntil);
-    pauseButton.classList.toggle("hidden", Boolean(latest?.lockSource));
+    pauseControls.classList.toggle("hidden", Boolean(latest?.lockSource));
+    pauseOptions.classList.toggle("hidden", Boolean(pausedUntil) || !latest);
     pauseButton.toggleAttribute("data-paused", Boolean(pausedUntil));
     pauseButton.disabled = pending || !latest;
-    pauseButton.textContent = getMessage(pausedUntil ? "blockingResume" : "blockingPause");
+    timedButton.disabled = pauseButton.disabled;
+    pauseButton.textContent = getMessage(pausedUntil ? "blockingResume" : "blockingPauseManual");
+    pauseButton.setAttribute("aria-label", getMessage(pausedUntil ? "blockingResume" : "blockingPauseManualLabel"));
     if (latest) mode.textContent = getMessage(getModeLabel(latest));
     onPauseChanged(pausedUntil);
   }
@@ -51,19 +57,28 @@ export function connectBlockingSettingsShortcut({
   }
 
   button.addEventListener("click", () => chrome.runtime.openOptionsPage().catch(() => {}));
-  pauseButton.addEventListener("click", async () => {
+  async function changePause(paused, untilResumed) {
     const request = ++revision;
-    const paused = !getActivePauseDeadline(latest?.pausedUntil);
     pending = true;
     pauseError.hidden = true;
     render();
 
-    const response = await sendPopupMessage({ type: "set-blocking-paused", paused })
+    const response = await sendPopupMessage({ type: "set-blocking-paused", paused, untilResumed })
       .catch(() => null);
     pending = false;
     if (request === revision && response?.blockingSettings) latest = response.blockingSettings;
     pauseError.hidden = Boolean(response?.ok || response?.blockingSettings?.lockSource);
     render();
+  }
+
+  pauseButton.addEventListener("click", () => {
+    const paused = !getActivePause(latest?.pausedUntil);
+    pauseOptions.open = false;
+    changePause(paused, paused);
+  });
+  timedButton.addEventListener("click", () => {
+    pauseOptions.open = false;
+    changePause(true, false);
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (blockingSettingsChanged(changes, area)) refreshSettings();

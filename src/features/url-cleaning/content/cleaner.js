@@ -39,29 +39,17 @@ export async function cleanCurrentMixUrl(shouldClean = () => true) {
 
   if (cleanedUrl === originalUrl) return false;
 
-  if (window.location.pathname === "/watch") {
-    await reportUrlCleaned(
-      originalUrl,
-      cleanedUrl,
-      "current-location",
-      "location.replace"
-    );
-    if (window.location.href !== originalUrl || !shouldClean()) return false;
-
-    console.log("Mix URL redirected:", cleanedUrl);
-    window.location.replace(cleanedUrl);
-    return true;
-  }
-
-  history.replaceState(history.state, "", cleanedUrl);
   await reportUrlCleaned(
     originalUrl,
     cleanedUrl,
     "current-location",
-    "history.replaceState"
+    "location.replace"
   );
-  console.log("Mix URL cleaned:", cleanedUrl);
-  return false;
+  if (window.location.href !== originalUrl || !shouldClean()) return false;
+
+  console.log("Mix URL redirected:", cleanedUrl);
+  window.location.replace(cleanedUrl);
+  return true;
 }
 
 export function cleanHistoryUrl(value, method) {

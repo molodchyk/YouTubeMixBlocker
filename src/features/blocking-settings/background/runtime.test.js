@@ -9,7 +9,7 @@ import {
   STRICT_BLOCKING_RULES,
   createBlockingPolicy
 } from "../core/model.js";
-import { BLOCKING_PAUSE_DURATION } from "../core/pause.js";
+import { BLOCKING_PAUSE_DURATION, PAUSED_UNTIL_RESUMED } from "../core/pause.js";
 
 let storage;
 let installation;
@@ -138,6 +138,18 @@ test("resuming early removes the pause and keeps the configured rules", async ()
   assert.deepEqual(resumed.blockingSettings.rules, { ...STRICT_BLOCKING_RULES, cleanMixLinks: false });
 });
 
+test("manual pause survives reinitialization and the passage of time", async t => {
+  const start = 1_800_000_000_000;
+  t.mock.timers.enable({ apis: ["Date"], now: start });
+  const paused = await setBlockingPaused(true, true);
+  assert.equal(paused.blockingSettings.pausedUntil, PAUSED_UNTIL_RESUMED);
+
+  t.mock.timers.setTime(start + 24 * 60 * 60 * 1000);
+  const restarted = await import("./runtime.js?manual-pause");
+  assert.equal((await restarted.getBlockingSettings()).pausedUntil, PAUSED_UNTIL_RESUMED);
+  assert.equal((await restarted.setBlockingPaused(false)).blockingSettings.pausedUntil, 0);
+});
+
 test("activating a prepared lock cancels an active pause", async () => {
   await updateBlockingSettings({ lockOnForceInstall: true, rules: { search: false } });
   await setBlockingPaused(true);
@@ -153,10 +165,10 @@ test("activating a prepared lock cancels an active pause", async () => {
 
 test("activating a policy lock cancels the pause even if the policy is later unlocked", async () => {
   forceInstall();
-  assert.equal((await setBlockingPaused(true)).ok, true);
+  assert.equal((await setBlockingPaused(true, true)).ok, true);
   policy = createBlockingPolicy({ watchSidebar: false });
 
-  const denied = await setBlockingPaused(true);
+  const denied = await setBlockingPaused(true, true);
   assert.equal(denied.ok, false);
   assert.equal(denied.blockingSettings.lockSource, "policy");
   assert.equal(denied.blockingSettings.pausedUntil, 0);

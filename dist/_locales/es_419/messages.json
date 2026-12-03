@@ -303,5 +303,23 @@
   },
   "browsingImagesHint": {
     "message": "Se aplica a las miniaturas, las vistas previas y las imágenes de Playables."
+  },
+  "blockingPauseManual": {
+    "message": "Pausar"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Pausar el bloqueo hasta que lo reanudes"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "Más opciones de pausa"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Bloqueo en pausa hasta que lo reanudes"
+  },
+  "blockingPlaylistCards": {
+    "message": "Ocultar también las tarjetas de listas"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Usa los ajustes de Inicio, búsqueda y la barra lateral."
   }
 }

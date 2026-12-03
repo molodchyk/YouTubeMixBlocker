@@ -107,9 +107,10 @@ function handleBlockingSettingsMessage(message, sender) {
   if (
     message.type === "set-blocking-paused" &&
     isAllowedExtensionPageSender(sender) &&
-    typeof message.paused === "boolean"
+    typeof message.paused === "boolean" &&
+    (message.untilResumed === undefined || typeof message.untilResumed === "boolean")
   ) {
-    return setBlockingPaused(message.paused);
+    return setBlockingPaused(message.paused, message.untilResumed);
   }
 
   if (

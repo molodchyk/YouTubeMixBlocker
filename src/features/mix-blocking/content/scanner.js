@@ -7,7 +7,7 @@ import {
   getDiagnosticPage,
   queueScanDiagnostics
 } from "../../diagnostics/content/index.js";
-import { isMixUrl } from "../core/mixUrl.js";
+import { getWatchOrPlaylistListId, PLAYLIST_LINK_SELECTOR } from "../core/mixUrl.js";
 import {
   collectExplicitMixSignals,
   EXPLICIT_MIX_SIGNAL_SELECTOR
@@ -48,10 +48,12 @@ function findPotentialUnblockedCandidates(roots, budget) {
     }
 
     const links = [
-      ...(card.matches?.("a[href]") ? [card] : []),
-      ...card.querySelectorAll("a[href]")
+      ...(card.matches?.(PLAYLIST_LINK_SELECTOR) ? [card] : []),
+      ...card.querySelectorAll(PLAYLIST_LINK_SELECTOR)
     ];
-    if (links.some(link => isMixUrl(link.href, window.location.href))) return;
+    if (links.some(link => getWatchOrPlaylistListId(
+      link.getAttribute("href"), window.location.href
+    ).startsWith("RD"))) return;
 
     cards.add(card);
     detected += 1;
@@ -117,8 +119,8 @@ export function scanForMixes(
   const candidateBudget = createPassiveCandidateBudget();
   const links = new Set();
   roots.forEach(root => {
-    if (root.matches?.("a[href]")) links.add(root);
-    root.querySelectorAll("a[href]").forEach(link => links.add(link));
+    if (root.matches?.(PLAYLIST_LINK_SELECTOR)) links.add(root);
+    root.querySelectorAll(PLAYLIST_LINK_SELECTOR).forEach(link => links.add(link));
   });
   const candidates = [];
   const summary = {
@@ -140,7 +142,7 @@ export function scanForMixes(
       captureCandidate: candidateBudget.hasCapacity(),
       rules
     });
-    if (!result.matched) return;
+    if (!result.matched || result.playlist) return;
 
     summary.rdLinksSeen++;
     if (result.standaloneRdLink) summary.standaloneRdLinks++;

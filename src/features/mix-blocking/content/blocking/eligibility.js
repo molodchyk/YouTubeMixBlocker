@@ -9,6 +9,7 @@ import { getMixUrlDetails } from "../../core/mixUrl.js";
 import {
   getCardLinkKind,
   getPrimaryCardLink,
+  THUMBNAIL_CARD_LINK_SELECTOR,
   TITLE_CARD_LINK_SELECTOR
 } from "../evidence.js";
 import { findEndScreenSuggestion } from "../surface.js";
@@ -30,6 +31,7 @@ const SYSTEM_MIX_LABEL_SELECTOR = [
   "ytd-thumbnail-overlay-bottom-panel-renderer",
   "ytd-thumbnail-overlay-side-panel-renderer"
 ].join(", ");
+const VIDEO_LINK_SELECTOR = TITLE_CARD_LINK_SELECTOR + ", " + THUMBNAIL_CARD_LINK_SELECTOR;
 
 export const EXPLICIT_MIX_SIGNAL_SELECTOR = [
   ...EXPLICIT_ATTRIBUTE_SELECTORS.map(([, selector]) => selector),
@@ -41,7 +43,8 @@ const COLLECTION_THUMBNAIL_SELECTOR =
   "yt-collection-thumbnail-view-model, yt-collections-stack, .ytLockupViewModelCollectionStack2";
 const VIDEO_THUMBNAIL_SIGNALS = [
   ["thumbnail:single-video", "yt-thumbnail-view-model"],
-  ["thumbnail:video-duration", "ytd-thumbnail-overlay-time-status-renderer[overlay-style=\"DEFAULT\"]"]
+  ["thumbnail:video-duration", "ytd-thumbnail-overlay-time-status-renderer[overlay-style=\"DEFAULT\" i]"],
+  ["thumbnail:live-or-upcoming", "ytd-thumbnail-overlay-time-status-renderer:is([overlay-style=\"LIVE\" i], [overlay-style=\"UPCOMING\" i])"]
 ];
 
 export function isPreviouslyHandledMix({
@@ -89,8 +92,7 @@ export function collectExplicitMixSignals(element) {
 
 export function collectStandaloneVideoSignals(
   element,
-  radioLink,
-  primaryLink = getPrimaryCardLink(element)
+  radioLink
 ) {
   if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) return [];
 
@@ -98,15 +100,13 @@ export function collectStandaloneVideoSignals(
     .filter(([, selector]) => matchesOrContains(element, selector))
     .map(([signal]) => signal);
 
-  if (
-    primaryLink !== radioLink &&
-    primaryLink?.matches?.(TITLE_CARD_LINK_SELECTOR) &&
-    isVisibleBox(primaryLink)
-  ) {
-    const { videoId, listId } = getMixUrlDetails(primaryLink.href);
-    if (videoId && !listId && videoId === getMixUrlDetails(radioLink.href).videoId) {
-      signals.push("link:standalone-title");
-    }
+  const radioVideoId = getMixUrlDetails(radioLink.href).videoId;
+  if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some(link => {
+    if (link === radioLink) return false;
+    const { videoId, listId } = getMixUrlDetails(link.href);
+    return videoId === radioVideoId && !listId && isVisibleBox(link);
+  })) {
+    signals.push("link:standalone-video-action");
   }
   return signals;
 }
@@ -173,7 +173,7 @@ export function getBlockEligibility(
   const explicitSignals = collectExplicitMixSignals(targetElement);
   const standaloneSignals = directTarget || explicitSignals.length > 0
     ? []
-    : collectStandaloneVideoSignals(targetElement, link, primaryLink);
+    : collectStandaloneVideoSignals(targetElement, link);
 
   return evaluateBlockEligibility({
     directTarget,

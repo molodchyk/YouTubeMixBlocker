@@ -45,9 +45,9 @@ shape, migration, retention, and quota policy.
 ### `blockingPreferences`
 
 - Storage area is `chrome.storage.local`, owned by `src/features/blocking-settings/`.
-- `rules` holds the five independent blocking choices. Missing or invalid values use Strict defaults.
+- `rules` holds the independent blocking choices, including the opt-in playlist card rule. Missing or invalid values use Strict defaults.
 - `lockOnForceInstall` is the opt-in recorded in an ordinary install. For a prepared force-install, `frozenRules` holds the choices captured at activation and persists across worker restarts and updates.
-- `pausedUntil` is the optional local expiration time in epoch milliseconds. The background ignores and clears it after expiry or lock activation. The configured rules remain available to resume or export.
+- `pausedUntil` stores the local expiration time in epoch milliseconds for a timed pause, or `-1` for a pause until resumed. The background clears a pause on resume, expiration or lock activation.
 - The background resolves and validates every write. Administrator values come from the read-only managed schema. The options page, popup, and YouTube content scripts read the effective configuration from the background.
 
 ### `browsingImagesMode` and `keepAutoplayOff`

@@ -32,7 +32,9 @@ const MIX_MARKER_SELECTOR = [
 
 export function normalizeMixScanRoot(element) {
   if (!element || element === document) return element;
-  return findRendererContainer(element) || element;
+  return element.closest?.("[data-mix-blocked='true']") ||
+    findRendererContainer(element) ||
+    element;
 }
 
 export function isRelevantMixScanRoot(root, context = {}) {

@@ -147,7 +147,8 @@
     search: true,
     watchSidebar: true,
     endScreen: true,
-    cleanMixLinks: true
+    cleanMixLinks: true,
+    hidePlaylistCards: false
   });
   var PAUSED_BLOCKING_RULES = Object.freeze(
     Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
@@ -175,7 +176,9 @@
 
   // src/features/blocking-settings/core/pause.js
   var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
-  function getActivePauseDeadline(value, now = Date.now()) {
+  var PAUSED_UNTIL_RESUMED = -1;
+  function getActivePause(value, now = Date.now()) {
+    if (value === PAUSED_UNTIL_RESUMED) return value;
     return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
   }
   function createPauseTimer(onEnd) {
@@ -183,8 +186,8 @@
     return (deadline) => {
       clearTimeout(timer);
       const now = Date.now();
-      const activeDeadline = getActivePauseDeadline(deadline, now);
-      if (activeDeadline) timer = setTimeout(onEnd, activeDeadline - now);
+      const activeDeadline = getActivePause(deadline, now);
+      if (activeDeadline > 0) timer = setTimeout(onEnd, activeDeadline - now);
     };
   }
 
@@ -407,6 +410,20 @@
   }
 
   // src/features/mix-blocking/core/mixUrl.js
+  var PLAYLIST_LINK_SELECTOR = "a[href*='list='], a[href*='%']";
+  function isYouTubeWebUrl(url) {
+    return ["http:", "https:"].includes(url.protocol) && ["youtube.com", "www.youtube.com"].includes(url.hostname);
+  }
+  function getWatchOrPlaylistListId(value, baseUrl) {
+    if (typeof value !== "string" || !value.split("#", 1)[0].includes("?")) return "";
+    try {
+      const url = new URL(value, baseUrl);
+      if (!isYouTubeWebUrl(url) || !["/watch", "/playlist"].includes(url.pathname)) return "";
+      return url.searchParams.get("list") || "";
+    } catch (_error) {
+      return "";
+    }
+  }
   function getMixListId(value, baseUrl) {
     try {
       const url = new URL(value, baseUrl);
@@ -451,9 +468,10 @@
       const rawValue = String(value);
       const url = new URL(rawValue, baseUrl);
       const list = url.searchParams.get("list");
-      if (!list?.startsWith("RD")) return value;
+      if (!isYouTubeWebUrl(url) || url.pathname !== "/watch" || !url.searchParams.get("v") || !list?.startsWith("RD")) return value;
       url.searchParams.delete("list");
       url.searchParams.delete("start_radio");
+      url.searchParams.delete("index");
       if (rawValue.startsWith("/") || rawValue.startsWith("?")) {
         return `${url.pathname}${url.search}${url.hash}`;
       }
@@ -744,11 +762,7 @@
     const style = document.createElement("style");
     style.id = STYLE_ID;
     style.textContent = `
-    #movie_player a.ytp-modern-videowall-still[href*="?list=RD"],
-    #movie_player a.ytp-modern-videowall-still[href*="&list=RD"],
     #movie_player a.ytp-modern-videowall-still[data-mix-blocked="true"],
-    #movie_player a.ytp-videowall-still[href*="?list=RD"],
-    #movie_player a.ytp-videowall-still[href*="&list=RD"],
     #movie_player a.ytp-videowall-still[data-mix-blocked="true"] {
       display: none !important;
       visibility: hidden !important;
@@ -784,6 +798,9 @@
   }
   function isInVideoPreview(element) {
     return Boolean(element.closest("ytd-video-preview, ytd-video-preview-loader"));
+  }
+  function isInPlaybackQueue(element) {
+    return Boolean(element.closest("ytd-playlist-panel-renderer, .ytp-playlist-menu"));
   }
   function getLinkSurface(link) {
     return findEndScreenSuggestion(link) ? "endScreen" : getCurrentSurface();
@@ -974,6 +991,7 @@
     "ytd-thumbnail-overlay-bottom-panel-renderer",
     "ytd-thumbnail-overlay-side-panel-renderer"
   ].join(", ");
+  var VIDEO_LINK_SELECTOR = TITLE_CARD_LINK_SELECTOR + ", " + THUMBNAIL_CARD_LINK_SELECTOR;
   var EXPLICIT_MIX_SIGNAL_SELECTOR = [
     ...EXPLICIT_ATTRIBUTE_SELECTORS.map(([, selector]) => selector),
     SYSTEM_MIX_LABEL_SELECTOR
@@ -982,7 +1000,8 @@
   var COLLECTION_THUMBNAIL_SELECTOR = "yt-collection-thumbnail-view-model, yt-collections-stack, .ytLockupViewModelCollectionStack2";
   var VIDEO_THUMBNAIL_SIGNALS = [
     ["thumbnail:single-video", "yt-thumbnail-view-model"],
-    ["thumbnail:video-duration", 'ytd-thumbnail-overlay-time-status-renderer[overlay-style="DEFAULT"]']
+    ["thumbnail:video-duration", 'ytd-thumbnail-overlay-time-status-renderer[overlay-style="DEFAULT" i]'],
+    ["thumbnail:live-or-upcoming", 'ytd-thumbnail-overlay-time-status-renderer:is([overlay-style="LIVE" i], [overlay-style="UPCOMING" i])']
   ];
   function isPreviouslyHandledMix({
     blockedMixKey = "",
@@ -1014,14 +1033,16 @@
     if (hasExactSystemMixLabel(element)) signals.push("label:system-mix");
     return signals;
   }
-  function collectStandaloneVideoSignals(element, radioLink, primaryLink = getPrimaryCardLink(element)) {
+  function collectStandaloneVideoSignals(element, radioLink) {
     if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) return [];
     const signals = VIDEO_THUMBNAIL_SIGNALS.filter(([, selector]) => matchesOrContains(element, selector)).map(([signal]) => signal);
-    if (primaryLink !== radioLink && primaryLink?.matches?.(TITLE_CARD_LINK_SELECTOR) && isVisibleBox(primaryLink)) {
-      const { videoId, listId } = getMixUrlDetails(primaryLink.href);
-      if (videoId && !listId && videoId === getMixUrlDetails(radioLink.href).videoId) {
-        signals.push("link:standalone-title");
-      }
+    const radioVideoId = getMixUrlDetails(radioLink.href).videoId;
+    if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some((link) => {
+      if (link === radioLink) return false;
+      const { videoId, listId } = getMixUrlDetails(link.href);
+      return videoId === radioVideoId && !listId && isVisibleBox(link);
+    })) {
+      signals.push("link:standalone-video-action");
     }
     return signals;
   }
@@ -1073,7 +1094,7 @@
     const triggerVisible = assumeTriggerVisible || isVisibleBox(link);
     const directTarget = link === targetElement && findEndScreenSuggestion(link) === link;
     const explicitSignals = collectExplicitMixSignals(targetElement);
-    const standaloneSignals = directTarget || explicitSignals.length > 0 ? [] : collectStandaloneVideoSignals(targetElement, link, primaryLink);
+    const standaloneSignals = directTarget || explicitSignals.length > 0 ? [] : collectStandaloneVideoSignals(targetElement, link);
     return evaluateBlockEligibility({
       directTarget,
       explicitSignals,
@@ -1081,6 +1102,81 @@
       linkKind,
       triggerVisible
     });
+  }
+
+  // src/features/mix-blocking/content/targetResolver.js
+  var PLAYLIST_RENDERER_SELECTOR = "ytd-playlist-renderer, ytd-grid-playlist-renderer, ytd-compact-playlist-renderer";
+  var SEMANTIC_CARD_SELECTOR = "article, [role='listitem']";
+  function findSemanticMixCard(link) {
+    const card = link.closest(SEMANTIC_CARD_SELECTOR);
+    if (!card || card.querySelector(SEMANTIC_CARD_SELECTOR)) return null;
+    if (!card.matches("[data-is-mix='true'], [list-type='mix' i]")) return null;
+    if (getCardLinkKind(link, getPrimaryCardLink(card)) === "secondary") return null;
+    const url = window.location.href;
+    const listId = getWatchOrPlaylistListId(link.getAttribute("href"), url);
+    if (!listId.startsWith("RD")) return null;
+    const actions = card.querySelectorAll("a[href]");
+    if (actions.length > 12) return null;
+    const videoIds = /* @__PURE__ */ new Set();
+    for (const action of actions) {
+      const details = getMixUrlDetails(action.href, url);
+      if (!details.videoId && !details.listId) continue;
+      if (getWatchOrPlaylistListId(action.getAttribute("href"), url) !== listId) return null;
+      if (details.videoId) videoIds.add(details.videoId);
+      if (videoIds.size > 1) return null;
+    }
+    return card;
+  }
+  function findHeuristicContainer(link) {
+    let element = link;
+    while (element && element !== document.body) {
+      const hasImage = element.querySelector?.("img");
+      const linkCount = element.querySelectorAll?.("a[href]").length || 0;
+      if (hasImage && linkCount > 1) return element;
+      element = element.parentElement;
+    }
+    return null;
+  }
+  function findRendererContainer(element) {
+    const endScreenSuggestion = findEndScreenSuggestion(element);
+    if (endScreenSuggestion) return endScreenSuggestion;
+    const richGridItem = element.closest("ytd-rich-item-renderer");
+    if (richGridItem && window.location.pathname !== "/watch") return richGridItem;
+    return element.closest(
+      "yt-lockup-view-model, ytd-radio-renderer, ytd-compact-radio-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, " + PLAYLIST_RENDERER_SELECTOR
+    );
+  }
+  function getResolution(element) {
+    if (findEndScreenSuggestion(element)) return "end-screen-suggestion";
+    if (element.tagName.toLowerCase() === "ytd-rich-item-renderer") {
+      return "home-rich-grid-renderer";
+    }
+    return "known-youtube-renderer";
+  }
+  function getAction(surface) {
+    if (surface === "endScreen") return "hide-end-screen-suggestion";
+    return "soft-collapse-renderer";
+  }
+  function resolveRemovalTarget(link, surface) {
+    const knownRenderer = findRendererContainer(link);
+    const renderer = knownRenderer || findSemanticMixCard(link);
+    if (!renderer) return null;
+    return {
+      element: renderer,
+      resolution: knownRenderer ? getResolution(renderer) : "semantic-mix-card",
+      action: getAction(surface)
+    };
+  }
+  function findPotentialCard(element) {
+    return findRendererContainer(element) || findHeuristicContainer(element);
+  }
+
+  // src/features/mix-blocking/content/blocking/playlist.js
+  var COLLECTION_CARD_SELECTOR = PLAYLIST_RENDERER_SELECTOR + ", yt-collection-thumbnail-view-model";
+  function isPlaylistCardAction(link, renderer) {
+    if (!renderer.matches(PLAYLIST_RENDERER_SELECTOR) && !renderer.querySelector(COLLECTION_CARD_SELECTOR)) return false;
+    const kind = getCardLinkKind(link, getPrimaryCardLink(renderer));
+    return ["primary", "title", "thumbnail"].includes(kind) && isVisibleBox(link);
   }
 
   // src/features/mix-blocking/content/blocking/state.js
@@ -1102,8 +1198,8 @@
   }
   function getLinks(element) {
     return [
-      ...element?.matches?.("a[href]") ? [element] : [],
-      ...Array.from(element?.querySelectorAll?.("a[href]") || [])
+      ...element?.matches?.(PLAYLIST_LINK_SELECTOR) ? [element] : [],
+      ...Array.from(element?.querySelectorAll?.(PLAYLIST_LINK_SELECTOR) || [])
     ];
   }
   function rememberOriginalState(element, triggerLink) {
@@ -1156,12 +1252,14 @@
     action,
     mixKey,
     surface,
-    triggerLink
+    triggerLink,
+    kind = "mix"
   }) {
     rememberOriginalState(element, triggerLink);
     const state = originalStates.get(element);
     state.surface = surface;
     state.triggerLink = triggerLink;
+    state.kind = kind;
     element.setAttribute("data-mix-blocked", "true");
     element.setAttribute("data-ymb-block-action", action);
     element.setAttribute("data-ymb-mix-key", String(mixKey || "").slice(0, 300));
@@ -1174,18 +1272,23 @@
       return false;
     }
     const blockedMixKey = getBlockedRendererMixKey(element);
-    const eligibleMixKeys = withSoftBlockTemporarilyDisabled(
+    const playlist = originalStates.get(element)?.kind === "playlist";
+    const matchingLinks = getLinks(element).filter((link) => {
+      const listId = getWatchOrPlaylistListId(link.getAttribute("href"), baseUrl);
+      return listId && listId.startsWith("RD") !== playlist && getMixKey(link.href, baseUrl) === blockedMixKey;
+    });
+    if (matchingLinks.length === 0) return true;
+    return !withSoftBlockTemporarilyDisabled(
       element,
-      () => getLinks(element).filter((link) => isMixUrl(link.href, baseUrl)).filter((link) => getBlockEligibility(link, element).eligible).map((link) => getMixKey(link.href, baseUrl))
+      () => matchingLinks.some((link) => playlist ? isPlaylistCardAction(link, element) : getBlockEligibility(link, element).eligible)
     );
-    return !eligibleMixKeys.includes(blockedMixKey);
   }
   function shouldRestoreEndScreenSuggestion(element, baseUrl) {
     if (element.getAttribute("data-ymb-block-action") !== END_SCREEN_ACTION) {
       return false;
     }
     const href = element.getAttribute("href");
-    return Boolean(href) && !isMixUrl(href, baseUrl);
+    return Boolean(href) && !getWatchOrPlaylistListId(href, baseUrl).startsWith("RD");
   }
   function restoreAttributeIfUnchanged(element, name, appliedValue, original) {
     const currentPresent = element.hasAttribute(name);
@@ -1266,8 +1369,8 @@
     });
     let restored = 0;
     blocked.forEach((element) => {
-      const surface = originalStates.get(element)?.surface;
-      if (rules?.[surface] !== false && !shouldRestoreSoftRenderer(element, baseUrl) && !shouldRestoreEndScreenSuggestion(element, baseUrl)) {
+      const state = originalStates.get(element);
+      if (rules?.[state?.surface] !== false && (state?.kind !== "playlist" || rules?.hidePlaylistCards) && !shouldRestoreSoftRenderer(element, baseUrl) && !shouldRestoreEndScreenSuggestion(element, baseUrl)) {
         return;
       }
       restoreRenderer(element);
@@ -1276,53 +1379,16 @@
     return restored;
   }
 
-  // src/features/mix-blocking/content/targetResolver.js
-  function findHeuristicContainer(link) {
-    let element = link;
-    while (element && element !== document.body) {
-      const hasImage = element.querySelector?.("img");
-      const linkCount = element.querySelectorAll?.("a[href]").length || 0;
-      if (hasImage && linkCount > 1) return element;
-      element = element.parentElement;
-    }
-    return null;
-  }
-  function findRendererContainer(element) {
-    const endScreenSuggestion = findEndScreenSuggestion(element);
-    if (endScreenSuggestion) return endScreenSuggestion;
-    const richGridItem = element.closest("ytd-rich-item-renderer");
-    if (richGridItem && window.location.pathname !== "/watch") return richGridItem;
-    return element.closest(
-      "yt-lockup-view-model, ytd-radio-renderer, ytd-compact-radio-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer"
-    );
-  }
-  function getResolution(element) {
-    if (findEndScreenSuggestion(element)) return "end-screen-suggestion";
-    if (element.tagName.toLowerCase() === "ytd-rich-item-renderer") {
-      return "home-rich-grid-renderer";
-    }
-    return "known-youtube-renderer";
-  }
-  function getAction(surface) {
-    if (surface === "endScreen") return "hide-end-screen-suggestion";
-    return "soft-collapse-renderer";
-  }
-  function resolveRemovalTarget(link, surface) {
-    const renderer = findRendererContainer(link);
-    if (!renderer) return null;
-    return {
-      element: renderer,
-      resolution: getResolution(renderer),
-      action: getAction(surface)
-    };
-  }
-  function findPotentialCard(element) {
-    return findRendererContainer(element) || findHeuristicContainer(element);
-  }
-
   // src/features/mix-blocking/content/blocking/blocker.js
   var blockedMixKeys = /* @__PURE__ */ new Set();
   var reportedPlacements = /* @__PURE__ */ new WeakMap();
+  var noMatch = Object.freeze({
+    matched: false,
+    removed: false,
+    alreadyBlocked: false,
+    unresolved: false,
+    candidate: null
+  });
   function resetBlockedMixKeys() {
     blockedMixKeys.clear();
     reportedPlacements = /* @__PURE__ */ new WeakMap();
@@ -1334,15 +1400,16 @@
       details: event
     });
   }
-  function applyBlock(target, surface, mixKey, triggerLink, eligibility) {
+  function applyBlock(target, surface, mixKey, triggerLink, eligibility, kind = "mix") {
     const element = target.element;
     const statsKey = `${surface}|${mixKey}`;
-    const event = reportedPlacements.get(element) === statsKey ? null : createBlockDecisionRecord(triggerLink, surface, target, eligibility);
+    const event = kind === "mix" && reportedPlacements.get(element) !== statsKey ? createBlockDecisionRecord(triggerLink, surface, target, eligibility) : null;
     markRendererBlocked(element, {
       action: target.action,
       mixKey,
       surface,
-      triggerLink
+      triggerLink,
+      kind
     });
     if (surface === "endScreen") {
       hideEndScreenSuggestion(element);
@@ -1350,7 +1417,8 @@
       element.hidden = true;
       element.style.setProperty("display", "none", "important");
     }
-    const isNewMix = !blockedMixKeys.has(statsKey);
+    const isNewMix = Boolean(event && !blockedMixKeys.has(statsKey));
+    reportedPlacements.set(element, statsKey);
     if (event) {
       event.result = {
         applied: true,
@@ -1359,9 +1427,7 @@
         duplicatePlacement: !isNewMix
       };
       blockedMixKeys.add(statsKey);
-      reportedPlacements.set(element, statsKey);
       reportBlocked(surface, event);
-      console.log(isNewMix ? "Mix removed:" : "Duplicate Mix placement removed:", event);
     }
     return {
       matched: true,
@@ -1369,6 +1435,7 @@
       alreadyBlocked: false,
       unresolved: false,
       candidate: null,
+      playlist: kind === "playlist",
       reported: Boolean(event),
       countLifetime: isNewMix
     };
@@ -1377,19 +1444,15 @@
     captureCandidate = true,
     rules = STRICT_BLOCKING_RULES
   } = {}) {
-    const surface = isMixUrl(link.href, window.location.href) && getLinkSurface(link);
-    if (!surface || !rules[surface] || isInVideoPreview(link)) {
-      return {
-        matched: false,
-        removed: false,
-        alreadyBlocked: false,
-        unresolved: false,
-        candidate: null
-      };
-    }
+    const listId = getWatchOrPlaylistListId(link.getAttribute("href"), window.location.href);
+    const isMix = listId.startsWith("RD");
+    if (!listId || !isMix && !rules.hidePlaylistCards) return noMatch;
+    const surface = getLinkSurface(link);
+    if (!rules[surface] || isInVideoPreview(link) || isInPlaybackQueue(link)) return noMatch;
     const target = resolveRemovalTarget(link, surface);
     const mixKey = getMixKey(link.href, window.location.href);
     if (!target) {
+      if (!isMix) return noMatch;
       return {
         matched: true,
         removed: false,
@@ -1414,8 +1477,13 @@
         removed: false,
         alreadyBlocked: true,
         unresolved: false,
-        candidate: null
+        candidate: null,
+        playlist: !isMix
       };
+    }
+    if (!isMix) {
+      if (surface === "endScreen" || !isPlaylistCardAction(link, target.element)) return noMatch;
+      return applyBlock(target, surface, mixKey, link, null, "playlist");
     }
     const eligibility = getBlockEligibility(link, target.element, {
       assumeTriggerVisible: rendererMarked && Boolean(blockedMixKey) && blockedMixKey === mixKey
@@ -1885,7 +1953,7 @@
   ].join(", ");
   function normalizeMixScanRoot(element) {
     if (!element || element === document) return element;
-    return findRendererContainer(element) || element;
+    return element.closest?.("[data-mix-blocked='true']") || findRendererContainer(element) || element;
   }
   function isRelevantMixScanRoot(root, context = {}) {
     if (!root?.querySelectorAll) return false;
@@ -1937,6 +2005,8 @@
   }
 
   // src/features/mix-blocking/content/grid/compaction.js
+  var pendingGrids = /* @__PURE__ */ new Map();
+  var frameScheduled = false;
   function getItemsPerRow(gridContents) {
     const richItem = gridContents.querySelector("ytd-rich-item-renderer[items-per-row]");
     const itemValue = Number.parseInt(richItem?.getAttribute("items-per-row"), 10);
@@ -1968,6 +2038,7 @@
     });
   }
   function clearHomeGridOrder() {
+    pendingGrids.clear();
     clearOrder(document);
   }
   function setOrder(element, order) {
@@ -1981,10 +2052,13 @@
     if (!gridContents) return;
     const itemsPerRow = getItemsPerRow(gridContents);
     const maxCompactedItems = itemsPerRow * 3;
+    const maxInspectedChildren = Math.min(120, Math.max(24, itemsPerRow * 12));
     const topChildren = [];
+    let inspectedChildren = 0;
     let readyItemCount = 0;
     let hasUnavailableItems = false;
     for (const child of gridContents.children) {
+      if (inspectedChildren++ >= maxInspectedChildren) break;
       if (child.tagName.toLowerCase() === "ytd-rich-item-renderer") {
         if (!isReadyRichItem(child)) {
           hasUnavailableItems = true;
@@ -2024,8 +2098,7 @@
     });
     desiredOrders.forEach((order, child) => setOrder(child, order));
   }
-  function compactHomeGrids(rootOrRoots = document) {
-    if (window.location.pathname !== "/") return;
+  function collectHomeGrids(rootOrRoots) {
     const roots = Array.isArray(rootOrRoots) ? rootOrRoots : [rootOrRoots];
     const grids = /* @__PURE__ */ new Set();
     roots.forEach((root) => {
@@ -2037,13 +2110,21 @@
       if (root?.matches?.("ytd-rich-grid-renderer #contents")) grids.add(root);
       root?.querySelectorAll?.("ytd-rich-grid-renderer #contents").forEach((grid) => grids.add(grid));
     });
-    grids.forEach(compactGridContents);
+    return grids;
   }
   function maintainHomeGrids(rootOrRoots = document, isEnabled = () => true) {
     if (window.location.pathname !== "/" || !isEnabled()) return;
-    compactHomeGrids(rootOrRoots);
+    collectHomeGrids(rootOrRoots).forEach((grid) => pendingGrids.set(grid, isEnabled));
+    if (!pendingGrids.size || frameScheduled) return;
+    frameScheduled = true;
     window.requestAnimationFrame(() => {
-      if (isEnabled()) compactHomeGrids(rootOrRoots);
+      frameScheduled = false;
+      const grids = [...pendingGrids];
+      pendingGrids.clear();
+      if (window.location.pathname !== "/") return;
+      for (const [grid, enabled] of grids) {
+        if (grid.isConnected !== false && enabled()) compactGridContents(grid);
+      }
     });
   }
 
@@ -2067,10 +2148,13 @@
         return;
       }
       const links = [
-        ...card.matches?.("a[href]") ? [card] : [],
-        ...card.querySelectorAll("a[href]")
+        ...card.matches?.(PLAYLIST_LINK_SELECTOR) ? [card] : [],
+        ...card.querySelectorAll(PLAYLIST_LINK_SELECTOR)
       ];
-      if (links.some((link) => isMixUrl(link.href, window.location.href))) return;
+      if (links.some((link) => getWatchOrPlaylistListId(
+        link.getAttribute("href"),
+        window.location.href
+      ).startsWith("RD"))) return;
       cards.add(card);
       detected += 1;
       if (!budget.hasCapacity()) {
@@ -2122,8 +2206,8 @@
     const candidateBudget = createPassiveCandidateBudget();
     const links = /* @__PURE__ */ new Set();
     roots.forEach((root) => {
-      if (root.matches?.("a[href]")) links.add(root);
-      root.querySelectorAll("a[href]").forEach((link) => links.add(link));
+      if (root.matches?.(PLAYLIST_LINK_SELECTOR)) links.add(root);
+      root.querySelectorAll(PLAYLIST_LINK_SELECTOR).forEach((link) => links.add(link));
     });
     const candidates = [];
     const summary = {
@@ -2144,7 +2228,7 @@
         captureCandidate: candidateBudget.hasCapacity(),
         rules
       });
-      if (!result.matched) return;
+      if (!result.matched || result.playlist) return;
       summary.rdLinksSeen++;
       if (result.standaloneRdLink) summary.standaloneRdLinks++;
       if (result.removed) summary.blocked++;
@@ -2192,27 +2276,16 @@
     const originalUrl = window.location.href;
     const cleanedUrl = getCleanMixUrl(originalUrl, originalUrl);
     if (cleanedUrl === originalUrl) return false;
-    if (window.location.pathname === "/watch") {
-      await reportUrlCleaned(
-        originalUrl,
-        cleanedUrl,
-        "current-location",
-        "location.replace"
-      );
-      if (window.location.href !== originalUrl || !shouldClean()) return false;
-      console.log("Mix URL redirected:", cleanedUrl);
-      window.location.replace(cleanedUrl);
-      return true;
-    }
-    history.replaceState(history.state, "", cleanedUrl);
     await reportUrlCleaned(
       originalUrl,
       cleanedUrl,
       "current-location",
-      "history.replaceState"
+      "location.replace"
     );
-    console.log("Mix URL cleaned:", cleanedUrl);
-    return false;
+    if (window.location.href !== originalUrl || !shouldClean()) return false;
+    console.log("Mix URL redirected:", cleanedUrl);
+    window.location.replace(cleanedUrl);
+    return true;
   }
   function cleanHistoryUrl(value, method) {
     const cleanedUrl = getCleanMixUrl(value, window.location.href);
@@ -2381,6 +2454,10 @@
     };
     window.addEventListener("popstate", () => onNavigation2("popstate"));
     window.addEventListener("hashchange", () => onNavigation2("hashchange"));
+    window.navigation?.addEventListener(
+      "currententrychange",
+      () => onNavigation2("browser-navigation")
+    );
     document.addEventListener(
       "yt-navigate-finish",
       () => onNavigation2("yt-navigate-finish")
@@ -2507,7 +2584,7 @@
   var rulesRequest = 0;
   var navigationScanGate = createNavigationScanGate();
   var syncAutoplay = connectAutoplayControl();
-  var getRules = () => pausedUntil && getActivePauseDeadline(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules;
+  var getRules = () => pausedUntil && getActivePause(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules;
   var schedulePauseEnd = createPauseTimer(applyBlockingRules);
   function reportPageChanged(reason, force = false) {
     if (!force && window.location.href === lastPageUrl) {
@@ -2563,10 +2640,11 @@
     registerContentRuntimeMessages({
       onReset: () => onNavigation("counter-reset", true)
     });
+    window.addEventListener("resize", () => maintainHomeGrids(document, () => getRules().recommendations));
     onNavigation("initial-load");
   }
   function applyBlockingRules() {
-    pausedUntil = getActivePauseDeadline(pausedUntil);
+    pausedUntil = getActivePause(pausedUntil);
     schedulePauseEnd(pausedUntil);
     const previous = appliedRules;
     const rules = getRules();

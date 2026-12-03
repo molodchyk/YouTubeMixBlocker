@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { maintainHomeGrids } from "./compaction.js";
 
-test("maintains a shared home grid once per phase and preserves loading cards", () => {
+test("coalesces repeated home grid changes into one layout pass and preserves loading cards", () => {
   const originals = new Map();
   for (const name of ["document", "getComputedStyle", "window"]) {
     originals.set(name, {
@@ -77,15 +77,16 @@ test("maintains a shared home grid once per phase and preserves loading cards", 
 
   try {
     maintainHomeGrids([createRoot(), createRoot()]);
+    maintainHomeGrids(createRoot());
 
-    assert.equal(childrenReads, 1);
+    assert.equal(childrenReads, 0);
     assert.equal(frames.length, 1);
     assert.equal(placeholderRemoved, false);
 
     hydratedTitle = { getBoundingClientRect: () => ({ width: 150, height: 20 }) };
     emptyContent.children.push(hydratedTitle);
     frames[0]();
-    assert.equal(childrenReads, 2);
+    assert.equal(childrenReads, 1);
     assert.equal(placeholderRemoved, false);
   } finally {
     for (const [name, original] of originals) {

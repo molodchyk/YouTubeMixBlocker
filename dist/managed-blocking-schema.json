@@ -14,7 +14,8 @@
         "search": { "type": "boolean" },
         "watchSidebar": { "type": "boolean" },
         "endScreen": { "type": "boolean" },
-        "cleanMixLinks": { "type": "boolean" }
+        "cleanMixLinks": { "type": "boolean" },
+        "hidePlaylistCards": { "type": "boolean" }
       }
     }
   }

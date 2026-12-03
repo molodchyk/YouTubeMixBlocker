@@ -4,14 +4,14 @@ This file records observed YouTube DOM shapes that matter for Mix blocking. YouT
 
 ## Mix URL Signal
 
-Mix links are detected by URL query parameters containing `list=RD...`.
+Mix card links carry their own `list=RD...` parameters on YouTube watch or playlist destinations. The raw anchor must identify the list so a fragment link cannot inherit the surrounding page’s Mix.
 
 Examples:
 
 - `/watch?v=VIDEO_ID&list=RDVIDEO_ID&start_radio=1`
 - `/watch?v=VIDEO_ID&list=RDCLAK5...&start_radio=1`
 
-Non-Mix playlist/course links can contain other list prefixes and must not be blocked:
+Ordinary playlist and course links use other list prefixes. Under Strict defaults these cards stay visible:
 
 - `/watch?v=VIDEO_ID&list=PL...`
 - `/playlist?list=PL...`
@@ -20,8 +20,10 @@ An `RD...` URL remains the Mix URL signal, but its presence anywhere inside a
 renderer is not sufficient by itself to hide that renderer. A visible
 primary/title/thumbnail RD action, a direct RD suggestion anchor, or an
 explicit renderer-level Mix marker is required. Single-video thumbnails and
-standalone title links can identify an ordinary video carrying a radio URL.
+standalone title or thumbnail actions for the same video can identify an ordinary video carrying a radio URL.
 Unresolved links are recorded as bounded diagnostic candidates.
+
+Legacy playlist renderers can carry either type of list. A semantic `article` or `role=listitem` can provide a safe fallback when it carries an explicit Mix marker and its playable actions identify one Mix without a separate video link.
 
 ## Home / Recommendations Grid
 

@@ -14,11 +14,7 @@ export function setEndScreenBlockingStyleEnabled(enabled) {
   const style = document.createElement("style");
   style.id = STYLE_ID;
   style.textContent = `
-    #movie_player a.ytp-modern-videowall-still[href*="?list=RD"],
-    #movie_player a.ytp-modern-videowall-still[href*="&list=RD"],
     #movie_player a.ytp-modern-videowall-still[data-mix-blocked="true"],
-    #movie_player a.ytp-videowall-still[href*="?list=RD"],
-    #movie_player a.ytp-videowall-still[href*="&list=RD"],
     #movie_player a.ytp-videowall-still[data-mix-blocked="true"] {
       display: none !important;
       visibility: hidden !important;
