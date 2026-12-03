@@ -525,10 +525,54 @@ details[open] > .drawer-heading::after {
   font-weight: 500;
   text-align: end;
 }
+.pause-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  max-inline-size: 49%;
+}
 #pauseBlocking {
   inline-size: auto;
-  max-inline-size: 48%;
   color: var(--accent);
+}
+.pause-options {
+  position: relative;
+}
+.pause-options summary {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  min-block-size: 38px;
+  inline-size: 34px;
+  border: 1px solid var(--button-border);
+  border-radius: 8px;
+  background: var(--button-background);
+  color: var(--accent);
+  list-style: none;
+  cursor: pointer;
+}
+.pause-options summary::-webkit-details-marker {
+  display: none;
+}
+.pause-options summary::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.pause-options summary:hover {
+  background: var(--button-background-hover);
+}
+#pauseFor15Minutes {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 5px);
+  inset-inline-end: 0;
+  inline-size: max-content;
+  max-inline-size: 182px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 14%);
 }
 #pauseBlocking[data-paused] {
   border-color: var(--accent-border);

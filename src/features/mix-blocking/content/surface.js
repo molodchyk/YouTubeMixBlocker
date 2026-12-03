@@ -27,6 +27,10 @@ export function isInVideoPreview(element) {
   return Boolean(element.closest("ytd-video-preview, ytd-video-preview-loader"));
 }
 
+export function isInPlaybackQueue(element) {
+  return Boolean(element.closest("ytd-playlist-panel-renderer, .ytp-playlist-menu"));
+}
+
 export function getLinkSurface(link) {
   return findEndScreenSuggestion(link)
     ? "endScreen"

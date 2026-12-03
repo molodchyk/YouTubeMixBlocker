@@ -3,6 +3,9 @@
 
 import { isVisibleBox } from "../../../../platform/dom/elementState.js";
 
+const pendingGrids = new Map();
+let frameScheduled = false;
+
 function getItemsPerRow(gridContents) {
   const richItem = gridContents.querySelector("ytd-rich-item-renderer[items-per-row]");
   const itemValue = Number.parseInt(richItem?.getAttribute("items-per-row"), 10);
@@ -42,6 +45,7 @@ function clearOrder(gridContents) {
 }
 
 export function clearHomeGridOrder() {
+  pendingGrids.clear();
   clearOrder(document);
 }
 
@@ -59,11 +63,14 @@ function compactGridContents(gridContents) {
 
   const itemsPerRow = getItemsPerRow(gridContents);
   const maxCompactedItems = itemsPerRow * 3;
+  const maxInspectedChildren = Math.min(120, Math.max(24, itemsPerRow * 12));
   const topChildren = [];
+  let inspectedChildren = 0;
   let readyItemCount = 0;
   let hasUnavailableItems = false;
 
   for (const child of gridContents.children) {
+    if (inspectedChildren++ >= maxInspectedChildren) break;
     if (child.tagName.toLowerCase() === "ytd-rich-item-renderer") {
       if (!isReadyRichItem(child)) {
         hasUnavailableItems = true;
@@ -111,9 +118,7 @@ function compactGridContents(gridContents) {
   desiredOrders.forEach((order, child) => setOrder(child, order));
 }
 
-export function compactHomeGrids(rootOrRoots = document) {
-  if (window.location.pathname !== "/") return;
-
+function collectHomeGrids(rootOrRoots) {
   const roots = Array.isArray(rootOrRoots) ? rootOrRoots : [rootOrRoots];
   const grids = new Set();
   roots.forEach(root => {
@@ -127,14 +132,22 @@ export function compactHomeGrids(rootOrRoots = document) {
       .forEach(grid => grids.add(grid));
   });
 
-  grids.forEach(compactGridContents);
+  return grids;
 }
 
 export function maintainHomeGrids(rootOrRoots = document, isEnabled = () => true) {
   if (window.location.pathname !== "/" || !isEnabled()) return;
 
-  compactHomeGrids(rootOrRoots);
+  collectHomeGrids(rootOrRoots).forEach(grid => pendingGrids.set(grid, isEnabled));
+  if (!pendingGrids.size || frameScheduled) return;
+  frameScheduled = true;
   window.requestAnimationFrame(() => {
-    if (isEnabled()) compactHomeGrids(rootOrRoots);
+    frameScheduled = false;
+    const grids = [...pendingGrids];
+    pendingGrids.clear();
+    if (window.location.pathname !== "/") return;
+    for (const [grid, enabled] of grids) {
+      if (grid.isConnected !== false && enabled()) compactGridContents(grid);
+    }
   });
 }

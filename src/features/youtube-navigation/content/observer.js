@@ -163,6 +163,10 @@ export function watchNavigation(onNavigation, cleanHistoryUrl) {
 
   window.addEventListener("popstate", () => onNavigation("popstate"));
   window.addEventListener("hashchange", () => onNavigation("hashchange"));
+  window.navigation?.addEventListener(
+    "currententrychange",
+    () => onNavigation("browser-navigation")
+  );
   document.addEventListener(
     "yt-navigate-finish",
     () => onNavigation("yt-navigate-finish")

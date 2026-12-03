@@ -10,7 +10,7 @@ import {
 } from "../../features/blocking-settings/core/model.js";
 import {
   createPauseTimer,
-  getActivePauseDeadline
+  getActivePause
 } from "../../features/blocking-settings/core/pause.js";
 import { getMessage, getUiLanguage } from "../../platform/chrome/popup.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
@@ -39,7 +39,7 @@ let revision = 0;
 const schedulePauseEnd = createPauseTimer(renderPauseNotice);
 
 function renderPauseNotice() {
-  const pausedUntil = getActivePauseDeadline(latest?.pausedUntil);
+  const pausedUntil = getActivePause(latest?.pausedUntil);
   pauseNotice.hidden = !pausedUntil;
   schedulePauseEnd(pausedUntil);
 }

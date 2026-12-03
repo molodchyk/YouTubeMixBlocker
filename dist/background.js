@@ -1317,7 +1317,8 @@ var STRICT_BLOCKING_RULES = Object.freeze({
   search: true,
   watchSidebar: true,
   endScreen: true,
-  cleanMixLinks: true
+  cleanMixLinks: true,
+  hidePlaylistCards: false
 });
 var PAUSED_BLOCKING_RULES = Object.freeze(
   Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
@@ -1342,7 +1343,9 @@ function sameBlockingRules(first, second) {
 
 // src/features/blocking-settings/core/pause.js
 var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
-function getActivePauseDeadline(value, now = Date.now()) {
+var PAUSED_UNTIL_RESUMED = -1;
+function getActivePause(value, now = Date.now()) {
+  if (value === PAUSED_UNTIL_RESUMED) return value;
   return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
 }
 
@@ -1402,7 +1405,7 @@ async function readState() {
     preferences.frozenRules = normalizeBlockingRules(original?.frozenRules || preferences.rules);
   }
   if (!preferences.frozenRules && managed.lockBlockingSettings !== true) {
-    const deadline = getActivePauseDeadline(original?.pausedUntil);
+    const deadline = getActivePause(original?.pausedUntil);
     if (deadline) preferences.pausedUntil = deadline;
   }
   if (Boolean(original?.frozenRules) !== Boolean(preferences.frozenRules) || original?.pausedUntil !== preferences.pausedUntil) {
@@ -1445,14 +1448,17 @@ function updateBlockingSettings(patch) {
     };
   });
 }
-function setBlockingPaused(paused) {
+function setBlockingPaused(paused, untilResumed = false) {
   return queue.run(BLOCKING_PREFERENCES_KEY, async () => {
     const state = await readState();
     const settings = effectiveSettings(state);
     if (settings.lockSource) return { ok: false, blockingSettings: settings };
     if (Boolean(settings.pausedUntil) !== paused) {
-      if (paused) state.preferences.pausedUntil = Date.now() + BLOCKING_PAUSE_DURATION;
-      else delete state.preferences.pausedUntil;
+      if (paused) {
+        state.preferences.pausedUntil = untilResumed ? PAUSED_UNTIL_RESUMED : Date.now() + BLOCKING_PAUSE_DURATION;
+      } else {
+        delete state.preferences.pausedUntil;
+      }
       await savePreferences(state.preferences);
     }
     return { ok: true, blockingSettings: effectiveSettings(state) };
@@ -1768,8 +1774,8 @@ function handleBlockingSettingsMessage(message, sender) {
   if (message.type === "get-blocking-settings" && (isAllowedBlockingOptionsSender(sender) || isAllowedExtensionPageSender(sender))) {
     return getBlockingSettings().then((blockingSettings) => ({ ok: true, blockingSettings }));
   }
-  if (message.type === "set-blocking-paused" && isAllowedExtensionPageSender(sender) && typeof message.paused === "boolean") {
-    return setBlockingPaused(message.paused);
+  if (message.type === "set-blocking-paused" && isAllowedExtensionPageSender(sender) && typeof message.paused === "boolean" && (message.untilResumed === void 0 || typeof message.untilResumed === "boolean")) {
+    return setBlockingPaused(message.paused, message.untilResumed);
   }
   if (message.type === "update-blocking-settings" && isAllowedBlockingOptionsSender(sender) && isPlainObject(message.patch)) {
     return updateBlockingSettings(message.patch);

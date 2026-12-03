@@ -3,6 +3,7 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
+import { PLAYLIST_LINK_SELECTOR } from "../../core/mixUrl.js";
 import {
   markRendererBlocked,
   restoreRecycledBlockedRenderers
@@ -17,6 +18,9 @@ globalThis.getComputedStyle = element => ({
 function createLink(href, { visible = true } = {}) {
   return {
     href,
+    getAttribute(name) {
+      return name === "href" ? this.href : null;
+    },
     getBoundingClientRect() {
       return {
         height: visible ? 100 : 0,
@@ -79,7 +83,7 @@ function createRenderer(triggerLink, links = triggerLink ? [triggerLink] : []) {
     },
     querySelectorAll(selector) {
       if (selector.includes("data-mix-blocked")) return [];
-      if (selector === "a[href]") return links.filter(link => link.href);
+      if (selector === PLAYLIST_LINK_SELECTOR) return links.filter(link => link.href);
       return [];
     },
     removeAttribute(name) {

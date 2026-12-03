@@ -7,7 +7,11 @@ import {
   readBlockingRulePatch,
   sameBlockingRules
 } from "../core/model.js";
-import { BLOCKING_PAUSE_DURATION, getActivePauseDeadline } from "../core/pause.js";
+import {
+  BLOCKING_PAUSE_DURATION,
+  PAUSED_UNTIL_RESUMED,
+  getActivePause
+} from "../core/pause.js";
 import {
   getForceInstalledState,
   getManagedBlockingPolicy
@@ -36,7 +40,7 @@ async function readState() {
     preferences.frozenRules = normalizeBlockingRules(original?.frozenRules || preferences.rules);
   }
   if (!preferences.frozenRules && managed.lockBlockingSettings !== true) {
-    const deadline = getActivePauseDeadline(original?.pausedUntil);
+    const deadline = getActivePause(original?.pausedUntil);
     if (deadline) preferences.pausedUntil = deadline;
   }
   if (
@@ -93,14 +97,19 @@ export function updateBlockingSettings(patch) {
   });
 }
 
-export function setBlockingPaused(paused) {
+export function setBlockingPaused(paused, untilResumed = false) {
   return queue.run(BLOCKING_PREFERENCES_KEY, async () => {
     const state = await readState();
     const settings = effectiveSettings(state);
     if (settings.lockSource) return { ok: false, blockingSettings: settings };
     if (Boolean(settings.pausedUntil) !== paused) {
-      if (paused) state.preferences.pausedUntil = Date.now() + BLOCKING_PAUSE_DURATION;
-      else delete state.preferences.pausedUntil;
+      if (paused) {
+        state.preferences.pausedUntil = untilResumed
+          ? PAUSED_UNTIL_RESUMED
+          : Date.now() + BLOCKING_PAUSE_DURATION;
+      } else {
+        delete state.preferences.pausedUntil;
+      }
       await savePreferences(state.preferences);
     }
     return { ok: true, blockingSettings: effectiveSettings(state) };

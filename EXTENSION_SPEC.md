@@ -21,10 +21,11 @@ This document records Chrome behavior that should stay stable across releases, e
 
 ## Blocking Settings
 
-- Strict defaults enable all card surfaces and Mix link cleanup. The options page can change each rule independently.
+- Strict defaults enable all Mix card surfaces and Mix link cleanup. The options page can change each rule independently and enable ordinary playlist card hiding.
 - **Clean links only** turns off all four card rules and leaves Mix link cleanup active. The popup shows **Links only** for that rule set.
 - Turning off a card surface restores extension-hidden renderers in open YouTube tabs. Link changes apply to subsequent navigation.
-- A pause suspends all blocking rules for 15 minutes. Open tabs restore hidden cards, and subsequent navigation keeps Mix links intact until the pause expires or the user resumes blocking.
+- The popup’s main **Pause** control suspends blocking until the user resumes it. The adjacent menu offers a 15-minute pause. Open tabs restore hidden cards, and subsequent navigation keeps Mix links intact during the pause.
+- **Hide playlist cards too** covers identified ordinary playlist recommendations on enabled Home, search and watch sidebar surfaces. The playlist option defaults to off.
 - A prepared or administrator lock cancels any active pause. While the lock is active, the background rejects pause requests.
 - Extension settings writes enforce the effective install and policy state. See [managed installation](docs/managed-installation.md) for how a prepared or policy-provided lock is applied.
 
@@ -37,13 +38,13 @@ This document records Chrome behavior that should stay stable across releases, e
 
 ## Mix Detection
 
-- A Mix URL is currently detected by a `list=RD...` query parameter.
+- A Mix recommendation link carries its own `list=RD...` query parameter on a YouTube watch or playlist destination.
 - A renderer with an RD link is block-eligible when the URL is a visible primary,
   title, or thumbnail action, when the target is a known end-screen RD anchor,
   or when the renderer has an explicit Mix marker such as a radio renderer,
   `content-id-RD`, `data-is-mix`, `list-type=mix`, or an exact system Mix label or overlay.
-- A single-video thumbnail, a standard video duration overlay, or a visible
-  standalone title link to the same video establishes a standalone card when
+- A single-video thumbnail, a standard video duration overlay, or another
+  visible standalone title or thumbnail action for the same video establishes a standalone card when
   its renderer has no Mix or collection evidence. The card stays visible and
   its radio parameters can be cleaned during navigation.
 - YouTube's inline video preview and its loader are outside the recommendation surfaces.
@@ -52,6 +53,10 @@ This document records Chrome behavior that should stay stable across releases, e
   the reason, link role, visibility, target, and compact card evidence.
 - Blocking targets known renderer-level cards and end-screen anchors. A link
   outside a known card is recorded as bounded diagnostic evidence.
+- A semantic list item or article can be hidden when it carries its own explicit Mix marker and its playable links identify one Mix. Containers with competing playback destinations remain visible.
+- The browser's navigation event triggers link cleanup even when YouTube changes the page URL without emitting a YouTube navigation event. Site events also trigger checks during renderer changes.
+- Link cleanup requires a watch URL with a selected video. It removes the Mix playlist and its index while preserving the timestamp.
+- Automatic scans select plausible playlist links. Home layout work is coalesced per animation frame and bounded to the early feed.
 - Keep hidden renderers attached so changes to the blocking rules can restore them.
 - Every handled card produces an explicit decision/action record before the page is modified.
 - A record includes the trigger link, target-resolution strategy, action, surface, Mix/video identifiers, visible card metadata, selected element identity and visibility data, and bounded DOM structure.

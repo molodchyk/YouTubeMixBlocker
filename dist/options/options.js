@@ -8,7 +8,8 @@ var STRICT_BLOCKING_RULES = Object.freeze({
   search: true,
   watchSidebar: true,
   endScreen: true,
-  cleanMixLinks: true
+  cleanMixLinks: true,
+  hidePlaylistCards: false
 });
 var PAUSED_BLOCKING_RULES = Object.freeze(
   Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
@@ -39,7 +40,9 @@ function blockingSettingsChanged(changes, area) {
 
 // src/features/blocking-settings/core/pause.js
 var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
-function getActivePauseDeadline(value, now = Date.now()) {
+var PAUSED_UNTIL_RESUMED = -1;
+function getActivePause(value, now = Date.now()) {
+  if (value === PAUSED_UNTIL_RESUMED) return value;
   return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
 }
 function createPauseTimer(onEnd) {
@@ -47,8 +50,8 @@ function createPauseTimer(onEnd) {
   return (deadline) => {
     clearTimeout(timer);
     const now = Date.now();
-    const activeDeadline = getActivePauseDeadline(deadline, now);
-    if (activeDeadline) timer = setTimeout(onEnd, activeDeadline - now);
+    const activeDeadline = getActivePause(deadline, now);
+    if (activeDeadline > 0) timer = setTimeout(onEnd, activeDeadline - now);
   };
 }
 
@@ -150,7 +153,7 @@ var latest;
 var revision = 0;
 var schedulePauseEnd = createPauseTimer(renderPauseNotice);
 function renderPauseNotice() {
-  const pausedUntil = getActivePauseDeadline(latest?.pausedUntil);
+  const pausedUntil = getActivePause(latest?.pausedUntil);
   pauseNotice.hidden = !pausedUntil;
   schedulePauseEnd(pausedUntil);
 }

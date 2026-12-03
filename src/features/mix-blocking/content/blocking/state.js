@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
-import { getMixKey, isMixUrl } from "../../core/mixUrl.js";
+import {
+  getMixKey,
+  getWatchOrPlaylistListId,
+  PLAYLIST_LINK_SELECTOR
+} from "../../core/mixUrl.js";
 import { getBlockEligibility } from "./eligibility.js";
+import { isPlaylistCardAction } from "./playlist.js";
 
 const BLOCKED_SELECTOR = "[data-mix-blocked=\"true\"]";
 const originalStates = new WeakMap();
@@ -25,8 +30,8 @@ function getStyleState(element, name) {
 
 function getLinks(element) {
   return [
-    ...(element?.matches?.("a[href]") ? [element] : []),
-    ...Array.from(element?.querySelectorAll?.("a[href]") || [])
+    ...(element?.matches?.(PLAYLIST_LINK_SELECTOR) ? [element] : []),
+    ...Array.from(element?.querySelectorAll?.(PLAYLIST_LINK_SELECTOR) || [])
   ];
 }
 
@@ -85,13 +90,15 @@ export function markRendererBlocked(element, {
   action,
   mixKey,
   surface,
-  triggerLink
+  triggerLink,
+  kind = "mix"
 }) {
   rememberOriginalState(element, triggerLink);
   const state = originalStates.get(element);
 
   state.surface = surface;
   state.triggerLink = triggerLink;
+  state.kind = kind;
   element.setAttribute("data-mix-blocked", "true");
   element.setAttribute("data-ymb-block-action", action);
   element.setAttribute("data-ymb-mix-key", String(mixKey || "").slice(0, 300));
@@ -107,15 +114,19 @@ function shouldRestoreSoftRenderer(element, baseUrl) {
   }
 
   const blockedMixKey = getBlockedRendererMixKey(element);
-  const eligibleMixKeys = withSoftBlockTemporarilyDisabled(
+  const playlist = originalStates.get(element)?.kind === "playlist";
+  const matchingLinks = getLinks(element).filter(link => {
+    const listId = getWatchOrPlaylistListId(link.getAttribute("href"), baseUrl);
+    return listId && listId.startsWith("RD") !== playlist &&
+      getMixKey(link.href, baseUrl) === blockedMixKey;
+  });
+  if (matchingLinks.length === 0) return true;
+  return !withSoftBlockTemporarilyDisabled(
     element,
-    () => getLinks(element)
-      .filter(link => isMixUrl(link.href, baseUrl))
-      .filter(link => getBlockEligibility(link, element).eligible)
-      .map(link => getMixKey(link.href, baseUrl))
+    () => matchingLinks.some(link => playlist
+      ? isPlaylistCardAction(link, element)
+      : getBlockEligibility(link, element).eligible)
   );
-
-  return !eligibleMixKeys.includes(blockedMixKey);
 }
 
 function shouldRestoreEndScreenSuggestion(element, baseUrl) {
@@ -124,7 +135,7 @@ function shouldRestoreEndScreenSuggestion(element, baseUrl) {
   }
 
   const href = element.getAttribute("href");
-  return Boolean(href) && !isMixUrl(href, baseUrl);
+  return Boolean(href) && !getWatchOrPlaylistListId(href, baseUrl).startsWith("RD");
 }
 
 function restoreAttributeIfUnchanged(element, name, appliedValue, original) {
@@ -229,9 +240,10 @@ export function restoreRecycledBlockedRenderers(
 
   let restored = 0;
   blocked.forEach(element => {
-    const surface = originalStates.get(element)?.surface;
+    const state = originalStates.get(element);
     if (
-      rules?.[surface] !== false &&
+      rules?.[state?.surface] !== false &&
+      (state?.kind !== "playlist" || rules?.hidePlaylistCards) &&
       !shouldRestoreSoftRenderer(element, baseUrl) &&
       !shouldRestoreEndScreenSuggestion(element, baseUrl)
     ) {

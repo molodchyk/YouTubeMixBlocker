@@ -65,7 +65,8 @@ var STRICT_BLOCKING_RULES = Object.freeze({
   search: true,
   watchSidebar: true,
   endScreen: true,
-  cleanMixLinks: true
+  cleanMixLinks: true,
+  hidePlaylistCards: false
 });
 var PAUSED_BLOCKING_RULES = Object.freeze(
   Object.fromEntries(Object.keys(STRICT_BLOCKING_RULES).map((key) => [key, false]))
@@ -83,7 +84,9 @@ function blockingSettingsChanged(changes, area) {
 
 // src/features/blocking-settings/core/pause.js
 var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
-function getActivePauseDeadline(value, now = Date.now()) {
+var PAUSED_UNTIL_RESUMED = -1;
+function getActivePause(value, now = Date.now()) {
+  if (value === PAUSED_UNTIL_RESUMED) return value;
   return Number.isSafeInteger(value) && value > now && value <= now + BLOCKING_PAUSE_DURATION ? value : 0;
 }
 function createPauseTimer(onEnd) {
@@ -91,8 +94,8 @@ function createPauseTimer(onEnd) {
   return (deadline) => {
     clearTimeout(timer);
     const now = Date.now();
-    const activeDeadline = getActivePauseDeadline(deadline, now);
-    if (activeDeadline) timer = setTimeout(onEnd, activeDeadline - now);
+    const activeDeadline = getActivePause(deadline, now);
+    if (activeDeadline > 0) timer = setTimeout(onEnd, activeDeadline - now);
   };
 }
 
@@ -101,6 +104,9 @@ function connectBlockingSettingsShortcut({
   button,
   mode,
   pauseButton,
+  pauseControls,
+  pauseOptions,
+  timedButton,
   pauseError,
   onPauseChanged
 }) {
@@ -115,12 +121,15 @@ function connectBlockingSettingsShortcut({
     return "blockingModeCustom";
   }
   function render2() {
-    const pausedUntil2 = getActivePauseDeadline(latest?.pausedUntil);
+    const pausedUntil2 = getActivePause(latest?.pausedUntil);
     schedulePauseEnd(pausedUntil2);
-    pauseButton.classList.toggle("hidden", Boolean(latest?.lockSource));
+    pauseControls.classList.toggle("hidden", Boolean(latest?.lockSource));
+    pauseOptions.classList.toggle("hidden", Boolean(pausedUntil2) || !latest);
     pauseButton.toggleAttribute("data-paused", Boolean(pausedUntil2));
     pauseButton.disabled = pending || !latest;
-    pauseButton.textContent = getMessage(pausedUntil2 ? "blockingResume" : "blockingPause");
+    timedButton.disabled = pauseButton.disabled;
+    pauseButton.textContent = getMessage(pausedUntil2 ? "blockingResume" : "blockingPauseManual");
+    pauseButton.setAttribute("aria-label", getMessage(pausedUntil2 ? "blockingResume" : "blockingPauseManualLabel"));
     if (latest) mode.textContent = getMessage(getModeLabel(latest));
     onPauseChanged(pausedUntil2);
   }
@@ -133,17 +142,25 @@ function connectBlockingSettingsShortcut({
   }
   button.addEventListener("click", () => chrome.runtime.openOptionsPage().catch(() => {
   }));
-  pauseButton.addEventListener("click", async () => {
+  async function changePause(paused, untilResumed) {
     const request = ++revision;
-    const paused = !getActivePauseDeadline(latest?.pausedUntil);
     pending = true;
     pauseError.hidden = true;
     render2();
-    const response = await sendPopupMessage({ type: "set-blocking-paused", paused }).catch(() => null);
+    const response = await sendPopupMessage({ type: "set-blocking-paused", paused, untilResumed }).catch(() => null);
     pending = false;
     if (request === revision && response?.blockingSettings) latest = response.blockingSettings;
     pauseError.hidden = Boolean(response?.ok || response?.blockingSettings?.lockSource);
     render2();
+  }
+  pauseButton.addEventListener("click", () => {
+    const paused = !getActivePause(latest?.pausedUntil);
+    pauseOptions.open = false;
+    changePause(paused, paused);
+  });
+  timedButton.addEventListener("click", () => {
+    pauseOptions.open = false;
+    changePause(true, false);
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (blockingSettingsChanged(changes, area)) refreshSettings();
@@ -605,7 +622,9 @@ function renderPopupStatus(elements2, { active, pausedUntil: pausedUntil2, stats
     elements2.pageBlockedLabel.textContent = countLabel;
   }
   let status;
-  if (paused) {
+  if (pausedUntil2 === PAUSED_UNTIL_RESUMED) {
+    status = getMessage2("blockingPausedUntilResumed");
+  } else if (paused) {
     const time = new Intl.DateTimeFormat(document.documentElement.lang || void 0, {
       hour: "numeric",
       minute: "2-digit"
@@ -718,6 +737,9 @@ connectBlockingSettingsShortcut({
   button: document.getElementById("openBlockingSettings"),
   mode: document.getElementById("blockingMode"),
   pauseButton: document.getElementById("pauseBlocking"),
+  pauseControls: document.getElementById("pauseControls"),
+  pauseOptions: document.getElementById("pauseOptions"),
+  timedButton: document.getElementById("pauseFor15Minutes"),
   pauseError: document.getElementById("pauseError"),
   onPauseChanged: (deadline) => {
     pausedUntil = deadline;

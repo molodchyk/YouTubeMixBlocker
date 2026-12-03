@@ -3,7 +3,7 @@
 ## Prepare a lock in the current profile
 
 1. Open **Blocking settings** from the extension popup.
-2. Choose which Mix cards to hide and whether to clean Mix links. **Restore Strict defaults** enables all five rules.
+2. Choose where to hide Mix cards, whether to hide ordinary playlist cards and whether to clean Mix links. **Strict** restores the default Mix rules.
 3. Turn on **Lock blocking settings when force-installed**. You can adjust the rules during preparation.
 4. Have the administrator force-install the same extension ID in that profile. The extension saves the latest rules on its first read in that install state. Check for **Locked** in the popup and refresh any YouTube tabs that were open when Chrome changed the installation.
 
@@ -21,7 +21,8 @@ Choose **Export blocking policy** to download the active rules. An administrator
     "search": false,
     "watchSidebar": true,
     "endScreen": true,
-    "cleanMixLinks": true
+    "cleanMixLinks": true,
+    "hidePlaylistCards": false
   }
 }
 ```

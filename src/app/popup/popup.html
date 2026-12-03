@@ -62,7 +62,13 @@
           <span data-i18n="blockingSettingsTitle">Blocking settings</span>
           <span id="blockingMode"></span>
         </button>
-        <button id="pauseBlocking" type="button" disabled data-i18n="blockingPause">Pause 15 min</button>
+        <div id="pauseControls" class="pause-controls">
+          <button id="pauseBlocking" type="button" disabled data-i18n="blockingPauseManual">Pause</button>
+          <details id="pauseOptions" class="pause-options hidden">
+            <summary data-i18n-aria-label="blockingPauseOptionsLabel"></summary>
+            <button id="pauseFor15Minutes" type="button" disabled data-i18n="blockingPause">Pause 15 min</button>
+          </details>
+        </div>
       </div>
       <p id="pauseError" class="pause-error" role="status" hidden data-i18n="blockingSaveError">Couldn't save the change. Try again.</p>
 

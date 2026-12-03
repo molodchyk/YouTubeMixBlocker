@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Keeps standalone videos, current playback queues and unrelated destinations visible when a nearby link carries a Mix parameter. Recognizes genuine Mixes in more playlist and single-card layouts.
+- Uses the browser’s own navigation event to clean Mix links during same-page navigation.
+- Checks playlist link candidates and coalesces Home grid compaction into one layout pass per frame.
+- Adds a one-click pause until resumed, with a timed pause available from the same control.
+- Adds an opt-in switch to hide ordinary playlist recommendation cards on selected surfaces.
 - Adds Show, Blur, and Hide for browsing images, including video thumbnails, inline previews, and Playables artwork.
 - Adds a Clean links only preset and an optional setting to keep YouTube Autoplay off for standalone videos.
 - Adds a 15-minute pause with early resume. Hidden Mix cards return in open tabs during the pause. A settings lock cancels the pause and prevents a new one.

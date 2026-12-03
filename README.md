@@ -19,7 +19,8 @@ A small Chrome extension that removes YouTube Mix recommendations from YouTube p
 - Removes empty home-grid spaces left behind after Mix cards are blocked.
 - Cleans Mix watch URLs by removing Mix playlist parameters.
 - Offers individual blocking controls and an optional [force-install settings lock](docs/managed-installation.md) in **Blocking settings** in development builds.
-- Lets users pause blocking for 15 minutes from the popup when their settings are unlocked.
+- Lets users pause blocking until they resume it, with a 15-minute option in the popup.
+- Offers an opt-in setting to hide ordinary playlist recommendation cards in selected areas.
 - Opens an individual video without its Mix from **Hidden on this page** when the card identifies a video.
 - Offers **Clean links only** to keep Mix cards visible and open selected videos as standalone links.
 - Offers **Browsing images** settings to blur or hide thumbnails, browsing previews and Playables artwork.

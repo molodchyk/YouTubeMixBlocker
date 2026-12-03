@@ -2,6 +2,34 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import { findEndScreenSuggestion } from "./surface.js";
+import { getCardLinkKind, getPrimaryCardLink } from "./evidence.js";
+import { getMixUrlDetails, getWatchOrPlaylistListId } from "../core/mixUrl.js";
+
+export const PLAYLIST_RENDERER_SELECTOR =
+  "ytd-playlist-renderer, ytd-grid-playlist-renderer, ytd-compact-playlist-renderer";
+const SEMANTIC_CARD_SELECTOR = "article, [role='listitem']";
+
+function findSemanticMixCard(link) {
+  const card = link.closest(SEMANTIC_CARD_SELECTOR);
+  if (!card || card.querySelector(SEMANTIC_CARD_SELECTOR)) return null;
+  if (!card.matches("[data-is-mix='true'], [list-type='mix' i]")) return null;
+  if (getCardLinkKind(link, getPrimaryCardLink(card)) === "secondary") return null;
+
+  const url = window.location.href;
+  const listId = getWatchOrPlaylistListId(link.getAttribute("href"), url);
+  if (!listId.startsWith("RD")) return null;
+  const actions = card.querySelectorAll("a[href]");
+  if (actions.length > 12) return null;
+  const videoIds = new Set();
+  for (const action of actions) {
+    const details = getMixUrlDetails(action.href, url);
+    if (!details.videoId && !details.listId) continue;
+    if (getWatchOrPlaylistListId(action.getAttribute("href"), url) !== listId) return null;
+    if (details.videoId) videoIds.add(details.videoId);
+    if (videoIds.size > 1) return null;
+  }
+  return card;
+}
 
 function findHeuristicContainer(link) {
   let element = link;
@@ -30,7 +58,7 @@ export function findRendererContainer(element) {
     "ytd-compact-radio-renderer, " +
     "ytd-video-renderer, " +
     "ytd-compact-video-renderer, " +
-    "ytd-grid-video-renderer"
+    "ytd-grid-video-renderer, " + PLAYLIST_RENDERER_SELECTOR
   );
 }
 
@@ -49,12 +77,13 @@ function getAction(surface) {
 }
 
 export function resolveRemovalTarget(link, surface) {
-  const renderer = findRendererContainer(link);
+  const knownRenderer = findRendererContainer(link);
+  const renderer = knownRenderer || findSemanticMixCard(link);
   if (!renderer) return null;
 
   return {
     element: renderer,
-    resolution: getResolution(renderer),
+    resolution: knownRenderer ? getResolution(renderer) : "semantic-mix-card",
     action: getAction(surface)
   };
 }

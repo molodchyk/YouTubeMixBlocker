@@ -303,5 +303,23 @@
   },
   "browsingImagesHint": {
     "message": "Covers video thumbnails, browsing previews and Playables artwork."
+  },
+  "blockingPauseManual": {
+    "message": "Pause"
+  },
+  "blockingPauseManualLabel": {
+    "message": "Pause blocking until you resume"
+  },
+  "blockingPauseOptionsLabel": {
+    "message": "More pause options"
+  },
+  "blockingPausedUntilResumed": {
+    "message": "Blocking paused until you resume"
+  },
+  "blockingPlaylistCards": {
+    "message": "Hide playlist cards too"
+  },
+  "blockingPlaylistCardsHint": {
+    "message": "Uses the Home, search and sidebar choices above."
   }
 }

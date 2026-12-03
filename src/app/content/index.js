@@ -9,10 +9,7 @@ import {
   normalizeBlockingRules,
   sameBlockingRules
 } from "../../features/blocking-settings/core/model.js";
-import {
-  createPauseTimer,
-  getActivePauseDeadline
-} from "../../features/blocking-settings/core/pause.js";
+import { createPauseTimer, getActivePause } from "../../features/blocking-settings/core/pause.js";
 import { startDiagnosticPageSession } from "../../features/diagnostics/content/index.js";
 import {
   isRelevantMixScanRoot,
@@ -20,6 +17,7 @@ import {
   resetBlockedMixKeys,
   scanForMixes,
   clearHomeGridOrder,
+  maintainHomeGrids,
   setEndScreenBlockingStyleEnabled
 } from "../../features/mix-blocking/content/index.js";
 import {
@@ -42,7 +40,7 @@ let rulesRequest = 0;
 const navigationScanGate = createNavigationScanGate();
 const syncAutoplay = connectAutoplayControl();
 const getRules = () => (
-  pausedUntil && getActivePauseDeadline(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules
+  pausedUntil && getActivePause(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules
 );
 const schedulePauseEnd = createPauseTimer(applyBlockingRules);
 
@@ -111,11 +109,12 @@ function start() {
   registerContentRuntimeMessages({
     onReset: () => onNavigation("counter-reset", true)
   });
+  window.addEventListener("resize", () => maintainHomeGrids(document, () => getRules().recommendations));
   onNavigation("initial-load");
 }
 
 function applyBlockingRules() {
-  pausedUntil = getActivePauseDeadline(pausedUntil);
+  pausedUntil = getActivePause(pausedUntil);
   schedulePauseEnd(pausedUntil);
   const previous = appliedRules;
   const rules = getRules();

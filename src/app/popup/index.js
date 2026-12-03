@@ -12,9 +12,7 @@ import {
 import { localizeDocument } from "../../platform/dom/localization.js";
 import { connectBlockingSettingsShortcut } from "../../features/blocking-settings/popup/shortcut.js";
 import { renderDiagnosticsPanel } from "../../features/diagnostics/popup/index.js";
-import {
-  renderStatsPanel
-} from "../../features/stats/popup/index.js";
+import { renderStatsPanel } from "../../features/stats/popup/index.js";
 import { getPopupElements } from "./elements.js";
 import { createDiagnosticActions } from "./diagnosticActions.js";
 import { applyTheme, formatNumber, renderPopupStatus } from "./view.js";
@@ -131,6 +129,9 @@ connectBlockingSettingsShortcut({
   button: document.getElementById("openBlockingSettings"),
   mode: document.getElementById("blockingMode"),
   pauseButton: document.getElementById("pauseBlocking"),
+  pauseControls: document.getElementById("pauseControls"),
+  pauseOptions: document.getElementById("pauseOptions"),
+  timedButton: document.getElementById("pauseFor15Minutes"),
   pauseError: document.getElementById("pauseError"),
   onPauseChanged: deadline => {
     pausedUntil = deadline;
