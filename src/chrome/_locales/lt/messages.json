@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "„Mix“ pašalintas iš vaizdo įrašo nuorodos",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopijuoti puslapio žurnalą",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Siųsti atsiliepimą el. paštu",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Atsiliepimas apie „$PRODUCT$“",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Kas nutiko?\r\n\r\nJei norite pridėti puslapio žurnalą, pirmiausia jį peržiūrėkite ir įklijuokite čia.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Šiame puslapyje dar nepaslėpta nė viena „Mix“ kortelė.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "vieta",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Suvestinė",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Suskirstymas",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Nustatymai",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Šios kortelės nereikėjo paslėpti",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Matomas „Mix“ liko nepaslėptas",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Renkami matomi duomenys…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Informacija apie galimą „Mix“ įrašyta į puslapio žurnalą.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Matomos kortelės duomenys įrašyti į puslapio žurnalą.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Nepavyko užfiksuoti matomos kortelės. Slinkite, kol pamatysite „Mix“, ir bandykite dar kartą.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Nepavyko patikrinti puslapio. Įkelkite „YouTube“ iš naujo ir bandykite dar kartą.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Nepavyko užfiksuoti duomenų. Bandykite dar kartą.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "„YouTube“ puslapis pasikeitė. Slinkite iki „Mix“ ir bandykite dar kartą.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Pažymėta ataskaitai",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Nukopijuota",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Nepavyko nukopijuoti",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Blokavimo nustatymai"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Slėpti „Mix“ korteles"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Pagrindinis puslapis ir kitos rekomendacijos"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Atidaryti pasirinktus vaizdo įrašus be „Mix“"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Taikoma ir tiesiogiai atidarytoms „Mix“ nuorodoms."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Atkurti griežto režimo numatytuosius nustatymus"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Valdomas diegimas"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Užrakinti blokavimo nustatymus priverstinai įdiegus"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Nustatymai užrakinami, kai administratorius priverstinai įdiegia plėtinį šiame naršyklės profilyje."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Paruošta užrakinti. Paskutiniai išsaugoti pasirinkimai bus užrakinti priverstinai įdiegus plėtinį šiame profilyje."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Blokavimo nustatymai užrakinti. Naršyklės administratorius gali juos pakeisti taikydamas politiką."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Plėtinys įdiegtas priverstinai. Naršyklės administratorius gali užrakinti šiuos nustatymus taikydamas politiką."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Eksportuoti blokavimo politiką"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Atsisiųskite aktyvias taisykles, kad administratorius galėtų pritaikyti jas kaip užrakintą konfigūraciją kitame profilyje ar įrenginyje."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Nepavyko įkelti blokavimo nustatymų. Atidarykite šį puslapį iš naujo."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Nepavyko išsaugoti pakeitimo. Bandykite dar kartą."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Griežtas"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Pasirinktinis"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Užrakintas"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Pristabdyti 15 min."
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Tęsti dabar"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Blokavimas pristabdytas iki $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Blokavimas pristabdytas. Pakeitimai įsigalios jį atnaujinus."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Atidaryti vaizdo įrašą"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Anksčiau paslėptos „Mix“ kortelės"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Blokavimo režimai"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Tik valyti nuorodas"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Tik nuorodos"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Atkūrimas"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Laikyti išjungtą automatinį atkūrimą „YouTube“"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Naudojamas „YouTube“ jungiklis prie atskirų vaizdo įrašų. Išjungę šią parinktį galite vėl įjungti automatinį atkūrimą „YouTube“."
   },
   "browsingImagesHeading": {
     "message": "Vaizdai naršant"
@@ -309,21 +318,21 @@
     "message": "Taikoma vaizdo įrašų miniatiūroms, naršymo peržiūroms ir „YouTube“ žaidimų vaizdams."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Pristabdyti"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Pristabdyti blokavimą, kol patys jį atnaujinsite"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Daugiau pristabdymo parinkčių"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Blokavimas pristabdytas, kol patys jį atnaujinsite"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Slėpti ir grojaraščių korteles"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Taikomi anksčiau pasirinkti pagrindinio puslapio, paieškos ir šoninės juostos nustatymai."
   }
 }

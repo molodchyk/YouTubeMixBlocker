@@ -111,6 +111,15 @@
     "message": "Feedback mailen",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Feedback over $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "Wat is er gebeurd?\r\n\r\nAls je het paginalogboek wilt meesturen, controleer het dan eerst en plak het hier.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

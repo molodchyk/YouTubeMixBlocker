@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "S’ha eliminat el Mix de l’enllaç del vídeo",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Copia el registre de la pàgina",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Envia comentaris per correu",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Comentaris sobre $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Què ha passat?\r\n\r\nSi vols incloure el registre de la pàgina, revisa’l i enganxa’l aquí.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Encara no s’ha amagat cap targeta Mix en aquesta pàgina.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "posició",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Resum",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Desglossament",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Configuració",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Això no s’hauria d’haver amagat",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Ha quedat visible un Mix",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "S’està recollint informació visible…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "S’ha recollit informació d’un possible Mix per al registre de la pàgina.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "S’ha recollit el context de la targeta visible per al registre de la pàgina.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "No s’ha pogut recollir cap targeta visible. Desplaça la pàgina fins al Mix i torna-ho a provar.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "No s’ha pogut examinar la pàgina. Actualitza YouTube i torna-ho a provar.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "No s’ha pogut recollir la informació. Torna-ho a provar.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "La pàgina de YouTube ha canviat. Mostra el Mix a la pantalla i torna-ho a provar.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Marcat per a l’informe",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Copiat",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "No s’ha pogut copiar",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Configuració del bloqueig"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Amaga les targetes Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Inici i altres recomanacions"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Obre els vídeos seleccionats sense el Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "També s’aplica als enllaços de Mix que obres directament."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Restaura la configuració estricta"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Instal·lació gestionada"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Bloca la configuració del bloqueig en una instal·lació forçada"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "El blocatge s’activa quan un administrador força la instal·lació de l’extensió en aquest perfil del navegador."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "S’han desat les preferències. Quedaran blocades quan es forci la instal·lació de l’extensió en aquest perfil."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "La configuració del bloqueig està blocada. L’administrador del navegador la pot canviar mitjançant una política."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "La instal·lació de l’extensió és forçada. L’administrador del navegador pot blocar la configuració mitjançant una política."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Exporta la política de bloqueig"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Baixa les regles actives perquè un administrador les apliqui com a configuració blocada en un altre perfil o dispositiu."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "No s’ha pogut carregar la configuració del bloqueig. Torna a obrir aquesta pàgina."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "No s’ha pogut desar el canvi. Torna-ho a provar."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Estricte"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Personalitzat"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Blocat"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Pausa de 15 min"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Reprèn ara"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Bloqueig en pausa fins a les $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "El bloqueig està en pausa. Els canvis s’aplicaran quan es reprengui."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Obre el vídeo"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Targetes Mix amagades anteriorment"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Modes de bloqueig"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Només neteja els enllaços"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Només enllaços"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Reproducció"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Mantén desactivada la reproducció automàtica de YouTube"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Utilitza el control de YouTube als vídeos independents. Quan desactivis aquesta opció, podràs tornar a activar la reproducció automàtica a YouTube."
   },
   "browsingImagesHeading": {
     "message": "Imatges durant la navegació"
@@ -309,21 +318,21 @@
     "message": "S’aplica a les miniatures dels vídeos, les previsualitzacions i les imatges dels jocs de YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Posa en pausa"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Posa el bloqueig en pausa fins que el reprenguis"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Més opcions de pausa"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "El bloqueig està en pausa fins que el reprenguis"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Amaga també les targetes de llistes de reproducció"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Aplica les opcions d’Inici, la cerca i la barra lateral indicades més amunt."
   }
 }

@@ -111,6 +111,15 @@
     "message": "이메일로 의견 보내기",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$에 대한 의견",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "어떤 일이 있었나요?\r\n\r\n페이지 로그를 보내려면 먼저 내용을 확인한 뒤 여기에 붙여넣으세요.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

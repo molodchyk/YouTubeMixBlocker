@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopiuj dziennik strony",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
     "message": "Wyślij opinię e-mailem",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Opinia o rozszerzeniu $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "Co się stało?\r\n\r\nJeśli chcesz dołączyć dziennik strony, sprawdź jego treść i wklej go tutaj.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Na tej stronie nie ukryto jeszcze żadnych kart Mix.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "pozycja",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Podsumowanie",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Szczegóły",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Ustawienia",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Tego elementu nie należało ukrywać",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Pominięto widoczny Mix",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Zbieranie widocznych informacji…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Zebrano informacje o prawdopodobnym Mixie do dziennika strony.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Zapisano kontekst widocznej karty w dzienniku strony.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Nie zarejestrowano widocznej karty. Przewiń do Mixu i spróbuj ponownie.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Nie udało się sprawdzić strony. Odśwież YouTube i spróbuj ponownie.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Nie udało się zebrać informacji. Spróbuj ponownie.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Strona YouTube się zmieniła. Przewiń do Mixu i spróbuj ponownie.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Oznaczono do zgłoszenia",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Skopiowano",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Nie udało się skopiować",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Ustawienia blokowania"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Ukrywaj karty Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Strona główna i inne rekomendacje"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Otwieraj wybrane filmy bez Mixu"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Dotyczy to także otwieranych bezpośrednio linków do Mixów."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Przywróć ustawienia trybu ścisłego"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Instalacja zarządzana"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Zablokuj zmianę ustawień przy wymuszonej instalacji"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Ustawienia zostaną zablokowane, gdy administrator wymusi instalację rozszerzenia w tym profilu przeglądarki."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Ustawienia są gotowe do zablokowania. Ostatnie zapisane opcje zostaną zablokowane przy wymuszonej instalacji w tym profilu."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Ustawienia blokowania są zablokowane. Administrator przeglądarki może zmienić je za pomocą zasad."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Instalacja rozszerzenia jest wymuszona. Administrator przeglądarki może zablokować te ustawienia za pomocą zasad."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Eksportuj zasady blokowania"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Pobierz aktywne reguły, by administrator mógł zastosować je jako zablokowane ustawienia w innym profilu lub na innym urządzeniu."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Nie udało się wczytać ustawień blokowania. Otwórz tę stronę ponownie."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Nie udało się zapisać zmiany. Spróbuj ponownie."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Ścisły"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Niestandardowy"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Zablokowany"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Wstrzymaj na 15 min"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Wznów teraz"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Blokowanie wstrzymane do $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Blokowanie jest wstrzymane. Zmiany zaczną obowiązywać po wznowieniu."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Otwórz film"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Wcześniej ukryte karty Mix"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Tryby blokowania"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Tylko oczyszczaj linki"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Tylko linki"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Odtwarzanie"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Pozostaw autoodtwarzanie YouTube wyłączone"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Korzysta z przełącznika YouTube przy pojedynczych filmach. Po wyłączeniu tej opcji możesz ponownie włączyć autoodtwarzanie na YouTube."
   },
   "browsingImagesHeading": {
     "message": "Obrazy podczas przeglądania"
@@ -309,21 +318,21 @@
     "message": "Obejmuje miniatury filmów, podglądy podczas przeglądania i obrazy gier w YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Wstrzymaj"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Wstrzymaj blokowanie do ręcznego wznowienia"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Więcej opcji wstrzymania"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Blokowanie wstrzymane do ręcznego wznowienia"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Ukrywaj też karty playlist"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Korzysta z ustawień powyżej dla strony głównej, wyszukiwania i paska bocznego."
   }
 }

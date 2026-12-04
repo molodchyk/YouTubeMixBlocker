@@ -111,6 +111,15 @@
     "message": "إرسال ملاحظات بالبريد الإلكتروني",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "ملاحظات حول $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "ماذا حدث؟\r\n\r\nإذا أردت تضمين سجل الصفحة، فراجعه أولًا ثم الصقه هنا.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

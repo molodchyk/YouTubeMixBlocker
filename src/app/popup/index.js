@@ -139,7 +139,9 @@ connectBlockingSettingsShortcut({
   }
 });
 const feedbackAddress = elements.feedbackAddress.textContent;
-const feedbackSubject = encodeURIComponent("YouTube Mix Blocker feedback");
+const feedbackSubject = encodeURIComponent(
+  getMessage("popupFeedbackEmailSubject", "YouTube Mix Blocker feedback", ["YouTube Mix Blocker"])
+);
 const feedbackPrompt = encodeURIComponent(getMessage("popupFeedbackEmailBody"));
 const feedbackDraft = encodeURIComponent(
   `mailto:${feedbackAddress}?subject=${feedbackSubject}&body=${feedbackPrompt}`

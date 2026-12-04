@@ -1,6 +1,6 @@
 {
   "name": "youtube-mix-blocker",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -14,7 +14,7 @@
     "render:store-screenshots:preview-all": "node scripts/render-store-screenshots.mjs --all-locales --output=store-listing/chrome-web-store/media/screenshots/source/render-preview",
     "render:store-screenshots:all": "node scripts/render-store-screenshots.mjs --all-locales",
     "qa:store-screenshot-copy": "node scripts/qa-store-screenshot-copy.mjs",
-    "verify:store-screenshot-layout": "node scripts/render-store-screenshots.mjs --all-locales --slots=01,02 --audit-layout-only",
+    "verify:store-screenshot-layout": "node scripts/render-store-screenshots.mjs --all-locales --slots=01,02,04 --audit-layout-only",
     "verify:locales": "node scripts/verify-locales.mjs",
     "verify:manifest": "node scripts/verify-manifest.mjs",
     "verify:store-media": "node scripts/verify-store-media.mjs",

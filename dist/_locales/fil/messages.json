@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Inalis ang Mix sa link ng video",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopyahin ang log ng page",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Magpadala ng feedback sa email",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Feedback tungkol sa $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Ano ang nangyari?\r\n\r\nKung gusto mong isama ang log ng page, suriin muna ito at i-paste dito.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Wala pang naitago na Mix card sa page na ito.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "puwesto",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Buod",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Detalye",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Mga setting",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Hindi dapat itinago ito",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "May nakikitang Mix na hindi naitago",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Kinokolekta ang nakikitang impormasyon…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Naitala sa log ng page ang impormasyon tungkol sa posibleng Mix.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Naitala sa log ng page ang impormasyon tungkol sa nakikitang card.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Walang nakikitang card na naitala. Mag-scroll hanggang makita ang Mix at subukan ulit.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Hindi nasuri ang page. I-reload ang YouTube at subukan ulit.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Hindi nakolekta ang impormasyon. Subukan ulit.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Nagbago ang page sa YouTube. Mag-scroll hanggang makita ang Mix at subukan ulit.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Minarkahan para sa ulat",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Nakopya",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Hindi nakopya",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Mga setting ng pag-block"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Itago ang mga Mix card"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Home at iba pang rekomendasyon"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Buksan ang mga piniling video nang walang Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Kasama rito ang mga link ng Mix na direkta mong binubuksan."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Ibalik ang mga default ng mahigpit na mode"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Pinamamahalaang pag-install"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "I-lock ang mga setting ng pag-block sa sapilitang pag-install"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Mala-lock ang mga setting kapag sapilitang ini-install ng administrator ang extension sa profile na ito ng browser."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Handa nang i-lock. Mala-lock ang mga huli mong na-save na pagpipilian kapag sapilitang na-install ang extension sa profile na ito."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Naka-lock ang mga setting ng pag-block. Maaaring baguhin ng administrator ng browser ang mga ito sa pamamagitan ng patakaran."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Sapilitang na-install ang extension. Maaaring i-lock ng administrator ng browser ang mga setting sa pamamagitan ng patakaran."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "I-export ang patakaran sa pag-block"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "I-download ang mga aktibong panuntunan para mailapat ng administrator bilang mga naka-lock na setting sa ibang profile o device."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Hindi na-load ang mga setting ng pag-block. Buksan ulit ang page."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Hindi na-save ang pagbabago. Subukan ulit."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Mahigpit"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Pasadya"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Naka-lock"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "I-pause nang 15 min"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Ipagpatuloy ngayon"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Naka-pause ang pag-block hanggang $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Naka-pause ang pag-block. Magkakabisa ang mga pagbabago kapag ipinagpatuloy ito."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Buksan ang video"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Mga Mix card na naitago kanina"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Mga mode ng pag-block"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Linisin lang ang mga link"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Mga link lang"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Pag-play"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Panatilihing naka-off ang Autoplay sa YouTube"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Ginagamit ang switch ng YouTube sa mga indibidwal na video. Kapag na-off ang opsyong ito, maaari mong i-on ulit ang Autoplay sa YouTube."
   },
   "browsingImagesHeading": {
     "message": "Mga larawan habang nagba-browse"
@@ -309,21 +318,21 @@
     "message": "Sakop nito ang mga thumbnail ng video, preview habang nagba-browse, at mga larawan ng mga laro sa YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "I-pause"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "I-pause ang pag-block hanggang ipagpatuloy mo ito"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Higit pang opsyon sa pag-pause"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Naka-pause ang pag-block hanggang ipagpatuloy mo ito"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Itago rin ang mga playlist card"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Ginagamit ang mga pinili sa itaas para sa Home, paghahanap, at sidebar."
   }
 }

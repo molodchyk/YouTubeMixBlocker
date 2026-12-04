@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Mix eemaldati video lingist",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopeeri lehelogi",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Saada tagasisidet meilitsi",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Tagasiside laienduse $PRODUCT$ kohta",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Mis juhtus?\r\n\r\nLehelogi lisamiseks vaata see enne üle ja kleebi siia.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Sellel lehel pole veel ühtegi Mixi kaarti peidetud.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "koht",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Kokkuvõte",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Jaotus",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Seaded",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Seda poleks tohtinud peita",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Nähtav Mix jäi peitmata",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Kogutakse nähtavaid andmeid…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Tõenäolise Mixi andmed salvestati lehelogisse.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Nähtava kaardi andmed salvestati lehelogisse.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Ühtegi nähtavat kaarti ei jäädvustatud. Keri Mix nähtavale ja proovi uuesti.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Lehte ei saanud uurida. Laadi YouTube uuesti ja proovi uuesti.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Andmete kogumine ebaõnnestus. Proovi uuesti.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube'i leht muutus. Keri Mix nähtavale ja proovi uuesti.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Raporti jaoks märgitud",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Kopeeritud",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Kopeerimine ebaõnnestus",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Blokeerimise seaded"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Peida Mixi kaardid"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Avaleht ja muud soovitused"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Ava valitud videod ilma Mixita"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Kehtib ka Mixi linkidele, mille avad otse."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Taasta range režiimi vaikeseaded"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Hallatud paigaldus"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Lukusta blokeerimise seaded sundpaigaldusel"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Seaded lukustatakse, kui administraator sundpaigaldab laienduse sellesse brauseriprofiili."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Valmis lukustamiseks. Viimati salvestatud valikud lukustatakse, kui laiendus selles profiilis sundpaigaldatakse."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Blokeerimise seaded on lukus. Brauseri administraator saab neid eeskirjaga muuta."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Laiendus on sundpaigaldatud. Brauseri administraator saab need seaded eeskirjaga lukustada."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Ekspordi blokeerimise eeskiri"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Laadi alla kehtivad reeglid, et administraator saaks rakendada neid lukustatud seadistusena teises profiilis või seadmes."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Blokeerimise seadeid ei saanud laadida. Ava leht uuesti."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Muudatust ei saanud salvestada. Proovi uuesti."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Range"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Kohandatud"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Lukus"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Peata 15 minutiks"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Jätka kohe"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Blokeerimine peatatud kuni kellaajani $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Blokeerimine on peatatud. Muudatused jõustuvad, kui see jätkub."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Ava video"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Varem peidetud Mixi kaardid"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Blokeerimise režiimid"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Ainult linkide puhastamine"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Ainult lingid"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Taasesitus"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Hoia YouTube'i automaatesitus väljas"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Kasutab YouTube'i lülitit eraldi videote juures. Kui selle valiku välja lülitad, saad YouTube'is automaatesituse uuesti sisse lülitada."
   },
   "browsingImagesHeading": {
     "message": "Pildid sirvimise ajal"
@@ -309,21 +318,21 @@
     "message": "Kehtib videote pisipiltidele, sirvimiseelvaadetele ja YouTube’i mängude piltidele."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Peata"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Peata blokeerimine, kuni seda ise jätkad"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Veel peatamise valikuid"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Blokeerimine on peatatud, kuni seda ise jätkad"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Peida ka esitusloendite kaardid"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Kasutab ülal valitud avalehe, otsingu ja külgriba seadeid."
   }
 }

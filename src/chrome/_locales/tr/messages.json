@@ -111,6 +111,15 @@
     "message": "E-postayla geri bildirim",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ hakkında geri bildirim",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "Ne oldu?\r\n\r\nSayfa günlüğünü eklemek isterseniz önce içeriğini inceleyip buraya yapıştırın.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

@@ -17,6 +17,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromeLocales } from "./chrome-locales.mjs";
 import { renderHideMixCardsShot } from "./store-screenshots/hide-mix-template.mjs";
 import { renderPopupShot } from "./store-screenshots/popup-template.mjs";
+import { renderBrowsingImagesShot } from "./store-screenshots/browsing-images-template.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -26,7 +27,12 @@ const messagesDirectory = path.join(root, "src/chrome/_locales");
 const popupCSSPaths = [
   "src/features/popup-shell/popup/shell.css",
   "src/features/diagnostics/popup/panel.css",
-  "src/features/stats/popup/panel.css"
+  "src/features/stats/popup/panel.css",
+  "src/app/popup/popup.css"
+].map(relativePath => path.join(root, relativePath));
+const optionsCSSPaths = [
+  "src/features/popup-shell/popup/shell.css",
+  "src/app/options/options.css"
 ].map(relativePath => path.join(root, relativePath));
 const iconPath = path.join(root, "src/icons/icon-128.png");
 const windowsFontsDirectory = process.env.WINDIR ? path.join(process.env.WINDIR, "Fonts") : null;
@@ -193,6 +199,13 @@ function createHTML(slot, renderData) {
       renderData.locale,
       { iconPath, popupCSSPaths }
     );
+  }
+
+  if (slot.template === "browsing-images-controls") {
+    return renderBrowsingImagesShot(renderData.messages, renderData.direction, renderData.locale, {
+      iconPath,
+      optionsCSSPaths
+    });
   }
 
   throw new Error(`No renderer exists for screenshot template ${slot.template || slot.id}.`);
@@ -378,11 +391,12 @@ try {
       }
 
       const renderData = { direction, locale };
+      if (slot.copy) {
+        renderData.copy = readSlotCopy(slot, locale, manifest.fallbackLocale, args.allowCopyFallback);
+      }
       if (slot.template === "hide-youtube-mix-cards") {
-        renderData.copy = readSlotCopy(slot, locale, manifest.fallbackLocale, args.allowCopyFallback);
         renderData.referenceImagePath = getReferenceImage(slot);
-      } else if (slot.template === "popup-current-page-counters") {
-        renderData.copy = readSlotCopy(slot, locale, manifest.fallbackLocale, args.allowCopyFallback);
+      } else {
         messages ||= readMessages(locale);
         renderData.messages = messages;
       }

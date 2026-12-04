@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Mix dialih keluar daripada pautan video",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Salin log halaman",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Hantar maklum balas melalui e-mel",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Maklum balas tentang $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Apakah yang berlaku?\r\n\r\nJika mahu menyertakan log halaman, semak dahulu dan tampalkannya di sini.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Belum ada kad Mix yang disembunyikan pada halaman ini.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "kedudukan",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Ringkasan",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Pecahan",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Tetapan",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Kad ini tidak sepatutnya disembunyikan",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Mix yang kelihatan tidak disembunyikan",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Sedang mengumpul maklumat yang kelihatan…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Maklumat tentang kad yang mungkin Mix telah disimpan dalam log halaman.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Konteks kad yang kelihatan telah disimpan dalam log halaman.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Tiada kad yang kelihatan dirakam. Tatal sehingga Mix kelihatan dan cuba lagi.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Halaman tidak dapat diperiksa. Muat semula YouTube dan cuba lagi.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Maklumat tidak dapat dikumpulkan. Cuba lagi.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Halaman YouTube telah berubah. Tatal sehingga Mix kelihatan dan cuba lagi.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Ditandakan untuk laporan",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Disalin",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Gagal menyalin",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Tetapan sekatan"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Sembunyikan kad Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Laman utama dan cadangan lain"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Buka video yang dipilih tanpa Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Juga terpakai pada pautan Mix yang anda buka secara langsung."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Pulihkan tetapan lalai mod ketat"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Pemasangan terurus"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Kunci tetapan sekatan apabila dipasang secara paksa"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Tetapan akan dikunci apabila pentadbir memasang sambungan secara paksa dalam profil pelayar ini."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Sedia untuk dikunci. Pilihan terakhir yang disimpan akan dikunci apabila sambungan dipasang secara paksa dalam profil ini."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Tetapan sekatan dikunci. Pentadbir pelayar boleh mengubahnya melalui dasar."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Sambungan dipasang secara paksa. Pentadbir pelayar boleh mengunci tetapan ini melalui dasar."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Eksport dasar sekatan"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Muat turun peraturan aktif supaya pentadbir boleh menggunakannya sebagai tetapan terkunci dalam profil atau peranti lain."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Tetapan sekatan tidak dapat dimuatkan. Buka semula halaman ini."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Perubahan tidak dapat disimpan. Cuba lagi."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Ketat"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Tersuai"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Dikunci"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Jeda selama 15 minit"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Sambung sekarang"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Sekatan dijeda hingga $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Sekatan dijeda. Perubahan berkuat kuasa apabila sekatan disambung semula."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Buka video"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Kad Mix yang disembunyikan sebelum ini"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Mod sekatan"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Bersihkan pautan sahaja"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Pautan sahaja"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Main balik"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Kekalkan Automain YouTube dimatikan"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Menggunakan suis YouTube pada video berasingan. Anda boleh menghidupkan semula Automain di YouTube selepas mematikan pilihan ini."
   },
   "browsingImagesHeading": {
     "message": "Imej semasa menyemak imbas"
@@ -309,21 +318,21 @@
     "message": "Digunakan pada lakaran kecil video, pratonton dan imej permainan YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Jeda"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Jeda sekatan sehingga anda menyambungnya semula"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Lagi pilihan jeda"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Sekatan dijeda sehingga anda menyambungnya semula"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Sembunyikan kad senarai main juga"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Menggunakan pilihan di atas untuk laman utama, carian dan bar sisi."
   }
 }

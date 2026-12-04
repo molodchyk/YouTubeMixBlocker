@@ -111,6 +111,15 @@
     "message": "メールでフィードバック",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ へのフィードバック",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "何が起きましたか？\r\n\r\nページログを添える場合は、内容を確認してからここに貼り付けてください。\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
