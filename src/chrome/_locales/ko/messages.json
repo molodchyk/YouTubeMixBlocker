@@ -68,7 +68,7 @@
     "description": "Search results counter label."
   },
   "popupWatchSidebar": {
-    "message": "시청 페이지 사이드바",
+    "message": "시청 사이드바",
     "description": "Watch page sidebar counter label."
   },
   "popupEndScreen": {
