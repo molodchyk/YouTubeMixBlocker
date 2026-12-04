@@ -158,6 +158,10 @@ ${popupCSS}
           direction: ${direction};
         }
 
+        .copy-panel:lang(ko) {
+          word-break: keep-all;
+        }
+
         .copy-panel .icon {
           width: 58px;
           height: 58px;

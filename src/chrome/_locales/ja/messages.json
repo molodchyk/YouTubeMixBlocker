@@ -68,7 +68,7 @@
     "description": "Search results counter label."
   },
   "popupWatchSidebar": {
-    "message": "視聴ページのサイドバー",
+    "message": "視聴サイドバー",
     "description": "Watch page sidebar counter label."
   },
   "popupEndScreen": {
