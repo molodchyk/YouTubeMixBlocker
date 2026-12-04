@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.6.1
+
+- Completes translations for the popup, pause controls, blocking settings, playback, and feedback email across all 69 Chrome locales.
+- Refreshes the localized popup screenshots and adds a screenshot of the Show, Blur, and Hide browsing-image options.
+
 ## Version 1.6.0
 
 - Keeps standalone videos, current playback queues and unrelated destinations visible when a nearby link carries a Mix parameter. Recognizes genuine Mixes in more playlist and single-card layouts.

@@ -111,6 +111,15 @@
     "message": "အီးမေးလ်ဖြင့် အကြံပြုချက်ပေးပါ",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ အကြောင်း အကြံပြုချက်",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "ဘာဖြစ်ခဲ့ပါသလဲ။\r\n\r\nစာမျက်နှာမှတ်တမ်း ထည့်လိုပါက အရင်စစ်ဆေးပြီး ဤနေရာတွင် ကူးထည့်ပါ။\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

@@ -111,6 +111,15 @@
     "message": "透過電子郵件回饋",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "關於 $PRODUCT$ 的意見回饋",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "發生了什麼事？\r\n\r\n如要附上頁面記錄，請先檢查內容，再貼到這裡。\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

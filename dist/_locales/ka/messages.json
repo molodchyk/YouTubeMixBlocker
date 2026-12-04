@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "ვიდეოს ბმულიდან Mix წაიშალა",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "გვერდის ჟურნალის კოპირება",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "გამოხმაურების ელფოსტით გაგზავნა",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "გამოხმაურება $PRODUCT$-ზე",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "რა მოხდა?\r\n\r\nთუ გვერდის ჟურნალის დამატება გსურთ, ჯერ შეამოწმეთ და შემდეგ აქ ჩასვით.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "ამ გვერდზე Mix-ის ბარათი ჯერ არ დამალულა.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "ადგილი",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "შეჯამება",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "დეტალები",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "პარამეტრები",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "ეს არ უნდა დამალულიყო",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "ხილული Mix არ დამალულა",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "ხილული მონაცემები გროვდება…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "სავარაუდო Mix-ის მონაცემები გვერდის ჟურნალში ჩაიწერა.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "ხილული ბარათის მონაცემები გვერდის ჟურნალში ჩაიწერა.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "ხილული ბარათი ვერ ჩაიწერა. გადაახვიეთ გვერდი Mix-მდე და ხელახლა სცადეთ.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "გვერდის შემოწმება ვერ მოხერხდა. ხელახლა ჩატვირთეთ YouTube და სცადეთ ისევ.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "მონაცემების შეგროვება ვერ მოხერხდა. ხელახლა სცადეთ.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube-ის გვერდი შეიცვალა. გადაახვიეთ Mix-მდე და ხელახლა სცადეთ.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "მონიშნულია ანგარიშისთვის",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "დაკოპირებულია",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "კოპირება ვერ მოხერხდა",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "დაბლოკვის პარამეტრები"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Mix-ის ბარათების დამალვა"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "მთავარი გვერდი და სხვა რეკომენდაციები"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "არჩეული ვიდეოების გახსნა Mix-ის გარეშე"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "ეს ასევე ვრცელდება Mix-ის ბმულებზე, რომლებსაც პირდაპირ ხსნით."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "მკაცრი რეჟიმის საწყისი პარამეტრების აღდგენა"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "მართული ინსტალაცია"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "დაბლოკვის პარამეტრების ჩაკეტვა იძულებითი ინსტალაციისას"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "პარამეტრები ჩაიკეტება, როცა ადმინისტრატორი გაფართოებას ბრაუზერის ამ პროფილში იძულებით დააყენებს."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "ჩასაკეტად მზადაა. ბოლო შენახული პარამეტრები ჩაიკეტება, როცა გაფართოება ამ პროფილში იძულებით დაყენდება."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "დაბლოკვის პარამეტრები ჩაკეტილია. ბრაუზერის ადმინისტრატორს მათი შეცვლა წესების საშუალებით შეუძლია."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "გაფართოება იძულებითაა დაყენებული. ბრაუზერის ადმინისტრატორს პარამეტრების ჩაკეტვა წესების საშუალებით შეუძლია."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "დაბლოკვის წესების ექსპორტი"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "ჩამოტვირთეთ მოქმედი წესები, რათა ადმინისტრატორმა ისინი სხვა პროფილზე ან მოწყობილობაზე ჩაკეტილი პარამეტრების სახით გამოიყენოს."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "დაბლოკვის პარამეტრები ვერ ჩაიტვირთა. ხელახლა გახსენით გვერდი."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "ცვლილება ვერ შეინახა. ხელახლა სცადეთ."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "მკაცრი"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "მორგებული"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "ჩაკეტილი"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "15 წთ-ით შეჩერება"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "გაგრძელება"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "დაბლოკვა შეჩერებულია $TIME$-მდე",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "დაბლოკვა შეჩერებულია. ცვლილებები ძალაში შევა დაბლოკვის განახლებისას."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "ვიდეოს გახსნა"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "ადრე დამალული Mix-ის ბარათები"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "დაბლოკვის რეჟიმები"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "მხოლოდ ბმულების გასუფთავება"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "მხოლოდ ბმულები"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "დაკვრა"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "YouTube-ის ავტომატური დაკვრა გამორთული დატოვეთ"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "ცალკეული ვიდეოებისთვის YouTube-ის გადამრთველს იყენებს. ამ პარამეტრის გამორთვის შემდეგ YouTube-ზე ავტომატური დაკვრის ხელახლა ჩართვა შეგიძლიათ."
   },
   "browsingImagesHeading": {
     "message": "სურათები დათვალიერებისას"
@@ -309,21 +318,21 @@
     "message": "ვრცელდება ვიდეოების ესკიზებზე, წინასწარ ჩვენებასა და YouTube-ის თამაშების სურათებზე."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "შეჩერება"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "დაბლოკვის შეჩერება ხელით განახლებამდე"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "შეჩერების სხვა ვარიანტები"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "დაბლოკვა შეჩერებულია ხელით განახლებამდე"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "დასაკრავი სიების ბარათების დამალვაც"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "იყენებს ზემოთ არჩეულ პარამეტრებს მთავარი გვერდისთვის, ძიებისა და გვერდითი ზოლისთვის."
   }
 }

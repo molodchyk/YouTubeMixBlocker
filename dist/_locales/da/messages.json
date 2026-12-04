@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Mix fjernet fra videolinket",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopiér sidelog",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Send feedback via e-mail",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Feedback om $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Hvad skete der?\r\n\r\nHvis du vil vedlægge sideloggen, skal du gennemgå den først og indsætte den her.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Der er endnu ikke skjult nogen Mix-kort på denne side.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "placering",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Oversigt",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Fordeling",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Indstillinger",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Dette skulle ikke have været skjult",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Et synligt Mix blev overset",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Indsamler synlige oplysninger…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Oplysninger om et sandsynligt Mix blev gemt i sideloggen.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Oplysninger om det synlige kort blev gemt i sideloggen.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Der blev ikke indsamlet oplysninger om et synligt kort. Rul, så Mixet vises, og prøv igen.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Siden kunne ikke undersøges. Genindlæs YouTube, og prøv igen.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Oplysningerne kunne ikke indsamles. Prøv igen.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube-siden er ændret. Rul, så Mixet vises, og prøv igen.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Markeret til rapport",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Kopieret",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Kunne ikke kopiere",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Indstillinger for blokering"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Skjul Mix-kort"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Startside og andre anbefalinger"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Åbn valgte videoer uden et Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Gælder også Mix-links, som du åbner direkte."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Gendan strenge standardindstillinger"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Administreret installation"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Lås blokeringsindstillinger ved tvungen installation"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Indstillingerne låses, når en administrator gennemtvinger installation af udvidelsen i denne browserprofil."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Klar til at låse. Dine senest gemte valg låses, når installation af udvidelsen gennemtvinges i denne profil."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Blokeringsindstillingerne er låst. Browseradministratoren kan ændre dem via en politik."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Installation af udvidelsen er gennemtvunget. Browseradministratoren kan låse indstillingerne via en politik."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Eksportér blokeringspolitik"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Download de aktive regler, så en administrator kan anvende dem som låste indstillinger i en anden profil eller på en anden enhed."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Blokeringsindstillingerne kunne ikke indlæses. Prøv at åbne siden igen."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Ændringen kunne ikke gemmes. Prøv igen."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Streng"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Tilpasset"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Låst"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Pause i 15 min."
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Genoptag nu"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Blokering sat på pause til kl. $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Blokering er sat på pause. Ændringerne gælder, når den genoptages."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Åbn video"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Tidligere skjulte Mix-kort"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Blokeringstilstande"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Rens kun links"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Kun links"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Afspilning"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Hold automatisk afspilning slået fra på YouTube"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Bruger YouTubes kontakt på enkeltstående videoer. Du kan slå automatisk afspilning til på YouTube igen, når du slår denne indstilling fra."
   },
   "browsingImagesHeading": {
     "message": "Billeder under browsing"
@@ -309,21 +318,21 @@
     "message": "Gælder videominiaturer, forhåndsvisninger og illustrationer til YouTube-spil."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Sæt på pause"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Sæt blokering på pause, indtil du genoptager den"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Flere pauseindstillinger"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Blokering er sat på pause, indtil du genoptager den"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Skjul også playlistekort"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Bruger valgene for startsiden, søgning og sidepanelet ovenfor."
   }
 }

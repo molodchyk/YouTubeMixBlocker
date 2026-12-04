@@ -10,6 +10,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 
 const failures = [];
+const englishLocales = new Set(["en", "en_AU", "en_GB", "en_US"]);
+const brandMessages = new Set(["appName", "popupTitle"]);
+// These localized labels share their spelling with the English labels.
+const sharedLabels = {
+  popupThemeSystem: new Set(["da", "de", "no", "sv"]),
+  blockingModeStrict: new Set(["fr", "ro"]),
+  blockingPauseManual: new Set(["no"])
+};
 
 function fail(message) {
   failures.push(message);
@@ -98,6 +106,14 @@ function verifyMessages(localeDirectory, expectedLocales) {
       if (typeof value !== "string" || value.trim() === "") {
         fail(`${label} has an empty message`);
         continue;
+      }
+      if (
+        !englishLocales.has(locale) &&
+        !brandMessages.has(key) &&
+        !sharedLabels[key]?.has(locale) &&
+        value.trim() === base[key].message.trim()
+      ) {
+        fail(`${label} still uses the English message`);
       }
       assertSameSet(
         `${label} placeholder references`,

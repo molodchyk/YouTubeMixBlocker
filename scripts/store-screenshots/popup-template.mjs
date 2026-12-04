@@ -26,8 +26,9 @@ export function renderPopupShot(
 ) {
   const copyLayout = slotTwoCopyLayout(copy);
   const popupCSS = popupCSSPaths
-    .map(filePath => readFileSync(filePath, "utf8"))
+    .map(filePath => readFileSync(filePath, "utf8").replace(/^@import.*$/gm, ""))
     .join("\n");
+  const numbers = new Intl.NumberFormat(locale.replace("_", "-"));
 
   return htmlDocument({
     title: copy.title,
@@ -69,7 +70,7 @@ export function renderPopupShot(
                     <h2 class="section-label" id="currentPageHeading">${escapeHTML(messages.popupCurrentPage)}</h2>
                     <div class="page-primary">
                       <span>${escapeHTML(messages.popupBlockedPlacements)}</span>
-                      <strong>7</strong>
+                      <strong>${numbers.format(7)}</strong>
                     </div>
                   </div>
                   <p class="cleaned-watch-link">${escapeHTML(messages.popupCleanedWatchLink)}</p>
@@ -80,19 +81,32 @@ export function renderPopupShot(
                 </details>
               </section>
 
+              <div class="blocking-controls" data-layout-check="horizontal">
+                <button class="blocking-settings-shortcut" type="button">
+                  <span>${escapeHTML(messages.blockingSettingsTitle)}</span>
+                  <span id="blockingMode">${escapeHTML(messages.blockingModeStrict)}</span>
+                </button>
+                <div class="pause-controls">
+                  <button id="pauseBlocking" type="button">${escapeHTML(messages.blockingPauseManual)}</button>
+                  <details class="pause-options">
+                    <summary aria-label="${escapeHTML(messages.blockingPauseOptionsLabel)}"></summary>
+                  </details>
+                </div>
+              </div>
+
               <section class="summary" aria-labelledby="lifetimeHeading">
                 <h2 class="section-label" id="lifetimeHeading">${escapeHTML(messages.popupAllTime)}</h2>
                 <dl class="lifetime-metrics">
-                  <div><dt>${escapeHTML(messages.popupMixCardsBlocked)}</dt><dd>111</dd></div>
-                  <div><dt>${escapeHTML(messages.popupMixUrlsCleaned)}</dt><dd>2</dd></div>
+                  <div><dt>${escapeHTML(messages.popupMixCardsBlocked)}</dt><dd>${numbers.format(111)}</dd></div>
+                  <div><dt>${escapeHTML(messages.popupMixUrlsCleaned)}</dt><dd>${numbers.format(2)}</dd></div>
                 </dl>
                 <section class="details" aria-labelledby="breakdownHeading">
                   <h3 class="section-label" id="breakdownHeading">${escapeHTML(messages.popupAllTimeByArea)}</h3>
                   <dl class="area-stats">
-                    <div><dt>${escapeHTML(messages.popupRecommendations)}</dt><dd>62</dd></div>
-                    <div><dt>${escapeHTML(messages.popupWatchSidebar)}</dt><dd>38</dd></div>
-                    <div><dt>${escapeHTML(messages.popupEndScreen)}</dt><dd>3</dd></div>
-                    <div><dt>${escapeHTML(messages.popupSearchResults)}</dt><dd>8</dd></div>
+                    <div><dt>${escapeHTML(messages.popupRecommendations)}</dt><dd>${numbers.format(62)}</dd></div>
+                    <div><dt>${escapeHTML(messages.popupWatchSidebar)}</dt><dd>${numbers.format(38)}</dd></div>
+                    <div><dt>${escapeHTML(messages.popupEndScreen)}</dt><dd>${numbers.format(3)}</dd></div>
+                    <div><dt>${escapeHTML(messages.popupSearchResults)}</dt><dd>${numbers.format(8)}</dd></div>
                   </dl>
                 </section>
               </section>
@@ -137,7 +151,7 @@ ${popupCSS}
         }
 
         .copy-panel {
-          padding: 48px 40px;
+          padding: 36px 40px;
           background: #171a20;
           display: flex;
           flex-direction: column;
@@ -147,11 +161,11 @@ ${popupCSS}
         .copy-panel .icon {
           width: 58px;
           height: 58px;
-          margin-bottom: 62px;
+          margin-bottom: 44px;
         }
 
         .copy-panel h1 {
-          margin: 0 0 42px;
+          margin: 0 0 28px;
           max-width: 385px;
           color: #f8fafc;
           font-size: var(--copy-title-size);
@@ -172,7 +186,7 @@ ${popupCSS}
         }
 
         .copy-panel .bullet-list {
-          margin: auto 0 14px;
+          margin: auto 0 8px;
           padding: 0;
           list-style: none;
           display: grid;
@@ -215,11 +229,14 @@ ${popupCSS}
           color: var(--text-primary);
           font-size: 13px;
           line-height: 1.45;
-          transform: scale(1.12);
-          transform-origin: center;
         }
 
       </style>
+      <script>
+        const popup = document.querySelector(".popup-canvas");
+        const availableHeight = popup.parentElement.clientHeight - 24;
+        popup.style.zoom = Math.min(1.12, availableHeight / popup.offsetHeight);
+      </script>
     `
   });
 }

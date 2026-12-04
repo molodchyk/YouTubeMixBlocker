@@ -111,6 +111,15 @@
     "message": "ଇମେଲ୍‌ରେ ମତାମତ ଦିଅନ୍ତୁ",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ ବିଷୟରେ ମତାମତ",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "କଣ ହେଲା?\r\n\r\nପୃଷ୍ଠାର ଲଗ୍ ଦେବାକୁ ଚାହିଁଲେ ପ୍ରଥମେ ଏହାକୁ ଦେଖି ଏଠାରେ ପେଷ୍ଟ କରନ୍ତୁ।\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

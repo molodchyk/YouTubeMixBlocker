@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "වීඩියෝ සබැඳියෙන් Mix ඉවත් කළා",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "පිටු සටහන පිටපත් කරන්න",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "විද්‍යුත් තැපෑලෙන් ප්‍රතිචාර එවන්න",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ පිළිබඳ ප්‍රතිචාර",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "සිදු වූයේ කුමක්ද?\r\n\r\nපිටු සටහන එක් කිරීමට අවශ්‍ය නම්, පළමුව එය පරීක්ෂා කර මෙහි අලවන්න.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "මෙම පිටුවේ තවම කිසිදු Mix කාඩ්පතක් සඟවා නැත.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "ස්ථානය",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "සාරාංශය",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "විස්තර",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "සැකසීම්",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "මෙය සැඟවිය යුතු නොවීය",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "දෘශ්‍යමාන Mix එකක් සැඟවී නැත",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "පෙනෙන තොරතුරු එකතු කරමින්…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Mix විය හැකි කාඩ්පතක තොරතුරු පිටු සටහනේ සුරැකුණි.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "පෙනෙන කාඩ්පතේ තොරතුරු පිටු සටහනේ සුරැකුණි.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "දෘශ්‍යමාන කාඩ්පතක් සටහන් වූයේ නැත. Mix පෙනෙන තෙක් පිටුව ගෙන ගොස් නැවත උත්සාහ කරන්න.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "පිටුව පරීක්ෂා කිරීමට නොහැකි විය. YouTube නැවත පූරණය කර උත්සාහ කරන්න.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "තොරතුරු එකතු කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube පිටුව වෙනස් වී ඇත. Mix පෙනෙන තෙක් පිටුව ගෙන ගොස් නැවත උත්සාහ කරන්න.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "වාර්තාව සඳහා සලකුණු කළා",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "පිටපත් කළා",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "පිටපත් කිරීමට නොහැකි විය",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "අවහිර කිරීමේ සැකසීම්"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Mix කාඩ්පත් සඟවන්න"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "මුල් පිටුව සහ අනෙකුත් නිර්දේශ"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "තෝරාගත් වීඩියෝ Mix නොමැතිව විවෘත කරන්න"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "ඔබ සෘජුව විවෘත කරන Mix සබැඳිවලට ද මෙය අදාළ වේ."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "දැඩි මාදිලියේ පෙරනිමි සැකසීම් යළි පිහිටුවන්න"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "කළමනාකරණය කරන ස්ථාපනය"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "අනිවාර්ය ස්ථාපනයේදී අවහිර කිරීමේ සැකසීම් අගුළු දමන්න"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "පරිපාලකයකු මෙම බ්‍රවුසර පැතිකඩට දිගුව අනිවාර්යයෙන් ස්ථාපනය කරන විට සැකසීම් අගුළු වැටේ."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "අගුළු දැමීමට සූදානම්. මෙම පැතිකඩට දිගුව අනිවාර්යයෙන් ස්ථාපනය කළ විට අවසන් වරට සුරැකි ඔබේ තේරීම් අගුළු වැටේ."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "අවහිර කිරීමේ සැකසීම් අගුළු දමා ඇත. බ්‍රවුසර පරිපාලකට ප්‍රතිපත්තියක් මඟින් ඒවා වෙනස් කළ හැකිය."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "දිගුව අනිවාර්යයෙන් ස්ථාපනය කර ඇත. බ්‍රවුසර පරිපාලකට ප්‍රතිපත්තියක් මඟින් මෙම සැකසීම් අගුළු දැමිය හැකිය."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "අවහිර කිරීමේ ප්‍රතිපත්තිය නිර්යාත කරන්න"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "ක්‍රියාත්මක නීති බාගන්න. පරිපාලකට ඒවා වෙනත් පැතිකඩක හෝ උපාංගයක අගුළු දැමූ සැකසීම් ලෙස යෙදිය හැකිය."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "අවහිර කිරීමේ සැකසීම් පූරණය කළ නොහැකි විය. මෙම පිටුව නැවත විවෘත කරන්න."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "වෙනස සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "දැඩි"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "අභිරුචි"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "අගුළු දමා ඇත"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "මිනිත්තු 15කට නවත්වන්න"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "දැන් නැවත අරඹන්න"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "අවහිර කිරීම $TIME$ දක්වා විරාම ගන්වා ඇත",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "අවහිර කිරීම විරාම ගන්වා ඇත. නැවත ඇරඹූ විට වෙනස්කම් ක්‍රියාත්මක වේ."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "වීඩියෝව විවෘත කරන්න"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "කලින් සැඟවූ Mix කාඩ්පත්"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "අවහිර කිරීමේ මාදිලි"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "සබැඳි පමණක් පිරිසිදු කරන්න"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "සබැඳි පමණි"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "ධාවනය"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "YouTube ස්වයංක්‍රීය ධාවනය අක්‍රියව තබන්න"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "තනි වීඩියෝ සඳහා YouTube ස්විචය භාවිත කරයි. මෙම විකල්පය අක්‍රිය කළ පසු YouTube හි ස්වයංක්‍රීය ධාවනය යළි සක්‍රිය කළ හැකිය."
   },
   "browsingImagesHeading": {
     "message": "බ්‍රවුස් කරන විට රූප"
@@ -309,21 +318,21 @@
     "message": "වීඩියෝ සිඟිති රූ, පෙරදසුන් සහ YouTube ක්‍රීඩා රූප සඳහා අදාළ වේ."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "විරාම ගන්වන්න"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "ඔබ නැවත අරඹන තෙක් අවහිර කිරීම විරාම ගන්වන්න"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "තවත් විරාම විකල්ප"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "ඔබ නැවත අරඹන තෙක් අවහිර කිරීම විරාම ගන්වා ඇත"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "ධාවන ලැයිස්තු කාඩ්පත් ද සඟවන්න"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "මුල් පිටුව, සෙවීම සහ පැති තීරුව සඳහා ඉහත තේරීම් භාවිත කරයි."
   }
 }

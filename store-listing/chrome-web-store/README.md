@@ -28,6 +28,7 @@ media/screenshots/<locale>/
   01-hide-youtube-mix-cards-1280x800.png
   02-popup-current-page-counters-1280x800.png
   03-mix-badge-example-1280x800.png
+  04-browsing-images-controls-1280x800.png
 ```
 
 After updating the English fallback screenshot files, run:
@@ -44,7 +45,7 @@ Run `npm run verify:store-media` after changing screenshots. It validates known 
 
 Run `npm run verify:store-screenshot-layout` after changing generated screenshot templates or screenshot copy. It renders the generated HTML in headless Chrome and fails on marked text containers that overflow before screenshots are written.
 
-Screenshot rendering is split by slot. Slot `01` is the first screenshot template and uses explicit screenshot copy from `media/screenshots/copy/01-hide-youtube-mix-cards.json`, with the current English screenshot as the visual reference. Slot `02` renders the current-page popup counters from `media/screenshots/copy/02-popup-current-page-counters.json` plus the localized extension popup strings. Slot `03` is an actual Mix-card reference screenshot and is copied rather than recreated.
+Slot `01` uses its localized copy and the English Mix-card reference. Slot `02` uses its localized copy and the popup catalog to show current-page counters, all-time totals, and pause controls. Slot `03` uses the actual Mix-card reference screenshot. Slot `04` uses the localized settings catalog to show the three browsing-image modes.
 
 To regenerate the inspectable English slot `01` preview inside the project:
 
@@ -75,9 +76,9 @@ npm run render:store-screenshots -- --locales=en,de,uk
 npm run render:store-screenshots:all
 ```
 
-The renderer uses Chrome or Edge headless mode. Set `CHROME_PATH` or pass `--chrome=C:\Path\To\chrome.exe` if the browser is not installed in a default location. It applies right-to-left direction for Arabic, Persian, Hebrew, and Urdu, writes the canonical screenshot filenames into each locale folder, and converts PNG output to 24-bit/no-alpha when needed. For a true all-locale screenshot batch, add screenshot copy files before running `render:store-screenshots:all`; use `--allow-copy-fallback` only for layout testing.
+The renderer uses headless Chrome or Edge. Set `CHROME_PATH` or pass `--chrome=C:\Path\To\chrome.exe` to choose another executable. It applies right-to-left direction for Arabic, Persian, Hebrew, and Urdu and writes 24-bit PNGs under the canonical filenames. Supply a complete locale catalog and the two screenshot copy files before running `render:store-screenshots:all`. Use `--allow-copy-fallback` for preview checks.
 
-`npm run verify:store-media` validates the slot-copy locale coverage before rendering. It should fail if a rendered screenshot slot is missing copy for any Chrome Web Store locale.
+`npm run verify:store-media` validates locale coverage of the screenshot copy files. `npm run verify:locales` checks the message catalogs used to render the popup and browsing-image controls.
 
 The extension source and Chrome Web Store listing files use Chrome's current Hebrew locale code `he`. Do not add a parallel legacy `iw.txt` listing file.
 

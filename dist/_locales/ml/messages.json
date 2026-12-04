@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "വീഡിയോ ലിങ്കിൽനിന്ന് Mix നീക്കി",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "പേജ് ലോഗ് പകർത്തുക",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "ഇമെയിലിൽ പ്രതികരണം അയയ്ക്കുക",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ സംബന്ധിച്ച പ്രതികരണം",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "എന്താണ് സംഭവിച്ചത്?\r\n\r\nപേജ് ലോഗ് ചേർക്കണമെങ്കിൽ ആദ്യം അത് പരിശോധിച്ച ശേഷം ഇവിടെ ഒട്ടിക്കുക.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "ഈ പേജിൽ ഇതുവരെ ഒരു Mix കാർഡും മറച്ചിട്ടില്ല.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "സ്ഥാനം",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "സംഗ്രഹം",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "വിശദാംശങ്ങൾ",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "ക്രമീകരണങ്ങൾ",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "ഇത് മറയ്ക്കേണ്ടതില്ലായിരുന്നു",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "കാണാവുന്ന ഒരു Mix മറയ്ക്കാൻ വിട്ടുപോയി",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "കാണാവുന്ന വിവരങ്ങൾ ശേഖരിക്കുന്നു…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Mix ആയിരിക്കാവുന്ന കാർഡിന്റെ വിവരങ്ങൾ പേജ് ലോഗിൽ സൂക്ഷിച്ചു.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "കാണാവുന്ന കാർഡിന്റെ വിവരങ്ങൾ പേജ് ലോഗിൽ സൂക്ഷിച്ചു.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "കാണാവുന്ന ഒരു കാർഡും രേഖപ്പെടുത്തിയില്ല. Mix കാണുന്നതുവരെ സ്ക്രോൾ ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "പേജ് പരിശോധിക്കാനായില്ല. YouTube വീണ്ടും ലോഡ് ചെയ്ത് ശ്രമിക്കുക.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "വിവരങ്ങൾ ശേഖരിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube പേജ് മാറി. Mix കാണുന്നതുവരെ സ്ക്രോൾ ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "റിപ്പോർട്ടിനായി അടയാളപ്പെടുത്തി",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "പകർത്തി",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "പകർത്താനായില്ല",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "തടയൽ ക്രമീകരണങ്ങൾ"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Mix കാർഡുകൾ മറയ്ക്കുക"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "ഹോം പേജും മറ്റ് ശുപാർശകളും"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "തിരഞ്ഞെടുത്ത വീഡിയോകൾ Mix ഇല്ലാതെ തുറക്കുക"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "നേരിട്ട് തുറക്കുന്ന Mix ലിങ്കുകൾക്കും ഇത് ബാധകമാണ്."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "കർശന മോഡിന്റെ സ്ഥിരസ്ഥിതി ക്രമീകരണങ്ങൾ പുനഃസ്ഥാപിക്കുക"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "നിയന്ത്രിത ഇൻസ്റ്റാളേഷൻ"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "നിർബന്ധിത ഇൻസ്റ്റാളേഷനിൽ തടയൽ ക്രമീകരണങ്ങൾ ലോക്ക് ചെയ്യുക"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "ഒരു അഡ്മിനിസ്ട്രേറ്റർ ഈ ബ്രൗസർ പ്രൊഫൈലിൽ എക്സ്റ്റൻഷൻ നിർബന്ധമായി ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ ക്രമീകരണങ്ങൾ ലോക്ക് ചെയ്യും."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "ലോക്ക് ചെയ്യാൻ തയ്യാറാണ്. ഈ പ്രൊഫൈലിൽ നിർബന്ധമായി ഇൻസ്റ്റാൾ ചെയ്യുമ്പോൾ ഏറ്റവും ഒടുവിൽ സംരക്ഷിച്ച തിരഞ്ഞെടുപ്പുകൾ ലോക്ക് ചെയ്യും."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "തടയൽ ക്രമീകരണങ്ങൾ ലോക്ക് ചെയ്തിരിക്കുന്നു. ബ്രൗസർ അഡ്മിനിസ്ട്രേറ്റർക്ക് നയം വഴി അവ മാറ്റാനാകും."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "എക്സ്റ്റൻഷൻ നിർബന്ധമായി ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്നു. ബ്രൗസർ അഡ്മിനിസ്ട്രേറ്റർക്ക് നയം വഴി ക്രമീകരണങ്ങൾ ലോക്ക് ചെയ്യാം."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "തടയൽ നയം കയറ്റുമതി ചെയ്യുക"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "സജീവ നിയമങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക. അഡ്മിനിസ്ട്രേറ്റർക്ക് അവ മറ്റൊരു പ്രൊഫൈലിലോ ഉപകരണത്തിലോ ലോക്ക് ചെയ്ത ക്രമീകരണങ്ങളായി പ്രയോഗിക്കാം."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "തടയൽ ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. ഈ പേജ് വീണ്ടും തുറക്കുക."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "മാറ്റം സംരക്ഷിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "കർശനം"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "ഇഷ്ടാനുസൃതം"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "ലോക്ക് ചെയ്തത്"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "15 മിനിറ്റ് നിർത്തിവയ്ക്കുക"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "ഇപ്പോൾ പുനരാരംഭിക്കുക"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "തടയൽ $TIME$ വരെ നിർത്തിവച്ചിരിക്കുന്നു",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "തടയൽ താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു. പുനരാരംഭിക്കുമ്പോൾ മാറ്റങ്ങൾ പ്രാബല്യത്തിൽ വരും."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "വീഡിയോ തുറക്കുക"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "മുമ്പ് മറച്ച Mix കാർഡുകൾ"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "തടയൽ മോഡുകൾ"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "ലിങ്കുകൾ മാത്രം വൃത്തിയാക്കുക"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "ലിങ്കുകൾ മാത്രം"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "പ്ലേബാക്ക്"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "YouTube ഓട്ടോപ്ലേ ഓഫ് ആയി നിലനിർത്തുക"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "വെവ്വേറെ വീഡിയോകളിൽ YouTube സ്വിച്ച് ഉപയോഗിക്കുന്നു. ഈ ഓപ്ഷൻ ഓഫ് ചെയ്താൽ YouTube-ൽ ഓട്ടോപ്ലേ വീണ്ടും ഓൺ ചെയ്യാം."
   },
   "browsingImagesHeading": {
     "message": "ബ്രൗസ് ചെയ്യുമ്പോഴുള്ള ചിത്രങ്ങൾ"
@@ -309,21 +318,21 @@
     "message": "വീഡിയോയുടെ ചെറുചിത്രങ്ങൾ, ബ്രൗസിങ്ങിലെ പ്രിവ്യൂകൾ, YouTube ഗെയിമുകളുടെ ചിത്രങ്ങൾ എന്നിവയ്ക്ക് ബാധകമാണ്."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "നിർത്തിവയ്ക്കുക"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "നിങ്ങൾ പുനരാരംഭിക്കുന്നതുവരെ തടയൽ നിർത്തിവയ്ക്കുക"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "നിർത്തിവയ്ക്കാനുള്ള കൂടുതൽ ഓപ്ഷനുകൾ"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "നിങ്ങൾ പുനരാരംഭിക്കുന്നതുവരെ തടയൽ നിർത്തിവച്ചിരിക്കുന്നു"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "പ്ലേലിസ്റ്റ് കാർഡുകളും മറയ്ക്കുക"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "ഹോം, തിരയൽ, സൈഡ്‌ബാർ എന്നിവയ്ക്കായി മുകളിലുള്ള തിരഞ്ഞെടുപ്പുകൾ ഉപയോഗിക്കുന്നു."
   }
 }

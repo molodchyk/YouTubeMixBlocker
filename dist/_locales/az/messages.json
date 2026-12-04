@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Mix video keçidindən silindi",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Səhifə jurnalını kopyala",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "E-poçtla rəy göndər",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ haqqında rəy",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Nə baş verdi?\r\n\r\nSəhifə jurnalını əlavə etmək istəyirsinizsə, əvvəlcə onu yoxlayın, sonra buraya yapışdırın.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Bu səhifədə hələ heç bir Mix kartı gizlədilməyib.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "mövqe",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Xülasə",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Təfərrüatlar",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Ayarlar",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Bu kart gizlədilməməli idi",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Görünən Mix gözdən qaçıb",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Görünən məlumatlar toplanır…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Ehtimal olunan Mix haqqında məlumat səhifə jurnalına yazıldı.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Görünən kart haqqında məlumat səhifə jurnalına yazıldı.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Görünən kart qeydə alınmadı. Mix görünənədək səhifəni sürüşdürüb yenidən cəhd edin.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Səhifəni yoxlamaq mümkün olmadı. YouTube-u yeniləyib yenidən cəhd edin.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Məlumat toplamaq mümkün olmadı. Yenidən cəhd edin.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube səhifəsi dəyişdi. Mix-i ekranda göstərib yenidən cəhd edin.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Hesabat üçün qeyd edildi",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Kopyalandı",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Kopyalama alınmadı",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Bloklama ayarları"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Mix kartlarını gizlət"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Ana səhifə və digər tövsiyələr"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Seçilmiş videoları Mix olmadan aç"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Bu, birbaşa açdığınız Mix keçidlərinə də aiddir."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Sərt rejimin standart ayarlarını bərpa et"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "İdarə olunan quraşdırma"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Məcburi quraşdırmada bloklama ayarlarını kilidlə"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "İnzibatçı artırmanı bu brauzer profilində məcburi quraşdırdıqda ayarlar kilidlənir."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Kilidlənməyə hazırdır. Artırma bu profildə məcburi quraşdırıldıqda son saxlanmış seçimləriniz kilidlənəcək."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Bloklama ayarları kilidlənib. Brauzer inzibatçısı onları siyasət vasitəsilə dəyişə bilər."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Artırma məcburi quraşdırılıb. Brauzer inzibatçısı ayarları siyasət vasitəsilə kilidləyə bilər."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Bloklama siyasətini ixrac et"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Aktiv qaydaları endirin ki, inzibatçı onları başqa profil və ya cihazda kilidli ayarlar kimi tətbiq edə bilsin."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Bloklama ayarları yüklənmədi. Səhifəni yenidən açın."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Dəyişiklik saxlanmadı. Yenidən cəhd edin."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Sərt"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Fərdi"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Kilidli"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "15 dəq. dayandır"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "İndi davam et"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Bloklama $TIME$ vaxtınadək dayandırılıb",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Bloklama dayandırılıb. Dəyişikliklər davam etdikdə qüvvəyə minəcək."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Videonu aç"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Əvvəl gizlədilmiş Mix kartları"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Bloklama rejimləri"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Yalnız keçidləri təmizlə"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Yalnız keçidlər"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Oynatma"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "YouTube-da avtomatik oynatmanı söndürülmüş saxla"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Ayrı-ayrı videolarda YouTube-un keçid düyməsindən istifadə edir. Bu ayarı söndürdükdən sonra YouTube-da avtomatik oynatmanı yenidən yandıra bilərsiniz."
   },
   "browsingImagesHeading": {
     "message": "Baxış zamanı şəkillər"
@@ -309,21 +318,21 @@
     "message": "Video miniatürlərinə, önizləmələrə və YouTube oyunlarının şəkillərinə tətbiq olunur."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Dayandır"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Davam edənədək bloklamanı dayandır"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Daha çox dayandırma seçimi"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Siz davam edənədək bloklama dayandırılıb"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Pleylist kartlarını da gizlət"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Ana səhifə, axtarış və yan panel üçün yuxarıdakı seçimlərdən istifadə edir."
   }
 }

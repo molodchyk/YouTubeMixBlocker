@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Mix u hoq nga lidhja e videos",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopjo regjistrin e faqes",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Dërgo komente me email",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Komente për $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Çfarë ndodhi?\r\n\r\nNëse do të përfshish regjistrin e faqes, kontrolloje fillimisht dhe ngjite këtu.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Në këtë faqe ende nuk është fshehur asnjë kartë Mix.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "pozicioni",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Përmbledhje",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Ndarja sipas zonave",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Cilësimet",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Kjo kartë nuk duhej fshehur",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Një Mix i dukshëm nuk u fsheh",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Po mblidhen të dhënat e dukshme…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Të dhëna për një Mix të mundshëm u ruajtën në regjistrin e faqes.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Konteksti i kartës së dukshme u ruajt në regjistrin e faqes.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Nuk u regjistrua asnjë kartë e dukshme. Lëvize faqen derisa të shfaqet Mix dhe provo përsëri.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Faqja nuk mund të kontrollohej. Ringarko YouTube dhe provo përsëri.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Mbledhja e të dhënave dështoi. Provo përsëri.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Faqja e YouTube ka ndryshuar. Lëvize faqen derisa të shfaqet Mix dhe provo përsëri.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Shënuar për raportim",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "U kopjua",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Kopjimi dështoi",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Cilësimet e bllokimit"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Fshih kartat Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Faqja kryesore dhe rekomandime të tjera"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Hap videot e zgjedhura pa Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Vlen edhe për lidhjet Mix që hap drejtpërdrejt."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Rikthe cilësimet fillestare të modalitetit të rreptë"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Instalim i menaxhuar"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Kyçi cilësimet e bllokimit gjatë instalimit të detyruar"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Cilësimet kyçen kur një administrator instalon me detyrim shtesën në këtë profil të shfletuesit."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Gati për kyçje. Zgjedhjet e fundit të ruajtura kyçen kur shtesa instalohet me detyrim në këtë profil."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Cilësimet e bllokimit janë të kyçura. Administratori i shfletuesit mund t’i ndryshojë përmes një politike."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Shtesa është instaluar me detyrim. Administratori i shfletuesit mund t’i kyçë cilësimet përmes një politike."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Eksporto politikën e bllokimit"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Shkarko rregullat aktive që një administrator t’i zbatojë si cilësime të kyçura në një profil ose pajisje tjetër."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Cilësimet e bllokimit nuk u ngarkuan. Hape sërish faqen."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Ndryshimi nuk u ruajt. Provo përsëri."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "I rreptë"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "I personalizuar"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "I kyçur"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Pusho për 15 min"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Vazhdo tani"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Bllokimi është pezull deri në $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Bllokimi është pezull. Ndryshimet zbatohen kur të rifillojë."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Hap videon"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Kartat Mix të fshehura më parë"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Modalitetet e bllokimit"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Vetëm pastro lidhjet"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Vetëm lidhjet"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Luajtja"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Mbaje të çaktivizuar luajtjen automatike në YouTube"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Përdor çelësin e YouTube për video individuale. Pasi ta çaktivizosh këtë opsion, mund ta aktivizosh sërish luajtjen automatike në YouTube."
   },
   "browsingImagesHeading": {
     "message": "Imazhet gjatë shfletimit"
@@ -309,21 +318,21 @@
     "message": "Zbatohet për miniaturat e videove, pamjet paraprake dhe imazhet e lojërave në YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Pezullo"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Pezullo bllokimin derisa ta rinisësh"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Më shumë mundësi pezullimi"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Bllokimi është pezull derisa ta rinisësh"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Fshih edhe kartat e listave të luajtjes"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Përdor zgjedhjet e mësipërme për faqen kryesore, kërkimin dhe shiritin anësor."
   }
 }

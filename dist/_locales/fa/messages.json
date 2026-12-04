@@ -111,6 +111,15 @@
     "message": "ارسال بازخورد با ایمیل",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "بازخورد دربارهٔ $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "چه اتفاقی افتاد؟\r\n\r\nاگر می‌خواهید گزارش صفحه را هم بفرستید، ابتدا آن را مرور کنید و سپس اینجا بچسبانید.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Το Mix αφαιρέθηκε από τον σύνδεσμο του βίντεο",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Αντιγραφή αρχείου καταγραφής σελίδας",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Στείλτε σχόλια με email",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Σχόλια για το $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Τι συνέβη;\r\n\r\nΑν θέλετε να συμπεριλάβετε το αρχείο καταγραφής, ελέγξτε το πρώτα και επικολλήστε το εδώ.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Δεν έχει αποκρυφτεί ακόμη καμία κάρτα Mix σε αυτή τη σελίδα.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "θέση",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Σύνοψη",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Ανάλυση",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Ρυθμίσεις",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Αυτό δεν έπρεπε να αποκρυφτεί",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Ένα ορατό Mix δεν αποκρύφτηκε",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Συλλογή ορατών στοιχείων…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Στο αρχείο καταγραφής προστέθηκαν στοιχεία για ένα πιθανό Mix.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Στο αρχείο καταγραφής αποθηκεύτηκαν στοιχεία για την ορατή κάρτα.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Δεν καταγράφηκε ορατή κάρτα. Κάντε κύλιση ώσπου να εμφανιστεί το Mix και δοκιμάστε ξανά.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Δεν ήταν δυνατός ο έλεγχος της σελίδας. Ανανεώστε το YouTube και δοκιμάστε ξανά.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Η συλλογή στοιχείων απέτυχε. Δοκιμάστε ξανά.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Η σελίδα του YouTube άλλαξε. Φέρτε το Mix στο ορατό τμήμα και δοκιμάστε ξανά.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Επισημάνθηκε για αναφορά",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Αντιγράφηκε",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Η αντιγραφή απέτυχε",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Ρυθμίσεις αποκλεισμού"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Απόκρυψη καρτών Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Αρχική σελίδα και άλλες προτάσεις"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Άνοιγμα επιλεγμένων βίντεο χωρίς Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Ισχύει και για τους συνδέσμους Mix που ανοίγετε απευθείας."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Επαναφορά αυστηρών προεπιλογών"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Διαχειριζόμενη εγκατάσταση"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Κλείδωμα ρυθμίσεων αποκλεισμού κατά την υποχρεωτική εγκατάσταση"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Το κλείδωμα ενεργοποιείται όταν ένας διαχειριστής επιβάλει την εγκατάσταση της επέκτασης σε αυτό το προφίλ του προγράμματος περιήγησης."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Έτοιμο για κλείδωμα. Οι τελευταίες αποθηκευμένες επιλογές θα κλειδωθούν κατά την υποχρεωτική εγκατάσταση σε αυτό το προφίλ."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Οι ρυθμίσεις αποκλεισμού είναι κλειδωμένες. Ο διαχειριστής του προγράμματος περιήγησης μπορεί να τις αλλάξει μέσω πολιτικής."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Η εγκατάσταση της επέκτασης είναι υποχρεωτική. Ο διαχειριστής του προγράμματος περιήγησης μπορεί να κλειδώσει τις ρυθμίσεις μέσω πολιτικής."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Εξαγωγή πολιτικής αποκλεισμού"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Κατεβάστε τους ενεργούς κανόνες ώστε ένας διαχειριστής να τους εφαρμόσει ως κλειδωμένες ρυθμίσεις σε άλλο προφίλ ή συσκευή."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Δεν φορτώθηκαν οι ρυθμίσεις αποκλεισμού. Ανοίξτε ξανά τη σελίδα."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Η αλλαγή δεν αποθηκεύτηκε. Δοκιμάστε ξανά."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Αυστηρή"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Προσαρμοσμένη"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Κλειδωμένη"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Παύση για 15 λ."
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Συνέχιση τώρα"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Παύση αποκλεισμού έως τις $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Ο αποκλεισμός είναι σε παύση. Οι αλλαγές εφαρμόζονται όταν συνεχιστεί."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Άνοιγμα βίντεο"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Κάρτες Mix που αποκρύφτηκαν νωρίτερα"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Λειτουργίες αποκλεισμού"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Μόνο καθαρισμός συνδέσμων"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Μόνο σύνδεσμοι"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Αναπαραγωγή"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Διατήρηση της αυτόματης αναπαραγωγής του YouTube απενεργοποιημένης"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Χρησιμοποιεί τον διακόπτη του YouTube στα μεμονωμένα βίντεο. Αφού απενεργοποιήσετε αυτή την επιλογή, μπορείτε να ενεργοποιήσετε ξανά την αυτόματη αναπαραγωγή στο YouTube."
   },
   "browsingImagesHeading": {
     "message": "Εικόνες κατά την περιήγηση"
@@ -309,21 +318,21 @@
     "message": "Ισχύει για μικρογραφίες βίντεο, προεπισκοπήσεις κατά την περιήγηση και εικόνες παιχνιδιών YouTube."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Παύση"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Παύση αποκλεισμού μέχρι να τον συνεχίσετε"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Περισσότερες επιλογές παύσης"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Ο αποκλεισμός είναι σε παύση μέχρι να τον συνεχίσετε"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Απόκρυψη και των καρτών λιστών αναπαραγωγής"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Χρησιμοποιεί τις παραπάνω επιλογές για την αρχική σελίδα, την αναζήτηση και την πλαϊνή γραμμή."
   }
 }

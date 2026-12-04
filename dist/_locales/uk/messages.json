@@ -111,6 +111,15 @@
     "message": "Надіслати відгук поштою",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Відгук про розширення $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "Що сталося?\r\n\r\nЯкщо хочете додати журнал сторінки, спочатку перегляньте його вміст, а потім вставте сюди.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

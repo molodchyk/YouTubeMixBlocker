@@ -28,7 +28,7 @@ A small Chrome extension that removes YouTube Mix recommendations from YouTube p
 - Includes an optional popup with counters for blocked Mixes and cleaned URLs.
 - Includes bounded, local-only page diagnostics with explicit visible-card capture for missed Mixes; reports can be copied voluntarily when troubleshooting.
 - Keeps the badge counter disabled by default.
-- Ships 69 Chrome locale bundles. Some newer strings use English while translations are pending.
+- Ships localized popup and settings text in all 69 Chrome locale bundles.
 
 ## Install
 

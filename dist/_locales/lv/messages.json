@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Mix noņemts no videoklipa saites",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopēt lapas žurnālu",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Sūtīt atsauksmi pa e-pastu",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Atsauksme par $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Kas notika?\r\n\r\nJa vēlies pievienot lapas žurnālu, vispirms to pārskati un pēc tam ielīmē šeit.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Šajā lapā vēl nav paslēpta neviena Mix kartīte.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "vieta",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Kopsavilkums",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Sadalījums",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Iestatījumi",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Šo kartīti nevajadzēja paslēpt",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Redzams Mix netika paslēpts",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Tiek vākti redzamie dati…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Lapas žurnālā saglabāta informācija par iespējamu Mix.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Lapas žurnālā saglabāts redzamās kartītes konteksts.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Neviena redzama kartīte netika fiksēta. Ritinot atrodiet Mix un mēģiniet vēlreiz.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Lapu nevarēja pārbaudīt. Pārlādējiet YouTube un mēģiniet vēlreiz.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Neizdevās fiksēt datus. Mēģiniet vēlreiz.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube lapa ir mainījusies. Ritiniet, līdz ir redzams Mix, un mēģiniet vēlreiz.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Atzīmēts ziņojumam",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Nokopēts",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Neizdevās nokopēt",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Bloķēšanas iestatījumi"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Paslēpt Mix kartītes"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Sākumlapa un citi ieteikumi"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Atvērt atlasītos videoklipus bez Mix"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Attiecas arī uz tieši atvērtām Mix saitēm."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Atjaunot stingrā režīma noklusējumus"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Pārvaldīta instalācija"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Fiksēt bloķēšanas iestatījumus piespiedu instalēšanas gadījumā"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Iestatījumi tiks fiksēti, kad administrators piespiedu kārtā instalēs paplašinājumu šajā pārlūka profilā."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Gatavs iestatījumu fiksēšanai. Pēdējās saglabātās izvēles tiks fiksētas, ja šajā profilā tiks piespiedu kārtā instalēts paplašinājums."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Bloķēšanas iestatījumi ir fiksēti. Pārlūka administrators tos var mainīt ar politiku."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Paplašinājums ir instalēts piespiedu kārtā. Administrators ar politiku var fiksēt šos iestatījumus."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Eksportēt bloķēšanas politiku"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Lejupielādējiet aktīvos noteikumus, lai administrators varētu tos lietot kā fiksētu konfigurāciju citā profilā vai ierīcē."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Neizdevās ielādēt bloķēšanas iestatījumus. Atveriet šo lapu vēlreiz."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Neizdevās saglabāt izmaiņas. Mēģiniet vēlreiz."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Stingrs"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Pielāgots"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Fiksēts"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Apturēt uz 15 min"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Atsākt tagad"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Bloķēšana apturēta līdz plkst. $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Bloķēšana ir apturēta. Izmaiņas stāsies spēkā, kad to atsāks."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Atvērt videoklipu"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Iepriekš paslēptas Mix kartītes"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Bloķēšanas režīmi"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Tikai tīrīt saites"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Tikai saites"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Atskaņošana"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Paturēt YouTube automātisko atskaņošanu izslēgtu"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Izmanto YouTube slēdzi atsevišķiem videoklipiem. Pēc šīs opcijas izslēgšanas varat atkal ieslēgt automātisko atskaņošanu pakalpojumā YouTube."
   },
   "browsingImagesHeading": {
     "message": "Attēli pārlūkošanas laikā"
@@ -309,21 +318,21 @@
     "message": "Attiecas uz videoklipu sīktēliem, priekšskatījumiem un YouTube spēļu attēliem."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Apturēt"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Apturēt bloķēšanu līdz manuālai atsākšanai"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Citas apturēšanas opcijas"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Bloķēšana apturēta līdz manuālai atsākšanai"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Paslēpt arī atskaņošanas sarakstu kartītes"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Izmanto iepriekš norādītās sākumlapas, meklēšanas un sānjoslas izvēles."
   }
 }

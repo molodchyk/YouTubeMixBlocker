@@ -111,6 +111,15 @@
     "message": "שליחת משוב בדוא״ל",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "משוב על $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "מה קרה?\r\n\r\nאם ברצונך לכלול את יומן הדף, יש לעיין בו תחילה ולהדביק אותו כאן.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

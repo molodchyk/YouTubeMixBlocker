@@ -111,6 +111,15 @@
     "message": "Gửi phản hồi qua email",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Góp ý về $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "Chuyện gì đã xảy ra?\r\n\r\nNếu muốn gửi kèm nhật ký trang, hãy xem lại nội dung rồi dán vào đây.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

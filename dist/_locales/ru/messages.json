@@ -111,6 +111,15 @@
     "message": "Отправить отзыв по почте",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Отзыв о расширении $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "Что произошло?\r\n\r\nЕсли хотите приложить журнал страницы, сначала проверьте его содержимое и вставьте сюда.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

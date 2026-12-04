@@ -111,6 +111,15 @@
     "message": "Enviar comentarios por correo",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Comentarios sobre $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "¿Qué ha pasado?\r\n\r\nSi quieres incluir el registro de la página, revísalo antes de pegarlo aquí.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

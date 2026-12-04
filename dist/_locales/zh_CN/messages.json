@@ -111,6 +111,15 @@
     "message": "通过电子邮件反馈",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "有关 $PRODUCT$ 的反馈",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
     "message": "发生了什么？\r\n\r\n如需附上页面日志，请先检查内容，再粘贴到此处。\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."

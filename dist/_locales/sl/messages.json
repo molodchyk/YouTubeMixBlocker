@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "Mix je odstranjen iz povezave do videa",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "Kopiraj dnevnik strani",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "Pošlji povratne informacije po e-pošti",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "Povratne informacije o razširitvi $PRODUCT$",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "Kaj se je zgodilo?\r\n\r\nČe želiš priložiti dnevnik strani, ga najprej preglej in nato prilepi sem.\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "Na tej strani še ni bila skrita nobena kartica Mix.",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "položaj",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "Povzetek",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "Razčlenitev",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "Nastavitve",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "Tega ne bi smeli skriti",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "Viden Mix ni bil skrit",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "Zbiranje vidnih podatkov…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "Podatki o morebitnem Mixu so shranjeni v dnevnik strani.",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "Kontekst vidne kartice je shranjen v dnevnik strani.",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "Nobena vidna kartica ni bila zajeta. Pomakni se do Mixa in poskusi znova.",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "Strani ni bilo mogoče pregledati. Znova naloži YouTube in poskusi znova.",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "Zajem podatkov ni uspel. Poskusi znova.",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "Stran YouTube se je spremenila. Pomakni se do Mixa in poskusi znova.",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "Označeno za prijavo",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "Kopirano",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "Kopiranje ni uspelo",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "Nastavitve blokiranja"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Skrij kartice Mix"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "Domača stran in druga priporočila"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "Odpri izbrane videoposnetke brez Mixa"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "Velja tudi za povezave Mix, ki jih odpreš neposredno."
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "Obnovi privzete nastavitve strogega načina"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "Upravljana namestitev"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "Zakleni nastavitve blokiranja pri vsiljeni namestitvi"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "Nastavitve se zaklenejo, ko skrbnik vsiljeno namesti razširitev v ta profil brskalnika."
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "Pripravljeno za zaklepanje. Zadnje shranjene nastavitve se zaklenejo ob vsiljeni namestitvi v ta profil."
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "Nastavitve blokiranja so zaklenjene. Skrbnik brskalnika jih lahko spremeni s pravilnikom."
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "Razširitev je vsiljeno nameščena. Skrbnik brskalnika lahko nastavitve zaklene s pravilnikom."
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "Izvozi pravilnik blokiranja"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "Prenesi aktivna pravila, da jih skrbnik uporabi kot zaklenjene nastavitve v drugem profilu ali na drugi napravi."
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "Nastavitev blokiranja ni bilo mogoče naložiti. Znova odpri stran."
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "Spremembe ni bilo mogoče shraniti. Poskusi znova."
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "Strogo"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "Po meri"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "Zaklenjeno"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "Začasno ustavi za 15 min"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "Nadaljuj zdaj"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "Blokiranje začasno ustavljeno do $TIME$",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "Blokiranje je začasno ustavljeno. Spremembe začnejo veljati ob nadaljevanju."
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "Odpri videoposnetek"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "Prej skrite kartice Mix"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "Načini blokiranja"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "Samo čiščenje povezav"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "Samo povezave"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "Predvajanje"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "Samodejno predvajanje v YouTubu naj ostane izklopljeno"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "Uporabi preklopnik v YouTubu pri samostojnih videoposnetkih. Ko to možnost izklopiš, lahko v YouTubu znova vklopiš samodejno predvajanje."
   },
   "browsingImagesHeading": {
     "message": "Slike med brskanjem"
@@ -309,21 +318,21 @@
     "message": "Velja za sličice videoposnetkov, predoglede in slike iger v YouTubu."
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "Začasno ustavi"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "Začasno ustavi blokiranje do ročnega nadaljevanja"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "Več možnosti začasne ustavitve"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "Blokiranje je začasno ustavljeno do ročnega nadaljevanja"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "Skrij tudi kartice seznamov predvajanja"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "Uporablja zgornje izbire za domačo stran, iskanje in stransko vrstico."
   }
 }

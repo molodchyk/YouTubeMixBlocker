@@ -40,7 +40,7 @@
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Mix removed from the video link",
+    "message": "ਵੀਡੀਓ ਲਿੰਕ ਵਿੱਚੋਂ Mix ਹਟਾਇਆ ਗਿਆ",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
@@ -104,19 +104,28 @@
     "description": "Button label for resetting all counters."
   },
   "popupCopyPageLog": {
-    "message": "Copy page log",
+    "message": "ਪੰਨੇ ਦਾ ਲਾਗ ਕਾਪੀ ਕਰੋ",
     "description": "Button label for copying the current page debug log."
   },
   "popupEmailFeedback": {
-    "message": "Email feedback",
+    "message": "ਈਮੇਲ ਰਾਹੀਂ ਫੀਡਬੈਕ ਭੇਜੋ",
     "description": "Link label for opening a feedback draft in the user's email app."
   },
+  "popupFeedbackEmailSubject": {
+    "message": "$PRODUCT$ ਬਾਰੇ ਫੀਡਬੈਕ",
+    "description": "Subject line of a feedback email.",
+    "placeholders": {
+      "product": {
+        "content": "$1"
+      }
+    }
+  },
   "popupFeedbackEmailBody": {
-    "message": "What happened?\r\n\r\nIf you want to include the page log, review it first and paste it here.\r\n",
+    "message": "ਕੀ ਹੋਇਆ?\r\n\r\nਜੇ ਪੰਨੇ ਦਾ ਲਾਗ ਸ਼ਾਮਲ ਕਰਨਾ ਹੈ, ਤਾਂ ਪਹਿਲਾਂ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਫਿਰ ਇੱਥੇ ਪੇਸਟ ਕਰੋ।\r\n",
     "description": "Prompt in a feedback email draft. The user can add a reviewed log before sending."
   },
   "popupNoPageEvidence": {
-    "message": "No Mix cards have been hidden on this page yet.",
+    "message": "ਇਸ ਪੰਨੇ ਉੱਤੇ ਅਜੇ ਤੱਕ ਕੋਈ Mix ਕਾਰਡ ਨਹੀਂ ਲੁਕਾਇਆ ਗਿਆ।",
     "description": "Empty-state text shown before any Mix card is hidden on the current page."
   },
   "popupDiagnosticsPrivacy": {
@@ -124,67 +133,67 @@
     "description": "Privacy notice shown next to the voluntary diagnostic export."
   },
   "popupSlotLabel": {
-    "message": "slot",
+    "message": "ਥਾਂ",
     "description": "Label before a card's position within its YouTube container."
   },
   "popupSummaryLabel": {
-    "message": "Summary",
+    "message": "ਸਾਰ",
     "description": "Accessible label for the all-time summary section."
   },
   "popupBreakdownLabel": {
-    "message": "Breakdown",
+    "message": "ਵੇਰਵਾ",
     "description": "Accessible label for the area breakdown section."
   },
   "popupSettingsLabel": {
-    "message": "Settings",
+    "message": "ਸੈਟਿੰਗਾਂ",
     "description": "Accessible label for the popup settings section."
   },
   "popupMarkIncorrect": {
-    "message": "This should not have been hidden",
+    "message": "ਇਹ ਨਹੀਂ ਲੁਕਾਉਣਾ ਚਾਹੀਦਾ ਸੀ",
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "A visible Mix was missed",
+    "message": "ਦਿਖਾਈ ਦੇ ਰਿਹਾ ਇੱਕ Mix ਲੁਕਾਇਆ ਨਹੀਂ ਗਿਆ",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
-    "message": "Capturing visible evidence…",
+    "message": "ਦਿਖਾਈ ਦੇ ਰਹੀ ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…",
     "description": "Shown while the extension inspects the current YouTube viewport for a missed Mix."
   },
   "popupEvidenceCaptured": {
-    "message": "Likely Mix evidence was captured for the page log.",
+    "message": "ਸੰਭਾਵਿਤ Mix ਦੀ ਜਾਣਕਾਰੀ ਪੰਨੇ ਦੇ ਲਾਗ ਵਿੱਚ ਸੰਭਾਲੀ ਗਈ।",
     "description": "Shown after a manual capture found likely Mix evidence."
   },
   "popupContextCaptured": {
-    "message": "Visible card context was captured for the page log.",
+    "message": "ਦਿਖਾਈ ਦੇ ਰਹੇ ਕਾਰਡ ਦੀ ਜਾਣਕਾਰੀ ਪੰਨੇ ਦੇ ਲਾਗ ਵਿੱਚ ਸੰਭਾਲੀ ਗਈ।",
     "description": "Shown when a manual capture saved visible cards but found no known Mix signal."
   },
   "popupNoVisibleCards": {
-    "message": "No visible card was captured. Scroll the Mix into view and try again.",
+    "message": "ਕੋਈ ਦਿਖਾਈ ਦੇ ਰਿਹਾ ਕਾਰਡ ਦਰਜ ਨਹੀਂ ਹੋਇਆ। Mix ਦਿਖਾਈ ਦੇਣ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "description": "Shown when a manual capture found no visible YouTube card."
   },
   "popupCaptureUnavailable": {
-    "message": "The page could not be inspected. Refresh YouTube and try again.",
+    "message": "ਪੰਨੇ ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕੀ। YouTube ਮੁੜ ਲੋਡ ਕਰਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "description": "Shown when the content script is unavailable for manual capture."
   },
   "popupCaptureFailed": {
-    "message": "Evidence capture failed. Try again.",
+    "message": "ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "description": "Shown when a manual capture response is invalid or fails."
   },
   "popupPageChangedRetry": {
-    "message": "The YouTube page changed. Open the Mix in view and try again.",
+    "message": "YouTube ਪੰਨਾ ਬਦਲ ਗਿਆ ਹੈ। Mix ਦਿਖਾਈ ਦੇਣ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
     "description": "Shown when navigation makes a manual capture request stale."
   },
   "popupIssueMarked": {
-    "message": "Marked for report",
+    "message": "ਰਿਪੋਰਟ ਲਈ ਨਿਸ਼ਾਨ ਲਾਇਆ",
     "description": "Shown after the user marks a diagnostic issue."
   },
   "popupCopied": {
-    "message": "Copied",
+    "message": "ਕਾਪੀ ਕੀਤਾ",
     "description": "Temporary button label after copying the current page debug log."
   },
   "popupCopyFailed": {
-    "message": "Copy failed",
+    "message": "ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ",
     "description": "Temporary button label when copying the current page debug log fails."
   },
   "popupResetConfirm": {
@@ -196,70 +205,70 @@
     "description": "Shown when popup stats cannot be loaded."
   },
   "blockingSettingsTitle": {
-    "message": "Blocking settings"
+    "message": "ਬਲਾਕ ਕਰਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ"
   },
   "blockingWhere": {
-    "message": "Hide Mix cards"
+    "message": "Mix ਕਾਰਡ ਲੁਕਾਓ"
   },
   "blockingHome": {
-    "message": "Home and other recommendations"
+    "message": "ਮੁੱਖ ਪੰਨਾ ਅਤੇ ਹੋਰ ਸਿਫ਼ਾਰਸ਼ਾਂ"
   },
   "blockingCleanLinks": {
-    "message": "Open selected videos without a Mix"
+    "message": "ਚੁਣੀਆਂ ਵੀਡੀਓਜ਼ ਬਿਨਾਂ Mix ਦੇ ਖੋਲ੍ਹੋ"
   },
   "blockingCleanLinksHint": {
-    "message": "This also applies to Mix links you open directly."
+    "message": "ਤੁਹਾਡੇ ਵੱਲੋਂ ਸਿੱਧੇ ਖੋਲ੍ਹੇ Mix ਲਿੰਕਾਂ ਉੱਤੇ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।"
   },
   "blockingRestoreStrict": {
-    "message": "Restore Strict defaults"
+    "message": "ਸਖ਼ਤ ਮੋਡ ਦੀਆਂ ਮੂਲ ਸੈਟਿੰਗਾਂ ਬਹਾਲ ਕਰੋ"
   },
   "blockingManaged": {
-    "message": "Managed installation"
+    "message": "ਪ੍ਰਬੰਧਿਤ ਇੰਸਟਾਲੇਸ਼ਨ"
   },
   "blockingLockWhenForced": {
-    "message": "Lock blocking settings when force-installed"
+    "message": "ਲਾਜ਼ਮੀ ਇੰਸਟਾਲੇਸ਼ਨ ਵੇਲੇ ਬਲਾਕ ਕਰਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਲਾਕ ਕਰੋ"
   },
   "blockingLockHint": {
-    "message": "The lock activates after an administrator force-installs the extension in this browser profile."
+    "message": "ਜਦੋਂ ਪ੍ਰਸ਼ਾਸਕ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਐਕਸਟੈਂਸ਼ਨ ਲਾਜ਼ਮੀ ਤੌਰ ਉੱਤੇ ਇੰਸਟਾਲ ਕਰਦਾ ਹੈ, ਸੈਟਿੰਗਾਂ ਲਾਕ ਹੁੰਦੀਆਂ ਹਨ।"
   },
   "blockingPreparedHint": {
-    "message": "Ready to lock. Your latest saved choices will be locked when this extension is force-installed in this profile."
+    "message": "ਲਾਕ ਕਰਨ ਲਈ ਤਿਆਰ ਹੈ। ਇਸ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਲਾਜ਼ਮੀ ਇੰਸਟਾਲੇਸ਼ਨ ਵੇਲੇ ਤੁਹਾਡੀਆਂ ਆਖ਼ਰੀ ਸੰਭਾਲੀਆਂ ਚੋਣਾਂ ਲਾਕ ਹੋ ਜਾਣਗੀਆਂ।"
   },
   "blockingLockedHint": {
-    "message": "Blocking settings are locked. The person who manages this browser can change them through policy."
+    "message": "ਬਲਾਕ ਕਰਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਲਾਕ ਹਨ। ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਪ੍ਰਸ਼ਾਸਕ ਨੀਤੀ ਰਾਹੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਬਦਲ ਸਕਦਾ ਹੈ।"
   },
   "blockingForceInstalledHint": {
-    "message": "This extension is force-installed. The browser administrator can apply a policy to lock these settings."
+    "message": "ਐਕਸਟੈਂਸ਼ਨ ਲਾਜ਼ਮੀ ਤੌਰ ਉੱਤੇ ਇੰਸਟਾਲ ਕੀਤੀ ਗਈ ਹੈ। ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਪ੍ਰਸ਼ਾਸਕ ਨੀਤੀ ਰਾਹੀਂ ਸੈਟਿੰਗਾਂ ਲਾਕ ਕਰ ਸਕਦਾ ਹੈ।"
   },
   "blockingExportPolicy": {
-    "message": "Export blocking policy"
+    "message": "ਬਲਾਕ ਕਰਨ ਦੀ ਨੀਤੀ ਐਕਸਪੋਰਟ ਕਰੋ"
   },
   "blockingExportHint": {
-    "message": "Download the active rules for an administrator to apply as a locked configuration on another profile or device."
+    "message": "ਸਰਗਰਮ ਨਿਯਮ ਡਾਊਨਲੋਡ ਕਰੋ ਤਾਂ ਜੋ ਪ੍ਰਸ਼ਾਸਕ ਉਨ੍ਹਾਂ ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਫਾਈਲ ਜਾਂ ਡਿਵਾਈਸ ਉੱਤੇ ਲਾਕ ਕੀਤੀਆਂ ਸੈਟਿੰਗਾਂ ਵਜੋਂ ਲਾਗੂ ਕਰ ਸਕੇ।"
   },
   "blockingLoadError": {
-    "message": "Couldn't load blocking settings. Try reopening this page."
+    "message": "ਬਲਾਕ ਕਰਨ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਇਹ ਪੰਨਾ ਮੁੜ ਖੋਲ੍ਹੋ।"
   },
   "blockingSaveError": {
-    "message": "Couldn't save the change. Try again."
+    "message": "ਤਬਦੀਲੀ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
   },
   "blockingModeStrict": {
-    "message": "Strict"
+    "message": "ਸਖ਼ਤ"
   },
   "blockingModeCustom": {
-    "message": "Custom"
+    "message": "ਪਸੰਦੀਦਾ"
   },
   "blockingModeLocked": {
-    "message": "Locked"
+    "message": "ਲਾਕ ਕੀਤੀਆਂ"
   },
   "blockingPause": {
-    "message": "Pause 15 min"
+    "message": "15 ਮਿੰਟ ਰੋਕੋ"
   },
   "blockingResume": {
-    "message": "Resume now"
+    "message": "ਹੁਣ ਮੁੜ ਚਾਲੂ ਕਰੋ"
   },
   "blockingPausedUntil": {
-    "message": "Blocking paused until $TIME$",
+    "message": "ਬਲਾਕ ਕਰਨਾ $TIME$ ਤੱਕ ਰੋਕਿਆ ਹੋਇਆ ਹੈ",
     "placeholders": {
       "time": {
         "content": "$1"
@@ -267,31 +276,31 @@
     }
   },
   "blockingPausedSettings": {
-    "message": "Blocking is paused. Changes take effect when blocking resumes."
+    "message": "ਬਲਾਕ ਕਰਨਾ ਰੋਕਿਆ ਹੋਇਆ ਹੈ। ਮੁੜ ਚਾਲੂ ਹੋਣ ਉੱਤੇ ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਹੋਣਗੀਆਂ।"
   },
   "popupOpenVideo": {
-    "message": "Open video"
+    "message": "ਵੀਡੀਓ ਖੋਲ੍ਹੋ"
   },
   "popupPreviouslyHidden": {
-    "message": "Mix cards hidden earlier"
+    "message": "ਪਹਿਲਾਂ ਲੁਕਾਏ Mix ਕਾਰਡ"
   },
   "blockingPresets": {
-    "message": "Blocking presets"
+    "message": "ਬਲਾਕ ਕਰਨ ਦੇ ਮੋਡ"
   },
   "blockingPresetLinksOnly": {
-    "message": "Clean links only"
+    "message": "ਸਿਰਫ਼ ਲਿੰਕ ਸਾਫ਼ ਕਰੋ"
   },
   "blockingModeLinksOnly": {
-    "message": "Links only"
+    "message": "ਸਿਰਫ਼ ਲਿੰਕ"
   },
   "playbackHeading": {
-    "message": "Playback"
+    "message": "ਪਲੇਬੈਕ"
   },
   "playbackAutoplayOff": {
-    "message": "Keep YouTube Autoplay off"
+    "message": "YouTube ਦਾ ਆਟੋਪਲੇ ਬੰਦ ਰੱਖੋ"
   },
   "playbackAutoplayHint": {
-    "message": "Uses YouTube’s switch on standalone videos. You can turn Autoplay back on in YouTube after disabling this option."
+    "message": "ਇਕੱਲੀਆਂ ਵੀਡੀਓਜ਼ ਲਈ YouTube ਦਾ ਸਵਿੱਚ ਵਰਤਦਾ ਹੈ। ਇਹ ਵਿਕਲਪ ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ YouTube ਵਿੱਚ ਆਟੋਪਲੇ ਮੁੜ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹੋ।"
   },
   "browsingImagesHeading": {
     "message": "ਬ੍ਰਾਊਜ਼ ਕਰਦਿਆਂ ਤਸਵੀਰਾਂ"
@@ -309,21 +318,21 @@
     "message": "ਵੀਡੀਓ ਥੰਬਨੇਲਾਂ, ਬ੍ਰਾਊਜ਼ ਕਰਦਿਆਂ ਝਲਕਾਂ ਅਤੇ YouTube ਗੇਮਾਂ ਦੀਆਂ ਤਸਵੀਰਾਂ ਉੱਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।"
   },
   "blockingPauseManual": {
-    "message": "Pause"
+    "message": "ਰੋਕੋ"
   },
   "blockingPauseManualLabel": {
-    "message": "Pause blocking until you resume"
+    "message": "ਤੁਸੀਂ ਮੁੜ ਚਾਲੂ ਕਰੋ ਉਦੋਂ ਤੱਕ ਬਲਾਕ ਕਰਨਾ ਰੋਕੋ"
   },
   "blockingPauseOptionsLabel": {
-    "message": "More pause options"
+    "message": "ਰੋਕਣ ਦੇ ਹੋਰ ਵਿਕਲਪ"
   },
   "blockingPausedUntilResumed": {
-    "message": "Blocking paused until you resume"
+    "message": "ਤੁਸੀਂ ਮੁੜ ਚਾਲੂ ਕਰੋ ਉਦੋਂ ਤੱਕ ਬਲਾਕ ਕਰਨਾ ਰੋਕਿਆ ਹੈ"
   },
   "blockingPlaylistCards": {
-    "message": "Hide playlist cards too"
+    "message": "ਪਲੇਲਿਸਟ ਕਾਰਡ ਵੀ ਲੁਕਾਓ"
   },
   "blockingPlaylistCardsHint": {
-    "message": "Uses the Home, search and sidebar choices above."
+    "message": "ਮੁੱਖ ਪੰਨੇ, ਖੋਜ ਅਤੇ ਸਾਈਡਬਾਰ ਲਈ ਉਪਰਲੀਆਂ ਚੋਣਾਂ ਵਰਤਦਾ ਹੈ।"
   }
 }

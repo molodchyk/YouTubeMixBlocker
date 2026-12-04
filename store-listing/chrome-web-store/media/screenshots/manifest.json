@@ -1,7 +1,7 @@
 {
   "version": 1,
   "fallbackLocale": "en",
-  "localeSet": "chrome-web-store-visible-66",
+  "localeSet": "chrome-web-store-visible-69",
   "policy": {
     "maxScreenshotsPerLocale": 5,
     "localeFoldersMustMatchFallback": true,
@@ -55,6 +55,15 @@
       "height": 800,
       "mode": "copy-reference",
       "purpose": "Example Mix card badge targeted by the extension."
+    },
+    {
+      "id": "04",
+      "file": "04-browsing-images-controls-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "mode": "render-template",
+      "template": "browsing-images-controls",
+      "purpose": "Browsing image settings and a preview of the Show, Blur, and Hide modes."
     }
   ]
 }
