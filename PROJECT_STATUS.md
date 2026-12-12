@@ -14,7 +14,7 @@ The extension is intended to:
 - Show bounded local page diagnostics with exact decisions, scan health, issue markers, and voluntary export.
 - Optionally show a per-page badge counter when the user enables it.
 - Let the popup follow system theme by default, with optional light and dark modes.
-- Keep Chrome runtime locale bundles and Chrome Web Store listing files complete for the tracked 66 Chrome visible locales, with human-reviewed translations added incrementally and explicit English fallback where a reviewed translation is unavailable.
+- Keep Chrome runtime locale bundles and Chrome Web Store listing files complete for the 69 supported locales.
 - Open an optional Chrome post-uninstall feedback page without sending identifiers, local counters, settings, YouTube URLs, or browsing data.
 
 ## Feature Matrix
@@ -22,17 +22,17 @@ The extension is intended to:
 | Feature | Intended | Implemented | Tested | Notes |
 |---|---:|---:|---:|---|
 | Block Mix cards on search results | Yes | Yes | Chromium, Brave and Vivaldi engine fixtures, 3 December 2026 | Dev build `1.5.4+9cdd839864f9-dev` recognized a legacy playlist-shaped Mix and an explicit semantic card. Live public search retained ordinary video results. |
-| Block Mix cards on recommendations | Yes | Yes | Chrome manually verified | Soft-collapses the outer `ytd-rich-item-renderer` on the home grid and visually compacts the early feed rows without DOM reordering. |
+| Block Mix cards on recommendations | Yes | Yes | Chromium and Opera fixtures, 12 December 2026 | Soft-collapses the outer `ytd-rich-item-renderer` while preserving YouTube's ordering. |
 | Block Mix cards in watch-page sidebar | Yes | Yes | Chrome manually verified | Soft-collapses sidebar Mix renderers instead of removing them so YouTube continuation loading does not leave stuck spinners. |
-| Fill gaps in early Home feed rows | Yes | Yes | Chromium and Brave fixtures | Compacts the ready recommendations across hidden Mixes and hollow slots while preserving loading cards for YouTube to fill. |
+| Preserve Home's card and shelf order | Yes | Yes | Chromium and Opera fixtures, 12 December 2026 | Leaves filling and ordering to YouTube as thumbnails and previews load. |
 | Block Mix cards added after page load | Yes | Yes | Chromium, Brave and Vivaldi engine fixtures, 3 December 2026 | Dev build `1.5.4+9cdd839864f9-dev` hid a Mix inserted after page load and restored the same card when its link became an ordinary video link. |
 | Clean watch URLs | Yes | Yes | Browser fixtures and live Chromium, 3 December 2026 | The browser navigation event cleaned a same-document Mix route. A live watch URL retained its video and timestamp. |
 | Popup all-time counters | Yes | Yes | Chromium toolbar fixture | Tracks total blocked Mix cards, surface breakdown, and cleaned Mix URLs; updates live while popup is open. |
 | Per-page diagnostic log | Yes | Yes | Unit tests and Chromium toolbar fixture | Schema v2 records build/environment, card evidence, decisions, URL cleanup, scan health, capture results, issue markers, and retention. The popup exposes a local copy and a feedback email draft. |
 | Optional current-page badge counter | Yes | Yes | Chromium toolbar fixture | Disabled by default. Resets on full page loads and YouTube SPA navigation. |
 | Popup theme mode | Yes | Yes | Chromium toolbar fixture | Supports system, light, and dark modes. |
-| Chrome runtime locale bundles | Yes | Yes | JSON validated | Chrome has 66 tracked locale bundles. Translation completeness varies; missing reviewed strings fall back to English. |
-| Chrome Web Store long-description files | Yes | Yes | Needs human review | Plain text files exist for all 66 Chrome locales; existing reviewed translations are preserved, while detailed diagnostics disclosure stays in the privacy and reviewer documentation. |
+| Chrome runtime locale bundles | Yes | Yes | JSON and layout checks | Chrome has 69 locale bundles. The checks cover message keys, placeholders, and layout. |
+| Chrome Web Store long-description files | Yes | Yes | Package verification | Source files cover all 69 Chrome locales. |
 | Optional Chrome uninstall feedback page | Yes | Yes | Syntax checked | Opens `https://molodchyk.com/youtube-mix-blocker/uninstall/` with only source, version, and UI-language parameters. |
 | Chrome build target | Yes | Yes | Syntax checked | `npm run build` outputs `dist/`. |
 | Individual blocking controls | Yes | Yes | Isolated Chromium, 3 December 2026 | The popup opens Blocking settings. Strict defaults, live card restoration on four surfaces, link cleanup with a timestamp, and ordinary playlist preservation passed on fixtures. |
@@ -50,16 +50,14 @@ The extension is intended to:
 
 ## Confirmed Working
 
-- Chrome home grid no longer leaves first rows with empty spaces after Mix cards are blocked.
-- Chrome home-grid compaction remains smooth when scrolling by limiting visual `order` changes to the early feed rows and avoiding DOM reordering.
-- Chrome home-grid compaction handles AdGuard-style hollow rich-item shells by treating non-visible or not-yet-hydrated rich items as unavailable backfill candidates.
+- A Home fixture held ordinary cards and section shelves in place through 20 thumbnail changes. The build retained the tested ordinary video when YouTube temporarily hid its standalone thumbnail link.
 - Chrome watch-page sidebar Mix blocking no longer leaves a stuck continuation spinner after scrolling newly loaded sidebar videos.
 - Source modularization builds into `dist/content.js`.
 - `dist/content.js`, `dist/background.js`, and `scripts/build-content.mjs` pass syntax checks.
 - `dist/manifest.json` parses as valid JSON.
 - Locale `messages.json` files parse as valid JSON.
 - `src/chrome/_locales/` is copied into `dist/_locales/` by the build script.
-- `npm run verify:locales` checks 66-locale bundle and listing-file coverage; it does not claim every string has a human-reviewed translation.
+- `npm run verify:locales` checks bundle and listing-file coverage for all 69 locales.
 - Pure Mix URL and diagnostic-state tests pass with `npm test`.
 - Import-graph and source-structure audits run through `npm run verify:imports` and `npm run audit:structure`.
 - On 3 December 2026, the unpacked `1.5.4+9cd9cb12cd22` build displayed the
