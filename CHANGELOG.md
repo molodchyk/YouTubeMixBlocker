@@ -4,6 +4,7 @@
 
 - Keeps YouTube Home cards and shelves in YouTube's order while hiding Mix cards. Loading thumbnails and inline previews no longer trigger extension-driven rearrangement.
 - Keeps regular video cards visible when YouTube briefly hides their plain video link.
+- Gives covered browsing images a theme-matched background as new recommendations load.
 
 ## Version 1.6.1
 

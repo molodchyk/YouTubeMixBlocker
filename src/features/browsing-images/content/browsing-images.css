@@ -3,7 +3,12 @@
 
 :root {
   --ymb-browsing-image-filter: opacity(0);
-  --ymb-browsing-image-background: var(--yt-spec-badge-chip-background, color-mix(in srgb, Canvas 91%, CanvasText));
+  --ymb-browsing-image-background: #dedede;
+}
+
+/* YouTube can use its dark theme while the browser canvas is still light. */
+:root[dark] {
+  --ymb-browsing-image-background: #262626;
 }
 
 :root[data-ymb-browsing-images="blur"] {
@@ -28,12 +33,15 @@
 
 :root:not([data-ymb-browsing-images="normal"]) :is(
   ytd-thumbnail #thumbnail,
-  .ytThumbnailViewModelImage,
+  yt-thumbnail-view-model,
+  yt-collection-thumbnail-view-model,
+  :is(ytd-thumbnail, ytm-thumbnail, yt-thumbnail-view-model, yt-collection-thumbnail-view-model) yt-image,
+  .ytThumbnailViewModelImage:not(img),
   .ytMiniGameCardViewModelThumbnailWrapper,
   ytd-video-preview,
   #inline-preview-player
 ) {
-  background-color: var(--ymb-browsing-image-background);
+  background: var(--ymb-browsing-image-background) !important;
 }
 
 :root:not([data-ymb-browsing-images="normal"]) .ytMiniGameCardViewModelBackgroundBlur {
