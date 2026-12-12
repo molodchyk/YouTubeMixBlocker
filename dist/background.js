@@ -1351,10 +1351,12 @@ function getActivePause(value, now = Date.now()) {
 
 // src/platform/chrome/managedSettings.js
 async function getForceInstalledState() {
+  if (false) return false;
   const info = await chrome.management.getSelf();
   return info.installType === "admin" && info.mayDisable === false;
 }
-function getManagedBlockingPolicy() {
+async function getManagedBlockingPolicy() {
+  if (false) return {};
   return chrome.storage.managed.get(["lockBlockingSettings", "blockingRules"]);
 }
 

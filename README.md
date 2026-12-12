@@ -56,6 +56,8 @@ Keep the watcher running while testing. A successful build reloads the extension
 
 Source files live in `src/`. Live development builds go into `dist-dev/`. `npm run build` generates `dist/` for release verification and packaging.
 
+`npm run build:opera` generates `dist-opera/` for Opera Add-ons. Pass a revision with `npm run build:opera -- 1` to append `.1` to the shared version. Open `opera://extensions` in Developer mode to load `dist-opera/`. The managed installation controls and automatic uninstall survey are features of the Chrome build.
+
 Useful commands:
 
 ```powershell

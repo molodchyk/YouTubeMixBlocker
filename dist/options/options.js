@@ -149,6 +149,7 @@ var lockStatus = document.getElementById("lockStatus");
 var pauseNotice = document.getElementById("pauseNotice");
 var exportPolicy = document.getElementById("exportPolicy");
 var error = document.getElementById("settingsError");
+document.getElementById("lockHeading").closest("section").hidden = false;
 var latest;
 var revision = 0;
 var schedulePauseEnd = createPauseTimer(renderPauseNotice);

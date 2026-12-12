@@ -33,6 +33,7 @@ const lockStatus = document.getElementById("lockStatus");
 const pauseNotice = document.getElementById("pauseNotice");
 const exportPolicy = document.getElementById("exportPolicy");
 const error = document.getElementById("settingsError");
+document.getElementById("lockHeading").closest("section").hidden = process.env.YMB_OPERA === true;
 
 let latest;
 let revision = 0;
