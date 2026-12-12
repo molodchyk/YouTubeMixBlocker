@@ -6,6 +6,7 @@ import test from "node:test";
 
 import {
   collectExplicitMixSignals,
+  collectStandaloneVideoSignals,
   evaluateBlockEligibility,
   getBlockEligibility,
   isPreviouslyHandledMix
@@ -187,6 +188,23 @@ test("keeps visible primary, title, and thumbnail RD actions blockable", () => {
     assert.equal(result.eligible, true, linkKind);
     assert.equal(result.reason, "visible-primary-rd-action", linkKind);
   }
+});
+
+test("keeps the plain video evidence when YouTube temporarily hides its thumbnail", () => {
+  const radioLink = { href: "https://www.youtube.com/watch?v=recording&list=RDrecording" };
+  const thumbnail = {
+    href: "https://www.youtube.com/watch?v=recording",
+    getBoundingClientRect: () => ({ height: 0, width: 0 })
+  };
+  const card = {
+    matches: () => false,
+    querySelector: () => null,
+    querySelectorAll: () => [radioLink, thumbnail]
+  };
+
+  assert.deepEqual(collectStandaloneVideoSignals(card, radioLink), ["link:standalone-video-action"]);
+  thumbnail.href = "https://www.youtube.com/watch?v=different";
+  assert.deepEqual(collectStandaloneVideoSignals(card, radioLink), []);
 });
 
 test("blocks a secondary RD link with an explicit Mix marker", () => {

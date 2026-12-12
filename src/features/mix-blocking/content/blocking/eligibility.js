@@ -104,7 +104,8 @@ export function collectStandaloneVideoSignals(
   if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some(link => {
     if (link === radioLink) return false;
     const { videoId, listId } = getMixUrlDetails(link.href);
-    return videoId === radioVideoId && !listId && isVisibleBox(link);
+    // YouTube can hide the plain thumbnail link while loading or showing a preview.
+    return videoId === radioVideoId && !listId;
   })) {
     signals.push("link:standalone-video-action");
   }

@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.6.2
+
+- Keeps YouTube Home cards and shelves in YouTube's order while hiding Mix cards. Loading thumbnails and inline previews no longer trigger extension-driven rearrangement.
+- Keeps regular video cards visible when YouTube briefly hides their plain video link.
+
 ## Version 1.6.1
 
 - Completes translations for the popup, pause controls, blocking settings, playback, and feedback email across all 69 Chrome locales.

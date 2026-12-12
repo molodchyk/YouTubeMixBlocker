@@ -4,4 +4,5 @@
 node_modules/
 secret/
 /dist-dev/
+/dist-opera/
 /.dev-build/

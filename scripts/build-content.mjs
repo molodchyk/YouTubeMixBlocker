@@ -17,7 +17,7 @@ const banner = [
   "// Copyright (C) 2023-2026 Oleksandr Molodchyk"
 ].join("\n");
 
-function createManifest(version, buildId, development) {
+function createManifest(version, buildId, development, opera) {
   const name = development ? "YouTube Mix Blocker (Dev)" : "__MSG_appName__";
   const permissions = ["activeTab", "storage"];
   if (development) permissions.push("alarms");
@@ -29,7 +29,7 @@ function createManifest(version, buildId, development) {
     version_name: version + "+" + buildId + (development ? "-dev" : ""),
     default_locale: "en",
     permissions,
-    storage: { managed_schema: "managed-blocking-schema.json" },
+    ...(!opera && { storage: { managed_schema: "managed-blocking-schema.json" } }),
     host_permissions: ["https://www.youtube.com/*"],
     background: {
       service_worker: development ? "dev-background.js" : "background.js",
@@ -64,7 +64,7 @@ function createManifest(version, buildId, development) {
   };
 }
 
-async function bundleJavaScript(entryPoint, outfile, format, environment) {
+async function bundleJavaScript(entryPoint, outfile, format, { environment, opera }) {
   await build({
     entryPoints: [entryPoint],
     outfile,
@@ -74,22 +74,35 @@ async function bundleJavaScript(entryPoint, outfile, format, environment) {
     target: "chrome120",
     legalComments: "none",
     minify: false,
+    minifySyntax: opera,
     sourcemap: false,
-    define: { "process.env.NODE_ENV": JSON.stringify(environment) },
+    define: {
+      "process.env.NODE_ENV": JSON.stringify(environment),
+      "process.env.YMB_OPERA": String(opera)
+    },
     banner: { js: banner }
   });
 }
 
-export async function buildChromeExtension(outputDirectory, { development = false } = {}) {
-  const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+export async function buildChromeExtension(outputDirectory, {
+  development = false,
+  opera = false,
+  operaRevision = ""
+} = {}) {
+  const { version: baseVersion } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+  if (operaRevision && (!opera || !/^[1-9]\d{0,4}$/.test(operaRevision) || Number(operaRevision) > 65535)) {
+    throw new Error("Provide an Opera package revision from 1 to 65535");
+  }
+  const version = operaRevision ? `${baseVersion}.${operaRevision}` : baseVersion;
   const buildId = createBuildId({
     buildScriptPath: scriptPath,
     root,
     sourceDirectory,
     additionalFiles: development ? [developmentWorker, developmentWatcher] : []
   });
-  const manifest = createManifest(version, buildId, development);
+  const manifest = createManifest(version, buildId, development, opera);
   const environment = development ? "development" : "production";
+  const bundleOptions = { environment, opera };
   await Promise.all(["popup", "options"].map(page => (
     mkdir(path.join(outputDirectory, page), { recursive: true })
   )));
@@ -99,26 +112,26 @@ export async function buildChromeExtension(outputDirectory, { development = fals
       path.join(sourceDirectory, "features/browsing-images/content/index.js"),
       path.join(outputDirectory, "browsing-images.js"),
       "iife",
-      environment
+      bundleOptions
     ),
     bundleJavaScript(
       path.join(sourceDirectory, "app/content/index.js"),
       path.join(outputDirectory, "content.js"),
       "iife",
-      environment
+      bundleOptions
     ),
     bundleJavaScript(
       path.join(sourceDirectory, "app/background/index.js"),
       path.join(outputDirectory, "background.js"),
       "esm",
-      environment
+      bundleOptions
     ),
     ...["popup", "options"].flatMap(page => [
       bundleJavaScript(
         path.join(sourceDirectory, "app", page, "index.js"),
         path.join(outputDirectory, page, page + ".js"),
         "esm",
-        environment
+        bundleOptions
       ),
       build({
         entryPoints: [path.join(sourceDirectory, "app", page, page + ".css")],
@@ -139,7 +152,7 @@ export async function buildChromeExtension(outputDirectory, { development = fals
       path.join(outputDirectory, "manifest.json"),
       JSON.stringify(manifest, null, 2) + "\n"
     ),
-    cp(
+    opera ? cp(path.join(root, "LICENSE"), path.join(outputDirectory, "LICENSE")) : cp(
       path.join(sourceDirectory, "chrome/managed-blocking-schema.json"),
       path.join(outputDirectory, manifest.storage.managed_schema)
     ),
@@ -166,8 +179,12 @@ export async function buildChromeExtension(outputDirectory, { development = fals
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === scriptPath) {
-  const outputDirectory = path.join(root, "dist");
+  const opera = process.argv[2] === "--opera";
+  const outputDirectory = path.join(root, opera ? "dist-opera" : "dist");
   await rm(outputDirectory, { recursive: true, force: true });
-  const versionName = await buildChromeExtension(outputDirectory);
-  console.log("Built dist/ for Chrome with ES modules (" + versionName + ").");
+  const versionName = await buildChromeExtension(outputDirectory, {
+    opera,
+    operaRevision: opera ? process.argv[3] : ""
+  });
+  console.log(`Built ${path.basename(outputDirectory)}/ for ${opera ? "Opera" : "Chrome"} (${versionName}).`);
 }

@@ -17,7 +17,6 @@ import {
   handleMixLink,
   restoreRecycledBlockedRenderers
 } from "./blocking/blocker.js";
-import { maintainHomeGrids } from "./grid/compaction.js";
 import { getCurrentSurface, isInVideoPreview } from "./surface.js";
 import { findPotentialCard } from "./targetResolver.js";
 
@@ -169,5 +168,4 @@ export function scanForMixes(
   if (summary.blocked) {
     console.log("Mixes removed in pass:", summary.blocked);
   }
-  maintainHomeGrids(roots, () => getRules().recommendations);
 }

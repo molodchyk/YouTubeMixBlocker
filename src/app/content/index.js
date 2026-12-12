@@ -16,8 +16,6 @@ import {
   normalizeMixScanRoot,
   resetBlockedMixKeys,
   scanForMixes,
-  clearHomeGridOrder,
-  maintainHomeGrids,
   setEndScreenBlockingStyleEnabled
 } from "../../features/mix-blocking/content/index.js";
 import {
@@ -109,7 +107,6 @@ function start() {
   registerContentRuntimeMessages({
     onReset: () => onNavigation("counter-reset", true)
   });
-  window.addEventListener("resize", () => maintainHomeGrids(document, () => getRules().recommendations));
   onNavigation("initial-load");
 }
 
@@ -124,7 +121,6 @@ function applyBlockingRules() {
   setEndScreenBlockingStyleEnabled(rules.endScreen);
   if (!previous) return start();
 
-  if (!rules.recommendations) clearHomeGridOrder();
   if (!navigationScanGate.defer()) scanForMixes(document, {}, getRules);
 }
 

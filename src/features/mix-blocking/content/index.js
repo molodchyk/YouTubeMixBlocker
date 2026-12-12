@@ -11,5 +11,4 @@ export {
   normalizeMixScanRoot
 } from "./scanRoots.js";
 export { scanForMixes } from "./scanner.js";
-export { clearHomeGridOrder, maintainHomeGrids } from "./grid/compaction.js";
 export { setEndScreenBlockingStyleEnabled } from "./styles.js";
