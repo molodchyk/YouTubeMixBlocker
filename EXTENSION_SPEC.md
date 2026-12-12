@@ -44,9 +44,9 @@ This document records Chrome behavior that should stay stable across releases, e
   or when the renderer has an explicit Mix marker such as a radio renderer,
   `content-id-RD`, `data-is-mix`, `list-type=mix`, or an exact system Mix label or overlay.
 - A single-video thumbnail, a standard video duration overlay, or another
-  visible standalone title or thumbnail action for the same video establishes a standalone card when
+  standalone title or thumbnail action for the same video establishes a standalone card when
   its renderer has no Mix or collection evidence. The card stays visible and
-  its radio parameters can be cleaned during navigation.
+  its radio parameters can be cleaned during navigation. A matching plain link still counts when a thumbnail or preview transition hides it.
 - YouTube's inline video preview and its loader are outside the recommendation surfaces.
 - A lone hidden or secondary RD link must not remove an otherwise ordinary
   renderer. It is retained as a bounded unresolved diagnostic candidate with
@@ -56,7 +56,7 @@ This document records Chrome behavior that should stay stable across releases, e
 - A semantic list item or article can be hidden when it carries its own explicit Mix marker and its playable links identify one Mix. Containers with competing playback destinations remain visible.
 - The browser's navigation event triggers link cleanup even when YouTube changes the page URL without emitting a YouTube navigation event. Site events also trigger checks during renderer changes.
 - Link cleanup requires a watch URL with a selected video. It removes the Mix playlist and its index while preserving the timestamp.
-- Automatic scans select plausible playlist links. Home layout work is coalesced per animation frame and bounded to the early feed.
+- Automatic scans select plausible playlist links. YouTube controls Home's card and shelf order.
 - Keep hidden renderers attached so changes to the blocking rules can restore them.
 - Every handled card produces an explicit decision/action record before the page is modified.
 - A record includes the trigger link, target-resolution strategy, action, surface, Mix/video identifiers, visible card metadata, selected element identity and visibility data, and bounded DOM structure.
@@ -81,21 +81,11 @@ This document records Chrome behavior that should stay stable across releases, e
 - **Open video** opens a plain YouTube watch URL for a hidden card with an unambiguous video ID. Reapplying blocking to the same Mix placement on the same renderer does not count it twice.
 - **Email feedback** shows Gmail and Outlook web links and a selectable developer address. The links pass a generic subject and prompt. The user chooses whether to paste the reviewed page log.
 
-## Home Grid Gap Handling
+## Home Grid Behavior
 
-On YouTube's home grid, Mix cards must be soft-collapsed and the early grid rows must be visually compacted without moving DOM nodes.
-
-Rules:
-
-- Keep `ytd-rich-item-renderer` nodes in DOM order. Do not move lower cards upward with DOM insertion APIs.
-- Avoid hard-removing normal rich-item Mix renderers on the home grid; YouTube may refill/re-render the same items and still leave row gaps.
-- Preserve rich-item shells through loading so YouTube can fill them with recommendations.
-- Use bounded visual compaction with flex `order` only for the early visible home-feed rows where Mix gaps appear.
-- Treat soft-blocked Mix items, unhydrated rich items, and ad-blocker hollow rich items as unavailable layout slots.
-- Treat a rich item as usable only when its outer box and visible link/thumbnail area are present.
-- Re-run bounded compaction on later grid mutations, because YouTube can hydrate replacement cards after the first removal pass.
-- Do not apply whole-feed ordering or delayed broad compaction near the continuation loader; that can cause visible scroll jumps when the user reaches the bottom before YouTube finishes loading.
-- Mark extension-applied ordering with a private attribute and update by diffing desired order values to minimize layout churn.
+- Soft-collapse recognized Mix renderers so the blocking rules can restore them.
+- Preserve YouTube's card and shelf order as thumbnails, previews, and continuation items load.
+- Keep loading shells attached so YouTube can fill them with recommendations.
 
 ## Watch Sidebar Behavior
 
