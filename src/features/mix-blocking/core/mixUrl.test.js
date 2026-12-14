@@ -8,6 +8,7 @@ import {
   getMixKey,
   getMixListId,
   getMixUrlDetails,
+  getWatchOrPlaylistLink,
   getWatchOrPlaylistListId,
   isMixUrl
 } from "./mixUrl.js";
@@ -32,6 +33,32 @@ test("does not classify ordinary playlists as Mixes", () => {
   assert.equal(isMixUrl(playlistUrl, baseUrl), false);
   assert.equal(getMixListId(playlistUrl, baseUrl), "");
   assert.equal(getCleanMixUrl(playlistUrl, baseUrl), playlistUrl);
+});
+
+test("keeps editorial Music playlists and their individual tracks intact", () => {
+  const listId = "RDCLAK5uy_example";
+  for (const path of [
+    "/playlist?list=" + listId + "&playnext=1",
+    "/watch?v=track&list=" + listId + "&index=3&t=71s#chapter",
+    "/watch?v=track&%6cist=%52DCLAK5uy_example"
+  ]) {
+    assert.deepEqual(getWatchOrPlaylistLink(path, baseUrl), { listId, isMix: false });
+    assert.equal(getWatchOrPlaylistListId(path, baseUrl), listId);
+    assert.equal(getMixListId(path, baseUrl), "");
+    assert.equal(isMixUrl(path), false);
+    assert.equal(getCleanMixUrl(path, baseUrl), path);
+  }
+});
+
+test("still cleans an explicitly started radio and genuine Mix variants", () => {
+  for (const suffix of [
+    "RDCLAK5uy_example&start_radio=1", "RDtrack", "RDMM", "RDATexample", "RDEMexample"
+  ]) {
+    const path = "/watch?v=track&list=" + suffix + "&index=3&t=71s";
+    assert.equal(getWatchOrPlaylistLink(path, baseUrl).isMix, true);
+    assert.equal(isMixUrl(path), true);
+    assert.equal(getCleanMixUrl(path, baseUrl), "/watch?v=track&t=71s");
+  }
 });
 
 test("cleans absolute and relative Mix watch URLs", () => {

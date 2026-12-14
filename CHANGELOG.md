@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 1.6.3
+
+- Keeps individual songs visible in search while YouTube loads their duration badges, even when both the title and thumbnail start a radio session.
+- Keeps numbered YouTube Music playlists visible by default and preserves their queue when you open a track. **Hide playlist cards too** still hides those recommendations.
+- Keeps automatic Mix cards hidden and removes radio parameters when you choose an individual video.
+
 ## Version 1.6.2
 
 - Keeps YouTube Home cards and shelves in YouTube's order while hiding Mix cards. Loading thumbnails and inline previews no longer trigger extension-driven rearrangement.

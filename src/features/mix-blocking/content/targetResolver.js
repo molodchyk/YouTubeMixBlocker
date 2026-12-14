@@ -3,7 +3,7 @@
 
 import { findEndScreenSuggestion } from "./surface.js";
 import { getCardLinkKind, getPrimaryCardLink } from "./evidence.js";
-import { getMixUrlDetails, getWatchOrPlaylistListId } from "../core/mixUrl.js";
+import { getMixUrlDetails, getWatchOrPlaylistLink } from "../core/mixUrl.js";
 
 export const PLAYLIST_RENDERER_SELECTOR =
   "ytd-playlist-renderer, ytd-grid-playlist-renderer, ytd-compact-playlist-renderer";
@@ -16,15 +16,16 @@ function findSemanticMixCard(link) {
   if (getCardLinkKind(link, getPrimaryCardLink(card)) === "secondary") return null;
 
   const url = window.location.href;
-  const listId = getWatchOrPlaylistListId(link.getAttribute("href"), url);
-  if (!listId.startsWith("RD")) return null;
+  const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), url);
+  if (!isMix) return null;
   const actions = card.querySelectorAll("a[href]");
   if (actions.length > 12) return null;
   const videoIds = new Set();
   for (const action of actions) {
     const details = getMixUrlDetails(action.href, url);
     if (!details.videoId && !details.listId) continue;
-    if (getWatchOrPlaylistListId(action.getAttribute("href"), url) !== listId) return null;
+    const target = getWatchOrPlaylistLink(action.getAttribute("href"), url);
+    if (!target.isMix || target.listId !== listId) return null;
     if (details.videoId) videoIds.add(details.videoId);
     if (videoIds.size > 1) return null;
   }

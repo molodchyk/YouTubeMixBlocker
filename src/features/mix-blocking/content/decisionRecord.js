@@ -19,7 +19,7 @@ import {
 import { getMixUrlDetails } from "../core/mixUrl.js";
 import { getEndScreenPositionInfo } from "./surface.js";
 
-const BLOCK_RULE_VERSION = 5;
+const BLOCK_RULE_VERSION = 6;
 
 export function createBlockDecisionRecord(
   link,

@@ -411,26 +411,35 @@
 
   // src/features/mix-blocking/core/mixUrl.js
   var PLAYLIST_LINK_SELECTOR = "a[href*='list='], a[href*='%']";
+  var MUSIC_PLAYLIST_PREFIX = "RDCLAK5uy_";
+  var NO_LIST = Object.freeze({ listId: "", isMix: false });
+  function isMixListId(listId, startRadio = false) {
+    return Boolean(listId?.startsWith("RD") && (startRadio || !listId.startsWith(MUSIC_PLAYLIST_PREFIX)));
+  }
+  function classifyList(url) {
+    const listId = url.searchParams.get("list") || "";
+    const isMix = isMixListId(listId, url.searchParams.get("start_radio") === "1");
+    return { listId, isMix };
+  }
   function isYouTubeWebUrl(url) {
     return ["http:", "https:"].includes(url.protocol) && ["youtube.com", "www.youtube.com"].includes(url.hostname);
   }
-  function getWatchOrPlaylistListId(value, baseUrl) {
-    if (typeof value !== "string" || !value.split("#", 1)[0].includes("?")) return "";
+  function getWatchOrPlaylistLink(value, baseUrl) {
+    if (typeof value !== "string" || !value.split("#", 1)[0].includes("?")) return NO_LIST;
     try {
       const url = new URL(value, baseUrl);
-      if (!isYouTubeWebUrl(url) || !["/watch", "/playlist"].includes(url.pathname)) return "";
-      return url.searchParams.get("list") || "";
+      if (!isYouTubeWebUrl(url) || !["/watch", "/playlist"].includes(url.pathname)) return NO_LIST;
+      return classifyList(url);
     } catch (_error) {
-      return "";
+      return NO_LIST;
     }
   }
   function getMixListId(value, baseUrl) {
     try {
-      const url = new URL(value, baseUrl);
-      const listId = url.searchParams.get("list") || "";
-      return listId.startsWith("RD") ? listId : "";
+      const { listId, isMix } = classifyList(new URL(value, baseUrl || "https://www.youtube.com/"));
+      return isMix ? listId : "";
     } catch (_error) {
-      return /[?&]list=RD/.test(String(value)) ? "RD" : "";
+      return "";
     }
   }
   function isMixUrl(value, baseUrl) {
@@ -467,8 +476,7 @@
     try {
       const rawValue = String(value);
       const url = new URL(rawValue, baseUrl);
-      const list = url.searchParams.get("list");
-      if (!isYouTubeWebUrl(url) || url.pathname !== "/watch" || !url.searchParams.get("v") || !list?.startsWith("RD")) return value;
+      if (!isYouTubeWebUrl(url) || url.pathname !== "/watch" || !url.searchParams.get("v") || !classifyList(url).isMix) return value;
       url.searchParams.delete("list");
       url.searchParams.delete("start_radio");
       url.searchParams.delete("index");
@@ -865,7 +873,7 @@
   }
 
   // src/features/mix-blocking/content/decisionRecord.js
-  var BLOCK_RULE_VERSION = 5;
+  var BLOCK_RULE_VERSION = 6;
   function createBlockDecisionRecord(link, surface, target, eligibility = null) {
     const details = getMixUrlDetails(link.href, window.location.href);
     const label = getTextSummary(
@@ -975,10 +983,11 @@
   }
 
   // src/features/mix-blocking/content/blocking/eligibility.js
+  var RD_MARKER_SELECTOR = '[class*="content-id-RD"]:not([class*="content-id-' + MUSIC_PLAYLIST_PREFIX + '"])';
   var EXPLICIT_ATTRIBUTE_SELECTORS = [
     ["attribute:data-is-mix", '[data-is-mix="true"]'],
     ["attribute:list-type=mix", '[list-type="mix" i]'],
-    ["dom:content-id-RD", '[class*="content-id-RD"]'],
+    ["dom:content-id-RD", RD_MARKER_SELECTOR],
     ["overlay:mix", '[class*="listlabel-mix"]'],
     ["renderer:radio", "ytd-radio-renderer, ytd-compact-radio-renderer"]
   ];
@@ -1033,10 +1042,26 @@
     if (hasExactSystemMixLabel(element)) signals.push("label:system-mix");
     return signals;
   }
+  function isRadioLinkedSearchVideo(element, videoId, listId) {
+    if (!videoId || listId !== "RD" + videoId || !element?.matches?.("ytd-video-renderer")) {
+      return false;
+    }
+    if (!element.querySelector("ytd-channel-name")) return false;
+    const title = element.querySelector("a#video-title[href]");
+    const thumbnail = element.querySelector("ytd-thumbnail a#thumbnail[href]");
+    return [title, thumbnail].every((action) => {
+      if (!action) return false;
+      const details = getMixUrlDetails(action.href);
+      return details.videoId === videoId && details.listId === listId;
+    });
+  }
   function collectStandaloneVideoSignals(element, radioLink) {
     if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) return [];
     const signals = VIDEO_THUMBNAIL_SIGNALS.filter(([, selector]) => matchesOrContains(element, selector)).map(([signal]) => signal);
-    const radioVideoId = getMixUrlDetails(radioLink.href).videoId;
+    const { videoId: radioVideoId, listId: radioListId } = getMixUrlDetails(radioLink.href);
+    if (!signals.length && isRadioLinkedSearchVideo(element, radioVideoId, radioListId)) {
+      signals.push("renderer:single-search-video");
+    }
     if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some((link) => {
       if (link === radioLink) return false;
       const { videoId, listId } = getMixUrlDetails(link.href);
@@ -1113,15 +1138,16 @@
     if (!card.matches("[data-is-mix='true'], [list-type='mix' i]")) return null;
     if (getCardLinkKind(link, getPrimaryCardLink(card)) === "secondary") return null;
     const url = window.location.href;
-    const listId = getWatchOrPlaylistListId(link.getAttribute("href"), url);
-    if (!listId.startsWith("RD")) return null;
+    const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), url);
+    if (!isMix) return null;
     const actions = card.querySelectorAll("a[href]");
     if (actions.length > 12) return null;
     const videoIds = /* @__PURE__ */ new Set();
     for (const action of actions) {
       const details = getMixUrlDetails(action.href, url);
       if (!details.videoId && !details.listId) continue;
-      if (getWatchOrPlaylistListId(action.getAttribute("href"), url) !== listId) return null;
+      const target = getWatchOrPlaylistLink(action.getAttribute("href"), url);
+      if (!target.isMix || target.listId !== listId) return null;
       if (details.videoId) videoIds.add(details.videoId);
       if (videoIds.size > 1) return null;
     }
@@ -1274,8 +1300,8 @@
     const blockedMixKey = getBlockedRendererMixKey(element);
     const playlist = originalStates.get(element)?.kind === "playlist";
     const matchingLinks = getLinks(element).filter((link) => {
-      const listId = getWatchOrPlaylistListId(link.getAttribute("href"), baseUrl);
-      return listId && listId.startsWith("RD") !== playlist && getMixKey(link.href, baseUrl) === blockedMixKey;
+      const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), baseUrl);
+      return listId && isMix !== playlist && getMixKey(link.href, baseUrl) === blockedMixKey;
     });
     if (matchingLinks.length === 0) return true;
     return !withSoftBlockTemporarilyDisabled(
@@ -1288,7 +1314,7 @@
       return false;
     }
     const href = element.getAttribute("href");
-    return Boolean(href) && !getWatchOrPlaylistListId(href, baseUrl).startsWith("RD");
+    return Boolean(href) && !getWatchOrPlaylistLink(href, baseUrl).isMix;
   }
   function restoreAttributeIfUnchanged(element, name, appliedValue, original) {
     const currentPresent = element.hasAttribute(name);
@@ -1444,8 +1470,7 @@
     captureCandidate = true,
     rules = STRICT_BLOCKING_RULES
   } = {}) {
-    const listId = getWatchOrPlaylistListId(link.getAttribute("href"), window.location.href);
-    const isMix = listId.startsWith("RD");
+    const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), window.location.href);
     if (!listId || !isMix && !rules.hidePlaylistCards) return noMatch;
     const surface = getLinkSurface(link);
     if (!rules[surface] || isInVideoPreview(link) || isInPlaybackQueue(link)) return noMatch;
@@ -1576,7 +1601,7 @@
     return hash.toString(16).padStart(16, "0");
   }
   function createManualCandidateFingerprint(snapshot, surface, baseUrl, placementKey = "") {
-    const mixLink = snapshot?.links?.find((link) => String(link.listId || "").startsWith("RD"));
+    const mixLink = snapshot?.links?.find((link) => isMixListId(String(link.listId || ""), link.startRadio));
     const stableKey = mixLink ? `rd:${mixLink.videoId || ""}:${mixLink.listId}` : canonicalizeUrl(snapshot?.primaryLink?.url, baseUrl) || [
       snapshot?.identity?.tag,
       snapshot?.identity?.id,
@@ -1703,7 +1728,7 @@
   function collectMatchedSignals(card, radioLink, systemLabel) {
     const definitions = [
       ["url:list=RD", radioLink],
-      ["dom:content-id-RD", findMatch(card, '[class*="content-id-RD"]')],
+      ["dom:content-id-RD", findMatch(card, RD_MARKER_SELECTOR)],
       ["attribute:data-is-mix", findMatch(card, '[data-is-mix="true"]')],
       ["attribute:list-type=mix", findMatch(card, '[list-type="mix" i]')],
       ["renderer:radio", card.matches?.("ytd-radio-renderer, ytd-compact-radio-renderer") ? card : card.querySelector("ytd-radio-renderer, ytd-compact-radio-renderer")],
@@ -1724,7 +1749,7 @@
     const analysis = analyzeManualCandidate({
       hasMixUrl: Boolean(radioLink),
       hasStandaloneVideoEvidence: standaloneSignals.length > 0,
-      hasRdMarker: matchesOrContains2(card, '[class*="content-id-RD"]'),
+      hasRdMarker: matchesOrContains2(card, RD_MARKER_SELECTOR),
       hasDataMix: matchesOrContains2(card, '[data-is-mix="true"]'),
       hasMixListType: matchesOrContains2(card, '[list-type="mix" i]'),
       hasRadioRenderer: /radio-renderer/i.test(identityText) || matchesOrContains2(card, "ytd-radio-renderer, ytd-compact-radio-renderer"),
@@ -2027,10 +2052,10 @@
         ...card.matches?.(PLAYLIST_LINK_SELECTOR) ? [card] : [],
         ...card.querySelectorAll(PLAYLIST_LINK_SELECTOR)
       ];
-      if (links.some((link) => getWatchOrPlaylistListId(
+      if (links.some((link) => getWatchOrPlaylistLink(
         link.getAttribute("href"),
         window.location.href
-      ).startsWith("RD"))) return;
+      ).isMix)) return;
       cards.add(card);
       detected += 1;
       if (!budget.hasCapacity()) {

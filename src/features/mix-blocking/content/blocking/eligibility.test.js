@@ -190,6 +190,57 @@ test("keeps visible primary, title, and thumbnail RD actions blockable", () => {
   }
 });
 
+function searchVideo() {
+  const href = "https://www.youtube.com/watch?v=song&list=RDsong&start_radio=1";
+  const title = { href }, thumbnail = { href };
+  const nodes = new Map([
+    ["ytd-channel-name", {}],
+    ["a#video-title[href]", title],
+    ["ytd-thumbnail a#thumbnail[href]", thumbnail]
+  ]);
+  const card = {
+    matches: selector => selector === "ytd-video-renderer",
+    querySelector: selector => nodes.get(selector) || null,
+    querySelectorAll: () => []
+  };
+  return { card, title, thumbnail, nodes };
+}
+
+test("keeps a radio-linked search video before the duration overlay loads", () => {
+  const { card, title, thumbnail } = searchVideo();
+  for (const link of [title, thumbnail]) {
+    const result = getBlockEligibility(link, card, { assumeTriggerVisible: true });
+    assert.equal(result.eligible, false);
+    assert.deepEqual(result.standaloneSignals, ["renderer:single-search-video"]);
+  }
+});
+
+test("requires matching video, radio seed, channel and both actions", () => {
+  const { card, title, thumbnail, nodes } = searchVideo();
+  const get = () => collectStandaloneVideoSignals(card, thumbnail);
+  title.href = "https://www.youtube.com/watch?v=other&list=RDother";
+  assert.deepEqual(get(), []);
+  title.href = thumbnail.href;
+  nodes.delete("ytd-channel-name");
+  assert.deepEqual(get(), []);
+  nodes.set("ytd-channel-name", {});
+  title.href = thumbnail.href = "https://www.youtube.com/watch?v=song&list=RDMM";
+  assert.deepEqual(get(), []);
+  title.href = thumbnail.href = "https://www.youtube.com/watch?v=song&list=RDsong";
+  nodes.delete("a#video-title[href]");
+  assert.deepEqual(get(), []);
+});
+
+test("explicit Mix markers and collection stacks override a matching search pair", () => {
+  const { card, title, nodes } = searchVideo();
+  nodes.set('[data-is-mix="true"]', {});
+  assert.equal(getBlockEligibility(title, card, { assumeTriggerVisible: true }).eligible, true);
+  nodes.delete('[data-is-mix="true"]');
+  const original = card.querySelector;
+  card.querySelector = s => s.includes("yt-collection-thumbnail-view-model") ? {} : original(s);
+  assert.deepEqual(collectStandaloneVideoSignals(card, title), []);
+});
+
 test("keeps the plain video evidence when YouTube temporarily hides its thumbnail", () => {
   const radioLink = { href: "https://www.youtube.com/watch?v=recording&list=RDrecording" };
   const thumbnail = {

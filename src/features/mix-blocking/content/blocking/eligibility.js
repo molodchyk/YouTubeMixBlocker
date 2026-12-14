@@ -5,7 +5,7 @@ import {
   getTextSummary,
   isVisibleBox
 } from "../../../../platform/dom/elementState.js";
-import { getMixUrlDetails } from "../../core/mixUrl.js";
+import { getMixUrlDetails, MUSIC_PLAYLIST_PREFIX } from "../../core/mixUrl.js";
 import {
   getCardLinkKind,
   getPrimaryCardLink,
@@ -14,10 +14,13 @@ import {
 } from "../evidence.js";
 import { findEndScreenSuggestion } from "../surface.js";
 
+export const RD_MARKER_SELECTOR =
+  '[class*="content-id-RD"]:not([class*="content-id-' + MUSIC_PLAYLIST_PREFIX + '"])';
+
 const EXPLICIT_ATTRIBUTE_SELECTORS = [
   ["attribute:data-is-mix", "[data-is-mix=\"true\"]"],
   ["attribute:list-type=mix", "[list-type=\"mix\" i]"],
-  ["dom:content-id-RD", "[class*=\"content-id-RD\"]"],
+  ["dom:content-id-RD", RD_MARKER_SELECTOR],
   ["overlay:mix", "[class*=\"listlabel-mix\"]"],
   ["renderer:radio", "ytd-radio-renderer, ytd-compact-radio-renderer"]
 ];
@@ -90,6 +93,22 @@ export function collectExplicitMixSignals(element) {
   return signals;
 }
 
+// Search results can receive a radio URL on both actions before YouTube
+// loads a duration badge. Hiding them can prevent that badge from loading.
+function isRadioLinkedSearchVideo(element, videoId, listId) {
+  if (!videoId || listId !== "RD" + videoId || !element?.matches?.("ytd-video-renderer")) {
+    return false;
+  }
+  if (!element.querySelector("ytd-channel-name")) return false;
+  const title = element.querySelector("a#video-title[href]");
+  const thumbnail = element.querySelector("ytd-thumbnail a#thumbnail[href]");
+  return [title, thumbnail].every(action => {
+    if (!action) return false;
+    const details = getMixUrlDetails(action.href);
+    return details.videoId === videoId && details.listId === listId;
+  });
+}
+
 export function collectStandaloneVideoSignals(
   element,
   radioLink
@@ -100,7 +119,10 @@ export function collectStandaloneVideoSignals(
     .filter(([, selector]) => matchesOrContains(element, selector))
     .map(([signal]) => signal);
 
-  const radioVideoId = getMixUrlDetails(radioLink.href).videoId;
+  const { videoId: radioVideoId, listId: radioListId } = getMixUrlDetails(radioLink.href);
+  if (!signals.length && isRadioLinkedSearchVideo(element, radioVideoId, radioListId)) {
+    signals.push("renderer:single-search-video");
+  }
   if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some(link => {
     if (link === radioLink) return false;
     const { videoId, listId } = getMixUrlDetails(link.href);

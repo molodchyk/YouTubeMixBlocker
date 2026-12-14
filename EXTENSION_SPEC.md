@@ -39,6 +39,7 @@ This document records Chrome behavior that should stay stable across releases, e
 ## Mix Detection
 
 - A Mix recommendation link carries its own `list=RD...` query parameter on a YouTube watch or playlist destination.
+- Numbered YouTube Music playlists with IDs starting in `RDCLAK5uy_` use normal playlist rules and keep their watch queue. A link that explicitly sets `start_radio=1` still requests radio playback.
 - A renderer with an RD link is block-eligible when the URL is a visible primary,
   title, or thumbnail action, when the target is a known end-screen RD anchor,
   or when the renderer has an explicit Mix marker such as a radio renderer,
@@ -47,6 +48,7 @@ This document records Chrome behavior that should stay stable across releases, e
   standalone title or thumbnail action for the same video establishes a standalone card when
   its renderer has no Mix or collection evidence. The card stays visible and
   its radio parameters can be cleaned during navigation. A matching plain link still counts when a thumbnail or preview transition hides it.
+- Before a search result loads its duration, a video renderer with a channel and matching title and thumbnail links to the same video and its own radio seed also counts as a single video. Explicit Mix markers and collection thumbnails take precedence.
 - YouTube's inline video preview and its loader are outside the recommendation surfaces.
 - A lone hidden or secondary RD link must not remove an otherwise ordinary
   renderer. It is retained as a bounded unresolved diagnostic candidate with

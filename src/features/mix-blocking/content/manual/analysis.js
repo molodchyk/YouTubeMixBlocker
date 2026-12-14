@@ -8,7 +8,7 @@ import {
 } from "../../../../platform/dom/elementState.js";
 import { analyzeManualCandidate } from "../../core/manualCandidate.js";
 import { isMixUrl } from "../../core/mixUrl.js";
-import { collectStandaloneVideoSignals } from "../blocking/eligibility.js";
+import { collectStandaloneVideoSignals, RD_MARKER_SELECTOR } from "../blocking/eligibility.js";
 import { findEndScreenSuggestion } from "../surface.js";
 
 export const MANUAL_CARD_SELECTOR = [
@@ -143,7 +143,7 @@ function findMatch(card, selector) {
 function collectMatchedSignals(card, radioLink, systemLabel) {
   const definitions = [
     ["url:list=RD", radioLink],
-    ["dom:content-id-RD", findMatch(card, "[class*=\"content-id-RD\"]")],
+    ["dom:content-id-RD", findMatch(card, RD_MARKER_SELECTOR)],
     ["attribute:data-is-mix", findMatch(card, "[data-is-mix=\"true\"]")],
     ["attribute:list-type=mix", findMatch(card, "[list-type=\"mix\" i]")],
     ["renderer:radio", card.matches?.("ytd-radio-renderer, ytd-compact-radio-renderer")
@@ -173,7 +173,7 @@ export function analyzeManualCard(card) {
   const analysis = analyzeManualCandidate({
     hasMixUrl: Boolean(radioLink),
     hasStandaloneVideoEvidence: standaloneSignals.length > 0,
-    hasRdMarker: matchesOrContains(card, "[class*=\"content-id-RD\"]"),
+    hasRdMarker: matchesOrContains(card, RD_MARKER_SELECTOR),
     hasDataMix: matchesOrContains(card, "[data-is-mix=\"true\"]"),
     hasMixListType: matchesOrContains(card, "[list-type=\"mix\" i]"),
     hasRadioRenderer: /radio-renderer/i.test(identityText) ||

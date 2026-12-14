@@ -3,33 +3,51 @@
 
 export const PLAYLIST_LINK_SELECTOR = "a[href*='list='], a[href*='%']";
 
+// YouTube Music also uses the RD namespace for its numbered editorial
+// playlists. An explicit radio action on one still starts a Mix.
+export const MUSIC_PLAYLIST_PREFIX = "RDCLAK5uy_";
+const NO_LIST = Object.freeze({ listId: "", isMix: false });
+
+export function isMixListId(listId, startRadio = false) {
+  return Boolean(listId?.startsWith("RD") &&
+    (startRadio || !listId.startsWith(MUSIC_PLAYLIST_PREFIX)));
+}
+
+function classifyList(url) {
+  const listId = url.searchParams.get("list") || "";
+  const isMix = isMixListId(listId, url.searchParams.get("start_radio") === "1");
+  return { listId, isMix };
+}
+
 function isYouTubeWebUrl(url) {
   return ["http:", "https:"].includes(url.protocol) &&
     ["youtube.com", "www.youtube.com"].includes(url.hostname);
 }
 
-export function getWatchOrPlaylistListId(value, baseUrl) {
-  if (typeof value !== "string" || !value.split("#", 1)[0].includes("?")) return "";
+export function getWatchOrPlaylistLink(value, baseUrl) {
+  if (typeof value !== "string" || !value.split("#", 1)[0].includes("?")) return NO_LIST;
   try {
     const url = new URL(value, baseUrl);
     if (
       !isYouTubeWebUrl(url) ||
       !["/watch", "/playlist"].includes(url.pathname)
-    ) return "";
-    return url.searchParams.get("list") || "";
+    ) return NO_LIST;
+    return classifyList(url);
   } catch (_error) {
-    return "";
+    return NO_LIST;
   }
+}
+
+export function getWatchOrPlaylistListId(value, baseUrl) {
+  return getWatchOrPlaylistLink(value, baseUrl).listId;
 }
 
 export function getMixListId(value, baseUrl) {
   try {
-    const url = new URL(value, baseUrl);
-    const listId = url.searchParams.get("list") || "";
-
-    return listId.startsWith("RD") ? listId : "";
+    const { listId, isMix } = classifyList(new URL(value, baseUrl || "https://www.youtube.com/"));
+    return isMix ? listId : "";
   } catch (_error) {
-    return /[?&]list=RD/.test(String(value)) ? "RD" : "";
+    return "";
   }
 }
 
@@ -73,13 +91,12 @@ export function getCleanMixUrl(value, baseUrl) {
   try {
     const rawValue = String(value);
     const url = new URL(rawValue, baseUrl);
-    const list = url.searchParams.get("list");
 
     if (
       !isYouTubeWebUrl(url) ||
       url.pathname !== "/watch" ||
       !url.searchParams.get("v") ||
-      !list?.startsWith("RD")
+      !classifyList(url).isMix
     ) return value;
 
     url.searchParams.delete("list");

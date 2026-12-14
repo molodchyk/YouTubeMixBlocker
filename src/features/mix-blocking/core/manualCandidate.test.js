@@ -114,6 +114,20 @@ test("uses a stable manual fingerprint independent of capture request order", ()
   assert.equal(second, first);
 });
 
+test("keeps editorial playlist context separate from an explicit radio action", () => {
+  const link = { videoId: "song", listId: "RDCLAK5uy_example", startRadio: false };
+  const snapshot = {
+    links: [link],
+    primaryLink: { url: "/playlist?list=RDCLAK5uy_example" }
+  };
+  const fingerprint = () => createManualCandidateFingerprint(
+    snapshot, "search", "https://www.youtube.com/"
+  );
+  assert.equal(fingerprint(), "manual:search:/playlist?list=RDCLAK5uy_example");
+  link.startRadio = true;
+  assert.equal(fingerprint(), "manual:search:rd:song:RDCLAK5uy_example");
+});
+
 test("keeps duplicate placements distinct while each placement stays stable", () => {
   const snapshot = {
     links: [{ videoId: "abc", listId: "RDabc" }]

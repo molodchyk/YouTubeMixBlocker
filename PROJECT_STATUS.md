@@ -157,7 +157,21 @@ The extension is intended to:
   - Confirm a soft-hidden renderer recycled to an ordinary video becomes visible again, while a renderer recycled to a new `RD...` Mix is blocked and recorded.
   - Verify page logs contain build/session/environment/communication data and explicit dropped-event/candidate/byte-budget counts.
 
-## Open Investigation
+## Search and Music checks on 14 December 2026
+
+Version 1.6.2 could hide a song before its duration loaded when both search
+links opened a radio session for that video. On the Spanish Music page it
+also hid 28 numbered editorial playlists and removed the queue when starting
+a track. Both problems were reproduced in a signed-out browser.
+
+With `1.6.3+0d7365fa7959`, all 162 ordinary radio-linked results observed
+across Spanish, Latin American Spanish and English searches stayed visible.
+All three Mix placements were hidden. Opening a song played the selected
+video without starting a Mix. All 28 Music playlists stayed visible by
+default, followed the optional playlist rule and kept the queue on playback.
+The same build passed 112 automated tests and 69 runtime locale checks.
+
+## Earlier investigations and open questions
 
 - **Live watch-page reproduction, 3 December 2026.** On a public lofi watch
   page, isolated Chromium running `1.5.4+8300f0b06979` collapsed 19 of 20
@@ -186,14 +200,13 @@ The extension is intended to:
   watch sidebar, end-screen and watch URL fixtures passed, along with all
   82 automated tests.
 
-- High priority: Chrome 1.5.3 uninstall feedback contains a cluster of reports
+- Chrome 1.5.3 uninstall feedback contains a cluster of reports
   that ordinary songs and music videos are being blocked. Seven of 17 users
   selected `blocked_incorrectly`; four written reports explicitly describe
   broad music-video false positives. One additional report says Mixes remained
-  visible while search results were removed. Schema-v2 page diagnostics are
-  intended to distinguish expected Mix-card blocking from browser/DOM-specific
-  false positives, missed candidates, and target-resolution mistakes before
-  product behavior is changed.
+  visible while search results were removed. Use schema-v2 page diagnostics
+  for remaining cases. The reports alone cannot establish which earlier
+  layouts had the same causes as the cases reproduced above.
   The original submissions are in the private project archive.
 
 ## Missing / Planned

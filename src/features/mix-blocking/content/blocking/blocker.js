@@ -3,7 +3,7 @@
 
 import { sendRuntimeMessage } from "../../../../platform/chrome/runtime.js";
 import { STRICT_BLOCKING_RULES } from "../../../blocking-settings/core/model.js";
-import { getMixKey, getWatchOrPlaylistListId } from "../../core/mixUrl.js";
+import { getMixKey, getWatchOrPlaylistLink } from "../../core/mixUrl.js";
 import {
   createBlockDecisionRecord,
   createUnresolvedCandidate
@@ -99,8 +99,7 @@ export function handleMixLink(link, {
   captureCandidate = true,
   rules = STRICT_BLOCKING_RULES
 } = {}) {
-  const listId = getWatchOrPlaylistListId(link.getAttribute("href"), window.location.href);
-  const isMix = listId.startsWith("RD");
+  const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), window.location.href);
   if (!listId || (!isMix && !rules.hidePlaylistCards)) return noMatch;
   const surface = getLinkSurface(link);
   if (!rules[surface] || isInVideoPreview(link) || isInPlaybackQueue(link)) return noMatch;

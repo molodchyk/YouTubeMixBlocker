@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import { isMixListId } from "./mixUrl.js";
+
 const LIKELY_SCORE = 45;
 
 export function analyzeManualCandidate(input = {}) {
@@ -93,7 +95,7 @@ export function createManualCandidateFingerprint(
   placementKey = ""
 ) {
   const mixLink = snapshot?.links?.find(link => (
-    String(link.listId || "").startsWith("RD")
+    isMixListId(String(link.listId || ""), link.startRadio)
   ));
   const stableKey = mixLink
     ? `rd:${mixLink.videoId || ""}:${mixLink.listId}`

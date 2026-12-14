@@ -3,7 +3,7 @@
 
 import {
   getMixKey,
-  getWatchOrPlaylistListId,
+  getWatchOrPlaylistLink,
   PLAYLIST_LINK_SELECTOR
 } from "../../core/mixUrl.js";
 import { getBlockEligibility } from "./eligibility.js";
@@ -116,8 +116,8 @@ function shouldRestoreSoftRenderer(element, baseUrl) {
   const blockedMixKey = getBlockedRendererMixKey(element);
   const playlist = originalStates.get(element)?.kind === "playlist";
   const matchingLinks = getLinks(element).filter(link => {
-    const listId = getWatchOrPlaylistListId(link.getAttribute("href"), baseUrl);
-    return listId && listId.startsWith("RD") !== playlist &&
+    const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), baseUrl);
+    return listId && isMix !== playlist &&
       getMixKey(link.href, baseUrl) === blockedMixKey;
   });
   if (matchingLinks.length === 0) return true;
@@ -135,7 +135,7 @@ function shouldRestoreEndScreenSuggestion(element, baseUrl) {
   }
 
   const href = element.getAttribute("href");
-  return Boolean(href) && !getWatchOrPlaylistListId(href, baseUrl).startsWith("RD");
+  return Boolean(href) && !getWatchOrPlaylistLink(href, baseUrl).isMix;
 }
 
 function restoreAttributeIfUnchanged(element, name, appliedValue, original) {

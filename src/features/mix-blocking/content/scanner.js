@@ -7,7 +7,7 @@ import {
   getDiagnosticPage,
   queueScanDiagnostics
 } from "../../diagnostics/content/index.js";
-import { getWatchOrPlaylistListId, PLAYLIST_LINK_SELECTOR } from "../core/mixUrl.js";
+import { getWatchOrPlaylistLink, PLAYLIST_LINK_SELECTOR } from "../core/mixUrl.js";
 import {
   collectExplicitMixSignals,
   EXPLICIT_MIX_SIGNAL_SELECTOR
@@ -50,9 +50,9 @@ function findPotentialUnblockedCandidates(roots, budget) {
       ...(card.matches?.(PLAYLIST_LINK_SELECTOR) ? [card] : []),
       ...card.querySelectorAll(PLAYLIST_LINK_SELECTOR)
     ];
-    if (links.some(link => getWatchOrPlaylistListId(
+    if (links.some(link => getWatchOrPlaylistLink(
       link.getAttribute("href"), window.location.href
-    ).startsWith("RD"))) return;
+    ).isMix)) return;
 
     cards.add(card);
     detected += 1;

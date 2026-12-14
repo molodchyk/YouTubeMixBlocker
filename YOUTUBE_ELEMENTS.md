@@ -11,10 +11,20 @@ Examples:
 - `/watch?v=VIDEO_ID&list=RDVIDEO_ID&start_radio=1`
 - `/watch?v=VIDEO_ID&list=RDCLAK5...&start_radio=1`
 
-Ordinary playlist and course links use other list prefixes. Under Strict defaults these cards stay visible:
+Ordinary playlist and course links can use other list prefixes. Under Strict defaults these cards stay visible:
 
 - `/watch?v=VIDEO_ID&list=PL...`
 - `/playlist?list=PL...`
+
+### Numbered YouTube Music playlists
+
+On 14 December 2026, the signed-out Spanish Music page showed seven shelves of numbered playlists. All 28 used `/playlist?list=RDCLAK5uy_...&playnext=1` and a collection thumbnail with a track count. One destination listed 97 available tracks. Opening a track used `/watch?v=VIDEO_ID&list=RDCLAK5uy_...` without `start_radio=1`. Removing the list parameter dropped the queue. These cards follow the optional playlist rule. Preserve the list and index during playback unless the action explicitly starts radio.
+
+### Search results before the duration loads
+
+On 14 December 2026, Spanish and English search results used `ytd-video-renderer` with a `ytd-channel-name` and two actions, `a#video-title` and `ytd-thumbnail a#thumbnail`. Both links pointed to `/watch?v=VIDEO_ID&list=RDVIDEO_ID&start_radio=1`. Some results loaded their `overlay-style="DEFAULT"` duration only after scrolling into view. Hiding a result earlier could keep it from loading this evidence.
+
+Use the matching actions, channel and video renderer as an early single-video signal. Preserve the existing priority of explicit Mix markers and collection thumbnails. A title containing the word “Mix” has no bearing on this check.
 
 An `RD...` URL remains the Mix URL signal, but its presence anywhere inside a
 renderer is not sufficient by itself to hide that renderer. A visible
