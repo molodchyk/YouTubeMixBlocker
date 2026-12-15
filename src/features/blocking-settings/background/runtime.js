@@ -3,6 +3,8 @@
 
 import {
   BLOCKING_PREFERENCES_KEY,
+  getCustomRules,
+  getPresetRules,
   normalizeBlockingRules,
   readBlockingRulePatch,
   sameBlockingRules
@@ -35,6 +37,8 @@ async function readState() {
     rules: normalizeBlockingRules(original?.rules),
     lockOnForceInstall: original?.lockOnForceInstall === true
   };
+  const custom = getCustomRules(original?.customRules);
+  if (custom) preferences.customRules = custom;
 
   if (forceInstalled && preferences.lockOnForceInstall && managed.lockBlockingSettings !== false) {
     preferences.frozenRules = normalizeBlockingRules(original?.frozenRules || preferences.rules);
@@ -60,6 +64,8 @@ function effectiveSettings({ preferences, forceInstalled, managed }) {
       ? normalizeBlockingRules(managed.blockingRules)
       : preferences.frozenRules || preferences.rules,
     forceInstalled,
+    ...(!policyLock && !preferences.frozenRules && getPresetRules("custom", preferences)
+      ? { hasCustomPreset: true } : {}),
     lockOnForceInstall: preferences.lockOnForceInstall,
     lockSource: policyLock ? "policy" : preferences.frozenRules ? "prepared" : null,
     pausedUntil: preferences.pausedUntil || 0
@@ -71,6 +77,15 @@ export function getBlockingSettings() {
 }
 
 export function updateBlockingSettings(patch) {
+  return changeSettings(patch, null);
+}
+
+export function setBlockingPreset(preset) {
+  if (typeof preset !== "string") return Promise.resolve({ ok: false });
+  return changeSettings(null, preset);
+}
+
+function changeSettings(patch, preset) {
   return queue.run(BLOCKING_PREFERENCES_KEY, async () => {
     const state = await readState();
     const settings = effectiveSettings(state);
@@ -79,11 +94,18 @@ export function updateBlockingSettings(patch) {
       return { ok: false, blockingSettings: settings };
     }
 
+    const rules = preset === null
+      ? { ...settings.rules, ...readBlockingRulePatch(patch?.rules) }
+      : getPresetRules(preset, state.preferences);
+    if (!rules) return { ok: false, blockingSettings: settings };
     const next = {
       ...state.preferences,
-      rules: { ...settings.rules, ...readBlockingRulePatch(patch?.rules) },
+      rules,
       lockOnForceInstall: changesLock ? patch.lockOnForceInstall : settings.lockOnForceInstall
     };
+    // Keep a single reversible choice, including custom rules from older installs.
+    const custom = getCustomRules(rules) || getCustomRules(settings.rules);
+    if (custom) next.customRules = custom;
     if (
       next.lockOnForceInstall !== settings.lockOnForceInstall ||
       !sameBlockingRules(next.rules, settings.rules)

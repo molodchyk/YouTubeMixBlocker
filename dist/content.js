@@ -873,7 +873,7 @@
   }
 
   // src/features/mix-blocking/content/decisionRecord.js
-  var BLOCK_RULE_VERSION = 6;
+  var BLOCK_RULE_VERSION = 7;
   function createBlockDecisionRecord(link, surface, target, eligibility = null) {
     const details = getMixUrlDetails(link.href, window.location.href);
     const label = getTextSummary(
@@ -982,6 +982,37 @@
     };
   }
 
+  // src/features/mix-blocking/content/blocking/searchVideo.js
+  var confirmed = /* @__PURE__ */ new WeakMap();
+  function forgetSearchVideo(element) {
+    confirmed.delete(element);
+  }
+  function isRadioLinkedSearchVideo(element, link, { videoId, listId }, remember) {
+    if (!element?.matches?.("ytd-video-renderer")) return false;
+    const previous = confirmed.get(element);
+    if (!videoId || listId !== "RD" + videoId) {
+      if (remember) forgetSearchVideo(element);
+      return false;
+    }
+    const channel = element.querySelector("ytd-channel-name");
+    const title = element.querySelector("a#video-title[href]");
+    const thumbnail = element.querySelector("ytd-thumbnail a#thumbnail[href]");
+    if (channel && title && thumbnail && title !== thumbnail && [title, thumbnail].every((action) => {
+      const details = getMixUrlDetails(action.href);
+      return details.videoId === videoId && details.listId === listId;
+    })) {
+      if (remember && !(previous?.videoId === videoId && previous.nodes.has(channel) && previous.nodes.has(title) && previous.nodes.has(thumbnail))) {
+        confirmed.set(element, { videoId, nodes: new WeakSet([channel, title, thumbnail]) });
+      }
+      return true;
+    }
+    if (channel && (!title || !thumbnail) && link === (title || thumbnail) && previous?.videoId === videoId && previous.nodes.has(channel) && previous.nodes.has(link)) {
+      return true;
+    }
+    if (remember) forgetSearchVideo(element);
+    return false;
+  }
+
   // src/features/mix-blocking/content/blocking/eligibility.js
   var RD_MARKER_SELECTOR = '[class*="content-id-RD"]:not([class*="content-id-' + MUSIC_PLAYLIST_PREFIX + '"])';
   var EXPLICIT_ATTRIBUTE_SELECTORS = [
@@ -1042,24 +1073,15 @@
     if (hasExactSystemMixLabel(element)) signals.push("label:system-mix");
     return signals;
   }
-  function isRadioLinkedSearchVideo(element, videoId, listId) {
-    if (!videoId || listId !== "RD" + videoId || !element?.matches?.("ytd-video-renderer")) {
-      return false;
+  function collectStandaloneVideoSignals(element, radioLink, { remember = false } = {}) {
+    if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) {
+      if (remember) forgetSearchVideo(element);
+      return [];
     }
-    if (!element.querySelector("ytd-channel-name")) return false;
-    const title = element.querySelector("a#video-title[href]");
-    const thumbnail = element.querySelector("ytd-thumbnail a#thumbnail[href]");
-    return [title, thumbnail].every((action) => {
-      if (!action) return false;
-      const details = getMixUrlDetails(action.href);
-      return details.videoId === videoId && details.listId === listId;
-    });
-  }
-  function collectStandaloneVideoSignals(element, radioLink) {
-    if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) return [];
     const signals = VIDEO_THUMBNAIL_SIGNALS.filter(([, selector]) => matchesOrContains(element, selector)).map(([signal]) => signal);
-    const { videoId: radioVideoId, listId: radioListId } = getMixUrlDetails(radioLink.href);
-    if (!signals.length && isRadioLinkedSearchVideo(element, radioVideoId, radioListId)) {
+    const radio = getMixUrlDetails(radioLink.href);
+    const radioVideoId = radio.videoId;
+    if (!signals.length && isRadioLinkedSearchVideo(element, radioLink, radio, remember)) {
       signals.push("renderer:single-search-video");
     }
     if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some((link) => {
@@ -1119,7 +1141,8 @@
     const triggerVisible = assumeTriggerVisible || isVisibleBox(link);
     const directTarget = link === targetElement && findEndScreenSuggestion(link) === link;
     const explicitSignals = collectExplicitMixSignals(targetElement);
-    const standaloneSignals = directTarget || explicitSignals.length > 0 ? [] : collectStandaloneVideoSignals(targetElement, link);
+    if (explicitSignals.length) forgetSearchVideo(targetElement);
+    const standaloneSignals = directTarget || explicitSignals.length > 0 ? [] : collectStandaloneVideoSignals(targetElement, link, { remember: true });
     return evaluateBlockEligibility({
       directTarget,
       explicitSignals,
@@ -2147,9 +2170,6 @@
     }
     summary.candidateRecordsDropped += candidateBudget.snapshot().dropped;
     queueScanDiagnostics(summary, candidates);
-    if (summary.blocked) {
-      console.log("Mixes removed in pass:", summary.blocked);
-    }
   }
 
   // src/features/url-cleaning/content/cleaner.js
@@ -2183,7 +2203,6 @@
       "location.replace"
     );
     if (window.location.href !== originalUrl || !shouldClean()) return false;
-    console.log("Mix URL redirected:", cleanedUrl);
     window.location.replace(cleanedUrl);
     return true;
   }
@@ -2191,7 +2210,6 @@
     const cleanedUrl = getCleanMixUrl(value, window.location.href);
     if (cleanedUrl !== value) {
       reportUrlCleaned(value, cleanedUrl, `history.${method}`, `history.${method}`);
-      console.log("Mix URL cleaned:", cleanedUrl);
     }
     return cleanedUrl;
   }
@@ -2523,7 +2541,6 @@
     }
   }
   function start() {
-    console.log("MixBlocker active", window.location.href);
     pageObserver = observePageChanges((roots, health) => {
       if (window.location.href !== lastPageUrl) {
         onNavigation("dom-url-change");

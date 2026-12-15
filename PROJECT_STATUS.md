@@ -2,6 +2,14 @@
 
 This file tracks what the Chrome extension is currently supposed to do, what is implemented, what has been tested, and what still needs attention.
 
+## 1.7.0 checks on 15 December 2026
+
+Chrome 159 reproduced the loss of the start time and a temporary thumbnail change hiding an ordinary search result on 1.6.3. In the 1.7.0 local fixture the same result stayed visible, a later explicit Mix marker hid it and the toolbar opened the individual watch URL at 45 seconds. Two-tab badge updates, custom-rule restoration, issue marking and a local report copy also passed. All 69 Chrome runtime catalogs passed the popup and settings layout checks.
+
+The recorded search replay covers 115 earlier observations across 99 videos in Spanish, Latin American Spanish and English. The missing-action transition and explicit Mix controls are simulated. The replay does not establish how frequently this happens on YouTube.
+
+Opera 142 exercised the video shortcut, timestamp, issue mark, report, badge changes and custom presets across separate runs. Longer automation sessions sometimes lost their connection. Store moderation is independent of these local checks.
+
 ## Intended Functionality
 
 The extension is intended to:

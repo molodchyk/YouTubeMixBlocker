@@ -22,19 +22,34 @@ export function createDiagnosticActions({
   let captureMessageKey = "";
   let capturedState = null;
   let copyResetTimer = null;
+  const pendingIssues = new Set();
 
   async function markIssue(issue) {
     const context = getContext();
-    const state = await sendPopupMessage({
+    const sessionId = context.latestState.diagnosticContext?.session?.id;
+    if (!sessionId) return showCaptureMessage("popupCaptureUnavailable");
+    const request = sendPopupMessage({
       type: "mark-diagnostic-issue",
+      view: "popup",
       tabId: context.activeTabId,
       issue: {
         ...issue,
-        pageSessionId: context.latestState.diagnosticContext?.session?.id || ""
+        pageSessionId: sessionId
       }
-    });
-
-    if (state?.ok) render(state);
+    }).catch(() => null);
+    pendingIssues.add(request);
+    try {
+      const state = await request;
+      if (state?.stale || sessionId !== getContext().latestState.diagnosticContext?.session?.id ||
+          (state?.ok && sessionId !== state.diagnosticContext?.session?.id)) {
+        return showCaptureMessage("popupPageChangedRetry");
+      }
+      if (!state?.ok) return showCaptureMessage("blockingSaveError");
+      captureMessageKey = "";
+      render(state);
+    } finally {
+      pendingIssues.delete(request);
+    }
   }
 
   function showCaptureMessage(key) {
@@ -75,7 +90,10 @@ export function createDiagnosticActions({
         createdAt: new Date().toISOString()
       });
 
-      if (state?.ok && state?.diagnosticContext) {
+      if (state?.ok && (state.diagnosticContext?.session?.id !== expectedPageSessionId ||
+          getContext().latestState.diagnosticContext?.session?.id !== expectedPageSessionId)) {
+        showCaptureMessage("popupPageChangedRetry");
+      } else if (state?.ok && state?.diagnosticContext) {
         captureMessageKey = "";
         capturedState = state;
       } else {
@@ -107,20 +125,27 @@ export function createDiagnosticActions({
   }
 
   async function copyPageLog() {
+    const started = getContext();
+    const sessionId = started.latestState.diagnosticContext?.session?.id;
+    if (!sessionId) return showCaptureMessage("popupCaptureUnavailable");
     if (capturePromise) await capturePromise;
+    await Promise.all(pendingIssues);
 
-    let context = getContext();
     const refreshed = await sendPopupMessage({
       type: "get-stats",
-      tabId: context.activeTabId
+      tabId: started.activeTabId
     });
-    if (refreshed?.ok) {
-      render(refreshed);
-      context = getContext();
+    if (!refreshed?.ok) throw new Error("Page report unavailable");
+    const context = getContext();
+    if (started.activeTabId !== context.activeTabId ||
+        sessionId !== context.latestState.diagnosticContext?.session?.id ||
+        sessionId !== refreshed.diagnosticContext?.session?.id) {
+      return showCaptureMessage("popupPageChangedRetry");
     }
+    render(refreshed);
 
     await writePageLogToClipboard({
-      state: context.latestState,
+      state: refreshed,
       activeTab: context.activeTab,
       manifest: getManifest()
     });

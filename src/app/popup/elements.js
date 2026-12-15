@@ -12,6 +12,8 @@ export function getPopupElements() {
     currentPageItems: document.getElementById("currentPageItems"),
     pageBlockedPlacements: document.getElementById("pageBlockedPlacements"),
     pageBlockedLabel: document.getElementById("pageBlockedLabel"),
+    quickVideo: document.getElementById("quickVideo"),
+    quickVideoTitle: document.getElementById("quickVideoTitle"),
     pageUniqueLists: document.getElementById("pageUniqueLists"),
     cleanedWatchLink: document.getElementById("cleanedWatchLink"),
     pageSurfaceBreakdown: document.getElementById("pageSurfaceBreakdown"),
@@ -30,6 +32,7 @@ export function getPopupElements() {
     theme: document.getElementById("theme"),
     showBadge: document.getElementById("showBadge"),
     showDetailedCounters: document.getElementById("showDetailedCounters"),
-    resetCounters: document.getElementById("resetCounters")
+    resetCounters: document.getElementById("resetCounters"),
+    settingsSaveError: document.getElementById("settingsSaveError")
   };
 }

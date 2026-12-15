@@ -71,6 +71,53 @@ function getMessage(key) {
   return key;
 }
 
+test("never copies the previous tab session if report refresh fails or navigation wins", async () => {
+  const original = globalThis.chrome;
+  const context = createContext();
+  const replies = [
+    { ok: false },
+    { ok: true, diagnosticContext: { session: { id: "another-page" } } }
+  ];
+  const elements = createElements();
+  globalThis.chrome = {
+    i18n: { getMessage },
+    runtime: { sendMessage: async () => replies.shift() }
+  };
+  try {
+    const actions = createDiagnosticActions({
+      elements, getContext: () => context, render: () => assert.fail("stale render")
+    });
+    await assert.rejects(actions.copyPageLog(), /Page report unavailable/);
+    await actions.copyPageLog();
+    assert.equal(actions.getCaptureMessageKey(), "popupPageChangedRetry");
+  } finally {
+    globalThis.chrome = original;
+  }
+});
+
+test("a delayed issue response never replaces the next page", async () => {
+  const original = globalThis.chrome;
+  const context = createContext();
+  let release;
+  const reply = new Promise(resolve => { release = resolve; });
+  globalThis.chrome = {
+    i18n: { getMessage },
+    runtime: { sendMessage: () => reply }
+  };
+  try {
+    const actions = createDiagnosticActions({
+      elements: createElements(), getContext: () => context, render: () => assert.fail("stale render")
+    });
+    const operation = actions.markIssue({ type: "incorrectly-blocked", targetEventId: "e1" });
+    context.latestState = { diagnosticContext: { session: { id: "page-2" } } };
+    release({ ok: true, ...createContext().latestState });
+    await operation;
+    assert.equal(actions.getCaptureMessageKey(), "popupPageChangedRetry");
+  } finally {
+    globalThis.chrome = original;
+  }
+});
+
 test("keeps a failed capture status through normal popup renders", async () => {
   const originalChrome = globalThis.chrome;
   const elements = createElements();

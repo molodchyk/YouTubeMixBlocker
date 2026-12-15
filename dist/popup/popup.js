@@ -78,6 +78,11 @@ var LINKS_ONLY_BLOCKING_RULES = Object.freeze({
 function sameBlockingRules(first, second) {
   return Object.keys(STRICT_BLOCKING_RULES).every((key) => first[key] === second[key]);
 }
+function getBlockingPreset(rules) {
+  if (sameBlockingRules(rules, STRICT_BLOCKING_RULES)) return "strict";
+  if (sameBlockingRules(rules, LINKS_ONLY_BLOCKING_RULES)) return "links";
+  return "custom";
+}
 function blockingSettingsChanged(changes, area) {
   return area === "local" && Object.hasOwn(changes, BLOCKING_PREFERENCES_KEY) || area === "managed" && (Object.hasOwn(changes, "blockingRules") || Object.hasOwn(changes, "lockBlockingSettings"));
 }
@@ -100,9 +105,15 @@ function createPauseTimer(onEnd) {
 }
 
 // src/features/blocking-settings/popup/shortcut.js
+var modeKeys = {
+  strict: "blockingModeStrict",
+  links: "blockingModeLinksOnly",
+  custom: "blockingModeCustom"
+};
 function connectBlockingSettingsShortcut({
   button,
   mode,
+  presets,
   pauseButton,
   pauseControls,
   pauseOptions,
@@ -113,55 +124,103 @@ function connectBlockingSettingsShortcut({
   let latest;
   let pending = false;
   let revision = 0;
+  let reloadAfterChange = false;
   const schedulePauseEnd = createPauseTimer(render2);
-  function getModeLabel({ rules, lockSource }) {
-    if (lockSource) return "blockingModeLocked";
-    if (sameBlockingRules(rules, STRICT_BLOCKING_RULES)) return "blockingModeStrict";
-    if (sameBlockingRules(rules, LINKS_ONLY_BLOCKING_RULES)) return "blockingModeLinksOnly";
-    return "blockingModeCustom";
-  }
+  const presetButtons = presets.querySelectorAll("[data-preset]");
+  const menuToggle = pauseOptions.querySelector("summary");
   function render2() {
     const pausedUntil2 = getActivePause(latest?.pausedUntil);
+    const locked = Boolean(latest?.lockSource);
+    const current = latest && getBlockingPreset(latest.rules);
     schedulePauseEnd(pausedUntil2);
-    pauseControls.classList.toggle("hidden", Boolean(latest?.lockSource));
+    pauseControls.classList.toggle("hidden", locked);
     pauseOptions.classList.toggle("hidden", Boolean(pausedUntil2) || !latest);
+    if (pausedUntil2 || locked) pauseOptions.open = false;
     pauseButton.toggleAttribute("data-paused", Boolean(pausedUntil2));
-    pauseButton.disabled = pending || !latest;
+    pauseButton.disabled = pending || !latest || locked;
     timedButton.disabled = pauseButton.disabled;
     pauseButton.textContent = getMessage(pausedUntil2 ? "blockingResume" : "blockingPauseManual");
     pauseButton.setAttribute("aria-label", getMessage(pausedUntil2 ? "blockingResume" : "blockingPauseManualLabel"));
-    if (latest) mode.textContent = getMessage(getModeLabel(latest));
-    onPauseChanged(pausedUntil2);
+    if (latest) mode.textContent = getMessage(locked ? "blockingModeLocked" : modeKeys[current]);
+    presets.hidden = locked || !latest || Boolean(pausedUntil2);
+    for (const option of presetButtons) {
+      const preset2 = option.dataset.preset;
+      option.hidden = preset2 === "custom" && current !== preset2 && !latest?.hasCustomPreset;
+      option.setAttribute("aria-pressed", String(current === preset2));
+      option.setAttribute("aria-disabled", String(locked || pending || !latest));
+    }
+    onPauseChanged(pausedUntil2, current);
+  }
+  function showError(key) {
+    pauseError.textContent = getMessage(key);
+    pauseError.hidden = false;
   }
   async function refreshSettings() {
+    if (pending) {
+      reloadAfterChange = true;
+      return;
+    }
     const request = ++revision;
     const response = await sendPopupMessage({ type: "get-blocking-settings" }).catch(() => null);
-    if (request !== revision || !response?.ok) return;
+    if (request !== revision) return;
+    if (!response?.ok || !response.blockingSettings) {
+      if (!latest) showError("blockingLoadError");
+      return;
+    }
     latest = response.blockingSettings;
     render2();
   }
-  button.addEventListener("click", () => chrome.runtime.openOptionsPage().catch(() => {
-  }));
-  async function changePause(paused, untilResumed) {
-    const request = ++revision;
+  async function change(message) {
+    if (pending || !latest || latest.lockSource) return;
+    revision++;
     pending = true;
     pauseError.hidden = true;
+    pauseOptions.open = false;
     render2();
-    const response = await sendPopupMessage({ type: "set-blocking-paused", paused, untilResumed }).catch(() => null);
-    pending = false;
-    if (request === revision && response?.blockingSettings) latest = response.blockingSettings;
-    pauseError.hidden = Boolean(response?.ok || response?.blockingSettings?.lockSource);
-    render2();
+    let response;
+    try {
+      response = await sendPopupMessage(message);
+      if (response?.blockingSettings) latest = response.blockingSettings;
+    } catch {
+      reloadAfterChange = true;
+    } finally {
+      pending = false;
+      if (!response?.ok && !latest.lockSource) showError("blockingSaveError");
+      render2();
+      if (reloadAfterChange) {
+        reloadAfterChange = false;
+        refreshSettings();
+      }
+    }
   }
-  pauseButton.addEventListener("click", () => {
+  button.addEventListener("click", () => chrome.runtime.openOptionsPage().catch(() => showError("blockingLoadError")));
+  pauseButton.addEventListener("click", async () => {
     const paused = !getActivePause(latest?.pausedUntil);
-    pauseOptions.open = false;
-    changePause(paused, paused);
+    await change({ type: "set-blocking-paused", paused, untilResumed: paused });
+    if (document.activeElement === document.body) pauseButton.focus({ preventScroll: true });
   });
-  timedButton.addEventListener("click", () => {
-    pauseOptions.open = false;
-    changePause(true, false);
+  timedButton.addEventListener("click", async () => {
+    await change({ type: "set-blocking-paused", paused: true, untilResumed: false });
+    if (document.activeElement === document.body) pauseButton.focus({ preventScroll: true });
   });
+  for (const option of presetButtons) {
+    option.addEventListener("click", () => {
+      if (option.getAttribute("aria-pressed") !== "true") {
+        change({ type: "set-blocking-preset", preset: option.dataset.preset });
+      }
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !pauseOptions.open) return;
+    event.preventDefault();
+    pauseOptions.open = false;
+    menuToggle.focus();
+  });
+  for (const type of ["pointerdown", "focusin"]) {
+    document.addEventListener(type, (event) => {
+      if (pauseOptions.open && !pauseOptions.contains(event.target)) pauseOptions.open = false;
+    });
+  }
   chrome.storage.onChanged.addListener((changes, area) => {
     if (blockingSettingsChanged(changes, area)) refreshSettings();
   });
@@ -260,7 +319,35 @@ function getStandaloneVideoUrl(event) {
     event?.card?.primaryLink?.videoId
   ].filter(Boolean));
   const [id] = ids;
-  return ids.size === 1 && typeof id === "string" && /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : "";
+  if (ids.size !== 1 || typeof id !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(id)) return "";
+  const destination = `https://www.youtube.com/watch?v=${id}`;
+  const raw = event.url || event.triggerLink?.url || event.card?.primaryLink?.url;
+  if (!raw) return destination;
+  try {
+    const url = new URL(raw, "https://www.youtube.com");
+    if (!["https:", "http:"].includes(url.protocol) || url.pathname !== "/watch" || !["youtube.com", "www.youtube.com"].includes(url.hostname)) return destination;
+    const videos = url.searchParams.getAll("v");
+    if (videos.some((value) => value !== id)) return "";
+    const times = url.searchParams.getAll("t");
+    if (videos.length === 1 && times.length === 1 && /^(?:\d{1,7}|(?=\d)(?:\d{1,3}h)?(?:\d{1,4}m)?(?:\d{1,7}s)?)$/.test(times[0])) {
+      return destination + "&t=" + times[0];
+    }
+  } catch {
+  }
+  return destination;
+}
+function getQuickVideo(events) {
+  let choice = null;
+  for (const event of events) {
+    const url = getStandaloneVideoUrl(event);
+    if (!url) continue;
+    if (choice && choice.url !== url) return null;
+    const title = getEventTitle(event);
+    if (!choice || choice.generic) {
+      choice = { url, title, generic: title === event.listId || title === "Mix" };
+    }
+  }
+  return choice && !choice.generic ? { url: choice.url, title: choice.title } : null;
 }
 function isEventMarked(userIssues, eventId) {
   return (userIssues || []).some((issue) => issue.type === "incorrectly-blocked" && issue.targetEventId === eventId);
@@ -315,57 +402,96 @@ function renderSurfaceBreakdown(bySurface, elements2, getMessage2, formatNumber2
     !elements2.pageSurfaceBreakdown.childElementCount
   );
 }
-function createIssueButton(event, marked, getMessage2, onIssue) {
+function createIssueButton(event, getMessage2, onIssue) {
   const button = document.createElement("button");
   button.className = "page-item-report";
   button.type = "button";
-  button.disabled = marked;
-  button.textContent = marked ? getMessage2("popupIssueMarked") : getMessage2("popupMarkIncorrect");
-  button.addEventListener("click", () => {
-    onIssue({
-      type: "incorrectly-blocked",
-      targetEventId: event.eventId,
-      createdAt: (/* @__PURE__ */ new Date()).toISOString()
-    });
+  button.addEventListener("click", async () => {
+    if (button.getAttribute("aria-disabled") === "true") return;
+    button.setAttribute("aria-disabled", "true");
+    try {
+      await onIssue({
+        type: "incorrectly-blocked",
+        targetEventId: event.eventId,
+        createdAt: (/* @__PURE__ */ new Date()).toISOString()
+      });
+    } finally {
+      if (!button.hasAttribute("data-marked")) button.setAttribute("aria-disabled", "false");
+    }
   });
   return button;
 }
+var mountedRows = /* @__PURE__ */ new WeakMap();
+function renderQuickVideo(events, elements2) {
+  const { quickVideo, quickVideoTitle } = elements2;
+  if (!quickVideo) return;
+  const choice = getQuickVideo(events);
+  quickVideo.hidden = !choice;
+  if (!choice) {
+    quickVideo.removeAttribute("href");
+    quickVideoTitle.textContent = "";
+    return;
+  }
+  quickVideo.href = choice.url;
+  quickVideoTitle.textContent = choice.title;
+}
 function renderBlockedEvents(events, userIssues, elements2, getMessage2, onIssue) {
-  elements2.currentPageItems.replaceChildren();
-  events.forEach((event) => {
-    const listItem = document.createElement("li");
-    const title = document.createElement("span");
-    const meta = document.createElement("span");
-    const actions = document.createElement("div");
-    title.className = "page-item-title";
-    title.textContent = getEventTitle(event);
-    listItem.append(title);
+  const list = elements2.currentPageItems;
+  const prior = mountedRows.get(list) || /* @__PURE__ */ new Map();
+  const rows = /* @__PURE__ */ new Map();
+  renderQuickVideo(events, elements2);
+  events.forEach((event, index2) => {
+    const titleText = getEventTitle(event);
     const metaText = getEventMeta(event, getMessage2);
-    if (metaText) {
-      meta.className = "page-item-meta";
-      meta.textContent = metaText;
-      listItem.append(meta);
-    }
-    actions.className = "page-item-actions";
     const videoUrl = getStandaloneVideoUrl(event);
-    if (videoUrl) {
-      const link = document.createElement("a");
-      link.className = "page-item-open";
-      link.href = videoUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = getMessage2("popupOpenVideo");
-      actions.append(link);
+    const key = JSON.stringify([event.eventId || index2, titleText, metaText, videoUrl]);
+    let row = prior.get(key);
+    if (!row) {
+      const item = document.createElement("li");
+      const title = document.createElement("bdi");
+      title.className = "page-item-title";
+      title.textContent = titleText;
+      item.append(title);
+      if (metaText) {
+        const meta = document.createElement("span");
+        meta.className = "page-item-meta";
+        meta.textContent = metaText;
+        item.append(meta);
+      }
+      const actions = document.createElement("div");
+      actions.className = "page-item-actions";
+      if (videoUrl) {
+        const link = document.createElement("a");
+        link.className = "page-item-open";
+        link.href = videoUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = getMessage2("popupOpenVideo");
+        link.setAttribute("aria-label", link.textContent + " \xB7 " + titleText);
+        actions.append(link);
+      }
+      const button = createIssueButton(event, getMessage2, onIssue);
+      actions.append(button);
+      item.append(actions);
+      row = { item, button };
     }
-    actions.append(createIssueButton(
-      event,
-      isEventMarked(userIssues, event.eventId),
-      getMessage2,
-      onIssue
-    ));
-    listItem.append(actions);
-    elements2.currentPageItems.append(listItem);
+    const marked = isEventMarked(userIssues, event.eventId);
+    const label = getMessage2(marked ? "popupIssueMarked" : "popupMarkIncorrect");
+    if (row.button.textContent !== label) {
+      row.button.textContent = label;
+      row.button.setAttribute("aria-label", label + " \xB7 " + titleText);
+      row.button.toggleAttribute("data-marked", marked);
+      row.button.setAttribute("aria-disabled", String(marked));
+    }
+    rows.set(key, row);
   });
+  for (const [key, row] of prior) if (!rows.has(key)) row.item.remove();
+  let index = 0;
+  for (const { item } of rows.values()) {
+    const at = list.children[index++];
+    if (at !== item) list.insertBefore(item, at || null);
+  }
+  mountedRows.set(list, rows);
 }
 function renderManualCaptureStatus(userIssues, elements2, getMessage2, isCapturePending, captureMessageKey) {
   const issue = userIssues.find((item) => item.type === "missed-visible-mix");
@@ -465,6 +591,8 @@ function getPopupElements() {
     currentPageItems: document.getElementById("currentPageItems"),
     pageBlockedPlacements: document.getElementById("pageBlockedPlacements"),
     pageBlockedLabel: document.getElementById("pageBlockedLabel"),
+    quickVideo: document.getElementById("quickVideo"),
+    quickVideoTitle: document.getElementById("quickVideoTitle"),
     pageUniqueLists: document.getElementById("pageUniqueLists"),
     cleanedWatchLink: document.getElementById("cleanedWatchLink"),
     pageSurfaceBreakdown: document.getElementById("pageSurfaceBreakdown"),
@@ -483,8 +611,49 @@ function getPopupElements() {
     theme: document.getElementById("theme"),
     showBadge: document.getElementById("showBadge"),
     showDetailedCounters: document.getElementById("showDetailedCounters"),
-    resetCounters: document.getElementById("resetCounters")
+    resetCounters: document.getElementById("resetCounters"),
+    settingsSaveError: document.getElementById("settingsSaveError")
   };
+}
+
+// src/app/popup/preferences.js
+function connectPopupPreferences({ elements: elements2, applyTheme: applyTheme2, getMessage: getMessage2, getTabId, send, render: render2, restore }) {
+  const { theme, showBadge, showDetailedCounters, resetCounters, settingsSaveError } = elements2;
+  const controls = [theme, showBadge, showDetailedCounters, resetCounters];
+  let pending = false;
+  async function save(message) {
+    if (pending) return;
+    pending = true;
+    const focused = document.activeElement;
+    for (const control of controls) control.disabled = true;
+    settingsSaveError.hidden = true;
+    try {
+      const state = await send({ ...message, tabId: getTabId(), view: "popup" });
+      if (!state?.ok) throw new Error("Save failed");
+      render2(state);
+    } catch {
+      restore();
+      settingsSaveError.hidden = false;
+    } finally {
+      pending = false;
+      for (const control of controls) control.disabled = false;
+      if (document.activeElement === document.body && controls.includes(focused)) {
+        focused.focus({ preventScroll: true });
+      }
+    }
+  }
+  for (const [key, control] of Object.entries({ theme, showBadge, showDetailedCounters })) {
+    control.addEventListener("change", () => {
+      const value = control === theme ? control.value : control.checked;
+      if (control === theme) applyTheme2(value);
+      save({ type: "update-settings", settings: { [key]: value } });
+    });
+  }
+  resetCounters.addEventListener("click", () => {
+    if (window.confirm(getMessage2("popupResetConfirm", "Reset all YouTube Mix Blocker counters?"))) {
+      save({ type: "reset-stats" });
+    }
+  });
 }
 
 // src/app/popup/diagnosticActions.js
@@ -501,17 +670,32 @@ function createDiagnosticActions({
   let captureMessageKey = "";
   let capturedState = null;
   let copyResetTimer = null;
+  const pendingIssues = /* @__PURE__ */ new Set();
   async function markIssue(issue) {
     const context = getContext();
-    const state = await sendPopupMessage({
+    const sessionId = context.latestState.diagnosticContext?.session?.id;
+    if (!sessionId) return showCaptureMessage("popupCaptureUnavailable");
+    const request = sendPopupMessage({
       type: "mark-diagnostic-issue",
+      view: "popup",
       tabId: context.activeTabId,
       issue: {
         ...issue,
-        pageSessionId: context.latestState.diagnosticContext?.session?.id || ""
+        pageSessionId: sessionId
       }
-    });
-    if (state?.ok) render2(state);
+    }).catch(() => null);
+    pendingIssues.add(request);
+    try {
+      const state = await request;
+      if (state?.stale || sessionId !== getContext().latestState.diagnosticContext?.session?.id || state?.ok && sessionId !== state.diagnosticContext?.session?.id) {
+        return showCaptureMessage("popupPageChangedRetry");
+      }
+      if (!state?.ok) return showCaptureMessage("blockingSaveError");
+      captureMessageKey = "";
+      render2(state);
+    } finally {
+      pendingIssues.delete(request);
+    }
   }
   function showCaptureMessage(key) {
     captureMessageKey = key;
@@ -544,7 +728,9 @@ function createDiagnosticActions({
         expectedPageUrl,
         createdAt: (/* @__PURE__ */ new Date()).toISOString()
       });
-      if (state?.ok && state?.diagnosticContext) {
+      if (state?.ok && (state.diagnosticContext?.session?.id !== expectedPageSessionId || getContext().latestState.diagnosticContext?.session?.id !== expectedPageSessionId)) {
+        showCaptureMessage("popupPageChangedRetry");
+      } else if (state?.ok && state?.diagnosticContext) {
         captureMessageKey = "";
         capturedState = state;
       } else {
@@ -574,18 +760,23 @@ function createDiagnosticActions({
     return capturePromise;
   }
   async function copyPageLog() {
+    const started = getContext();
+    const sessionId = started.latestState.diagnosticContext?.session?.id;
+    if (!sessionId) return showCaptureMessage("popupCaptureUnavailable");
     if (capturePromise) await capturePromise;
-    let context = getContext();
+    await Promise.all(pendingIssues);
     const refreshed = await sendPopupMessage({
       type: "get-stats",
-      tabId: context.activeTabId
+      tabId: started.activeTabId
     });
-    if (refreshed?.ok) {
-      render2(refreshed);
-      context = getContext();
+    if (!refreshed?.ok) throw new Error("Page report unavailable");
+    const context = getContext();
+    if (started.activeTabId !== context.activeTabId || sessionId !== context.latestState.diagnosticContext?.session?.id || sessionId !== refreshed.diagnosticContext?.session?.id) {
+      return showCaptureMessage("popupPageChangedRetry");
     }
+    render2(refreshed);
     await writePageLogToClipboard({
-      state: context.latestState,
+      state: refreshed,
       activeTab: context.activeTab,
       manifest: getManifest()
     });
@@ -612,12 +803,14 @@ function formatNumber(value) {
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme || "system";
 }
-function renderPopupStatus(elements2, { active, pausedUntil: pausedUntil2, statsUnavailable: statsUnavailable2 }, getMessage2) {
+function renderPopupStatus(elements2, { active, pausedUntil: pausedUntil2, statsUnavailable: statsUnavailable2, preset: preset2 }, getMessage2) {
   const paused = Boolean(pausedUntil2);
   elements2.status.toggleAttribute("data-active", active && !paused && !statsUnavailable2);
   elements2.status.toggleAttribute("data-paused", paused);
   elements2.currentPagePanel.toggleAttribute("data-blocking-paused", paused);
-  const countLabel = getMessage2(paused ? "popupPreviouslyHidden" : "popupBlockedPlacements");
+  const linksOnly = preset2 === "links";
+  elements2.currentPagePanel.toggleAttribute("data-links-only", linksOnly);
+  const countLabel = getMessage2(paused || linksOnly ? "popupPreviouslyHidden" : "popupBlockedPlacements");
   if (elements2.pageBlockedLabel.textContent !== countLabel) {
     elements2.pageBlockedLabel.textContent = countLabel;
   }
@@ -631,7 +824,7 @@ function renderPopupStatus(elements2, { active, pausedUntil: pausedUntil2, stats
     }).format(pausedUntil2);
     status = getMessage2("blockingPausedUntil", "", [time]);
   } else {
-    const key = statsUnavailable2 ? "popupStatsUnavailable" : active ? "popupStatus" : "appDescription";
+    const key = statsUnavailable2 ? "popupStatsUnavailable" : linksOnly ? "blockingCleanLinks" : active ? "popupStatus" : "appDescription";
     status = getMessage2(key);
   }
   if (elements2.status.textContent !== status) elements2.status.textContent = status;
@@ -643,10 +836,11 @@ var activeTab = null;
 var activeTabId = null;
 var latestState = {};
 var pausedUntil = 0;
+var preset = "";
 var statsUnavailable = false;
 function renderStatus() {
   const active = isSupportedYouTubeTab(activeTab) && Boolean(latestState.diagnosticContext?.session?.id);
-  renderPopupStatus(elements, { active, pausedUntil, statsUnavailable }, getMessage);
+  renderPopupStatus(elements, { active, pausedUntil, statsUnavailable, preset }, getMessage);
 }
 function render(state) {
   latestState = state || {};
@@ -682,6 +876,7 @@ async function refresh() {
   connectLiveStats(activeTabId, render);
   const state = await sendPopupMessage({
     type: "get-stats",
+    view: "popup",
     tabId: activeTabId
   });
   if (!state?.ok) {
@@ -690,25 +885,14 @@ async function refresh() {
   }
   render(state);
 }
-async function updateSettings(settings) {
-  const state = await sendPopupMessage({
-    type: "update-settings",
-    tabId: activeTabId,
-    settings
-  });
-  if (state?.ok) render(state);
-}
-elements.showBadge.addEventListener("change", () => {
-  updateSettings({ showBadge: elements.showBadge.checked });
-});
-elements.theme.addEventListener("change", () => {
-  applyTheme(elements.theme.value);
-  updateSettings({ theme: elements.theme.value });
-});
-elements.showDetailedCounters.addEventListener("change", () => {
-  updateSettings({
-    showDetailedCounters: elements.showDetailedCounters.checked
-  });
+connectPopupPreferences({
+  elements,
+  applyTheme,
+  getMessage,
+  render,
+  getTabId: () => activeTabId,
+  send: sendPopupMessage,
+  restore: () => renderStatsPanel(latestState, elements, formatNumber, applyTheme)
 });
 elements.reportMissedMix.addEventListener("click", () => {
   diagnosticActions.captureMissedMix();
@@ -721,28 +905,19 @@ elements.copyPageLog.addEventListener("click", () => {
     );
   });
 });
-elements.resetCounters.addEventListener("click", async () => {
-  if (!window.confirm(getMessage(
-    "popupResetConfirm",
-    "Reset all YouTube Mix Blocker counters?"
-  ))) return;
-  const state = await sendPopupMessage({
-    type: "reset-stats",
-    tabId: activeTabId
-  });
-  if (state?.ok) render(state);
-});
 localizeDocument({ getMessage, uiLanguage: getUiLanguage() });
 connectBlockingSettingsShortcut({
   button: document.getElementById("openBlockingSettings"),
+  presets: document.getElementById("quickPresets"),
   mode: document.getElementById("blockingMode"),
   pauseButton: document.getElementById("pauseBlocking"),
   pauseControls: document.getElementById("pauseControls"),
   pauseOptions: document.getElementById("pauseOptions"),
   timedButton: document.getElementById("pauseFor15Minutes"),
   pauseError: document.getElementById("pauseError"),
-  onPauseChanged: (deadline) => {
+  onPauseChanged: (deadline, currentPreset) => {
     pausedUntil = deadline;
+    preset = currentPreset;
     renderStatus();
   }
 });

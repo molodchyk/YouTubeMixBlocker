@@ -4,6 +4,7 @@
 import { createKeyedQueue } from "../../shared/async/keyedQueue.js";
 import {
   getBlockingSettings,
+  setBlockingPreset,
   setBlockingPaused,
   updateBlockingSettings
 } from "../../features/blocking-settings/background/runtime.js";
@@ -30,6 +31,7 @@ import {
   broadcastLiveState,
   registerLiveUpdates
 } from "./liveUpdates.js";
+import { refreshBadges } from "./refreshBadges.js";
 import {
   hasReasonableMessageSize,
   isAllowedBlockingOptionsSender,
@@ -76,7 +78,7 @@ async function queueContentMessage(tabId, message, task) {
   });
 }
 
-async function getPopupState(tabId, waitForQueue = true) {
+async function getPopupState(tabId, waitForQueue = true, view) {
   if (waitForQueue) {
     await mutationQueue.wait("all");
     if (tabId) await tabQueue.wait(tabId);
@@ -84,13 +86,13 @@ async function getPopupState(tabId, waitForQueue = true) {
 
   const [state, diagnostics] = await Promise.all([
     getStoredState(),
-    getPopupDiagnostics(tabId)
+    getPopupDiagnostics(tabId, view)
   ]);
   return { ...state, ...diagnostics };
 }
 
 function broadcast(tabId) {
-  return broadcastLiveState(tabId, getPopupState);
+  return broadcastLiveState(tabId, id => getPopupState(id, false, "popup"));
 }
 
 function handleBlockingSettingsMessage(message, sender) {
@@ -102,6 +104,14 @@ function handleBlockingSettingsMessage(message, sender) {
     isAllowedBlockingOptionsSender(sender) || isAllowedExtensionPageSender(sender)
   )) {
     return getBlockingSettings().then(blockingSettings => ({ ok: true, blockingSettings }));
+  }
+
+  if (
+    message.type === "set-blocking-preset" &&
+    (isAllowedExtensionPageSender(sender) || isAllowedBlockingOptionsSender(sender)) &&
+    ["strict", "links", "custom"].includes(message.preset)
+  ) {
+    return setBlockingPreset(message.preset);
   }
 
   if (
@@ -169,7 +179,8 @@ function handleContentMessage(message, sender) {
         message.candidates,
         message.deliveryHealth
       );
-      if (result.accepted) await broadcast(tabId);
+      // Scan health and candidates are only read by a fresh report export.
+      // Re-sending them here rebuilt the popup on every unrelated DOM change.
       return { ok: true, accepted: result.accepted, stale: result.stale };
     });
   }
@@ -197,21 +208,20 @@ async function handleExtensionMessage(message, sender) {
   if (!isAllowedExtensionPageSender(sender)) return null;
 
   const tabId = Number.isInteger(message.tabId) ? message.tabId : null;
+  const replyState = () => getPopupState(tabId, true, message.view);
 
   if (message.type === "get-stats") {
-    return { ok: true, ...(await getPopupState(tabId)) };
+    return { ok: true, ...(await replyState()) };
   }
 
   if (message.type === "update-settings" && isPlainObject(message.settings)) {
     await mutationQueue.run("all", async () => {
-      await updateSettings(normalizeSettingsPatch(message.settings));
-      if (tabId) {
-        const diagnostics = await getPopupDiagnostics(tabId);
-        await updateBadge(tabId, diagnostics.currentPageBlocked);
-        await broadcast(tabId);
-      }
+      const patch = normalizeSettingsPatch(message.settings);
+      const settings = await updateSettings(patch);
+      if ("showBadge" in patch) await refreshBadges(settings, tabId);
+      if (tabId) await broadcast(tabId);
     });
-    return { ok: true, ...(await getPopupState(tabId)) };
+    return { ok: true, ...(await replyState()) };
   }
 
   if (
@@ -220,11 +230,12 @@ async function handleExtensionMessage(message, sender) {
     message.issue?.type === "incorrectly-blocked" &&
     isValidIssue(message.issue)
   ) {
-    await queueTabMutation(tabId, async () => {
+    const result = await queueTabMutation(tabId, async () => {
       const result = await addUserIssue(tabId, message.issue);
       if (result.accepted) await broadcast(tabId);
+      return result;
     });
-    return { ok: true, ...(await getPopupState(tabId)) };
+    return { ok: result.accepted, stale: result.stale, ...(await replyState()) };
   }
 
   if (isValidManualCaptureRequest(message)) {
@@ -253,7 +264,7 @@ async function handleExtensionMessage(message, sender) {
       chrome.tabs.sendMessage(tabId, { type: "reset-page-diagnostics" })
     )));
     await Promise.all(tabIds.map(broadcast));
-    return { ok: true, ...(await getPopupState(tabId)) };
+    return { ok: true, ...(await replyState()) };
   }
 
   return null;

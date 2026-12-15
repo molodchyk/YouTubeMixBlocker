@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 1.7.0
+
+- Keeps an ordinary song visible if its thumbnail or title link disappears briefly while the search result is loading. Numbered YouTube Music playlists keep their queue.
+- Gives you a direct **Open video** shortcut when the hidden results point to one identifiable video. Keeps a valid start time and leaves out the Mix queue and tracking parameters.
+- Lets you switch between **Strict**, **Clean links only** and your saved **Custom** rules from the popup. Locked settings stay locked.
+- Adds a local preview for **Show**, **Blur** and **Hide**. Settings follow the popup theme and restore the saved choice if a write fails.
+- Keeps keyboard focus in the hidden list during counter updates and refreshes badges across open YouTube tabs. The popup requests full diagnostic evidence when you copy a report and checks that the page still matches.
+
 ## Version 1.6.3
 
 - Keeps individual songs visible in search while YouTube loads their duration badges, even when both the title and thumbnail start a radio session.

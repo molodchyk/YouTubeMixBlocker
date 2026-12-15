@@ -1,6 +1,52 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+// src/features/diagnostics/background/summary.js
+function summarizeCard(event) {
+  const { eventId, surface, videoId, listId, label, triggerLink, card } = event;
+  const position = event.position || card?.position;
+  return {
+    eventId,
+    surface,
+    videoId,
+    listId,
+    label,
+    url: event.url || triggerLink?.url || card?.primaryLink?.url,
+    position: position && { slot: position.slot, totalSlots: position.totalSlots },
+    triggerLink: triggerLink && {
+      videoId: triggerLink.videoId,
+      ariaLabel: triggerLink.ariaLabel
+    },
+    card: card && {
+      title: card.title,
+      primaryVideoId: card.primaryVideoId,
+      primaryLink: card.primaryLink && { videoId: card.primaryLink.videoId }
+    }
+  };
+}
+function summarizePage(details) {
+  const { session, page, events, userIssues } = details;
+  return {
+    diagnosticContext: {
+      session: session && { id: session.id },
+      page: page && { url: page.url, pathname: page.pathname }
+    },
+    currentPageBlocked: details.count,
+    currentPageBlockedPlacements: details.placements,
+    currentPageBlockedBySurface: details.bySurface,
+    currentPageBlockedItems: events.filter((event) => event.type === "card-blocked").map(summarizeCard),
+    currentPageUrlCleanEvents: events.filter((event) => event.type === "url-cleaned").map(({ cleanedUrl }) => ({ cleanedUrl })),
+    currentPageUserIssues: userIssues.map(({ type, targetEventId, capture }) => ({
+      type,
+      targetEventId,
+      capture: capture && {
+        status: capture.status,
+        summary: { likelyCandidates: capture.summary?.likelyCandidates }
+      }
+    }))
+  };
+}
+
 // src/features/diagnostics/core/retentionEvidence.js
 function boundedText(value, limit) {
   return String(value || "").slice(0, limit);
@@ -51,7 +97,7 @@ function compactCard(card) {
   }
   return changed;
 }
-function summarizeCard(card) {
+function summarizeCard2(card) {
   if (!card || typeof card !== "object") return null;
   return {
     identity: compactIdentity(card.identity),
@@ -109,7 +155,7 @@ function summarizeCandidate(candidate) {
     confidence: boundedText(candidate?.confidence, 40),
     score: Number(candidate?.score) || 0,
     evidence: Array.isArray(candidate?.evidence) ? candidate.evidence.slice(0, 8).map((value) => boundedText(value, 160)) : [],
-    card: summarizeCard(candidate?.card),
+    card: summarizeCard2(candidate?.card),
     evidenceOmittedForByteBudget: true
   };
 }
@@ -903,6 +949,16 @@ async function getSession(keys) {
   if (!chrome.storage.session) return {};
   return chrome.storage.session.get(keys);
 }
+async function getTabCounts(tabIds) {
+  await writeQueue.catch(() => {
+  });
+  const missing = tabIds.filter((id) => !cache.has(id));
+  const stored = missing.length ? await getSession([...missing.map(countKey), LEGACY_COUNTS_KEY]).catch(() => ({})) : {};
+  return new Map(tabIds.map((id) => {
+    const count = Number(cache.get(id)?.count ?? stored[countKey(id)] ?? stored[LEGACY_COUNTS_KEY]?.[id]);
+    return [id, Number.isSafeInteger(count) && count > 0 ? count : 0];
+  }));
+}
 async function getPageDiagnostics(tabId) {
   if (!tabId) return createDefaultPageDiagnostics();
   if (cache.has(tabId)) return normalizePageDiagnostics(cache.get(tabId));
@@ -1074,8 +1130,9 @@ async function addUserIssue(tabId, issue, candidates = []) {
   await setPageDiagnostics(tabId, next);
   return { accepted: true, details: next };
 }
-async function getPopupDiagnostics(tabId) {
+async function getPopupDiagnostics(tabId, view) {
   const details = await getPageDiagnostics(tabId);
+  if (view === "popup") return summarizePage(details);
   return {
     diagnosticSchemaVersion: details.schemaVersion,
     diagnosticContext: {
@@ -1340,6 +1397,24 @@ function normalizeBlockingRules(value) {
 function sameBlockingRules(first, second) {
   return Object.keys(STRICT_BLOCKING_RULES).every((key) => first[key] === second[key]);
 }
+function getBlockingPreset(rules) {
+  if (sameBlockingRules(rules, STRICT_BLOCKING_RULES)) return "strict";
+  if (sameBlockingRules(rules, LINKS_ONLY_BLOCKING_RULES)) return "links";
+  return "custom";
+}
+function getCustomRules(value) {
+  const rules = readBlockingRulePatch(value);
+  if (Object.keys(rules).length !== Object.keys(STRICT_BLOCKING_RULES).length) return null;
+  return getBlockingPreset(rules) === "custom" ? rules : null;
+}
+function getPresetRules(preset, preferences) {
+  if (preset === "strict") return STRICT_BLOCKING_RULES;
+  if (preset === "links") return LINKS_ONLY_BLOCKING_RULES;
+  if (preset === "custom") {
+    return getCustomRules(preferences.rules) || getCustomRules(preferences.customRules);
+  }
+  return null;
+}
 
 // src/features/blocking-settings/core/pause.js
 var BLOCKING_PAUSE_DURATION = 15 * 60 * 1e3;
@@ -1403,6 +1478,8 @@ async function readState() {
     rules: normalizeBlockingRules(original?.rules),
     lockOnForceInstall: original?.lockOnForceInstall === true
   };
+  const custom = getCustomRules(original?.customRules);
+  if (custom) preferences.customRules = custom;
   if (forceInstalled && preferences.lockOnForceInstall && managed.lockBlockingSettings !== false) {
     preferences.frozenRules = normalizeBlockingRules(original?.frozenRules || preferences.rules);
   }
@@ -1420,6 +1497,7 @@ function effectiveSettings({ preferences, forceInstalled, managed }) {
   return {
     rules: policyLock ? normalizeBlockingRules(managed.blockingRules) : preferences.frozenRules || preferences.rules,
     forceInstalled,
+    ...!policyLock && !preferences.frozenRules && getPresetRules("custom", preferences) ? { hasCustomPreset: true } : {},
     lockOnForceInstall: preferences.lockOnForceInstall,
     lockSource: policyLock ? "policy" : preferences.frozenRules ? "prepared" : null,
     pausedUntil: preferences.pausedUntil || 0
@@ -1429,6 +1507,13 @@ function getBlockingSettings() {
   return queue.run(BLOCKING_PREFERENCES_KEY, async () => effectiveSettings(await readState()));
 }
 function updateBlockingSettings(patch) {
+  return changeSettings(patch, null);
+}
+function setBlockingPreset(preset) {
+  if (typeof preset !== "string") return Promise.resolve({ ok: false });
+  return changeSettings(null, preset);
+}
+function changeSettings(patch, preset) {
   return queue.run(BLOCKING_PREFERENCES_KEY, async () => {
     const state = await readState();
     const settings = effectiveSettings(state);
@@ -1436,11 +1521,15 @@ function updateBlockingSettings(patch) {
     if (settings.lockSource || state.forceInstalled && changesLock) {
       return { ok: false, blockingSettings: settings };
     }
+    const rules = preset === null ? { ...settings.rules, ...readBlockingRulePatch(patch?.rules) } : getPresetRules(preset, state.preferences);
+    if (!rules) return { ok: false, blockingSettings: settings };
     const next = {
       ...state.preferences,
-      rules: { ...settings.rules, ...readBlockingRulePatch(patch?.rules) },
+      rules,
       lockOnForceInstall: changesLock ? patch.lockOnForceInstall : settings.lockOnForceInstall
     };
+    const custom = getCustomRules(rules) || getCustomRules(settings.rules);
+    if (custom) next.customRules = custom;
     if (next.lockOnForceInstall !== settings.lockOnForceInstall || !sameBlockingRules(next.rules, settings.rules)) {
       await savePreferences(next);
     }
@@ -1568,9 +1657,9 @@ function initializeStoredState() {
   });
   return writeQueue2;
 }
-async function updateBadge(tabId, count) {
+async function updateBadge(tabId, count, savedSettings) {
   if (!tabId) return;
-  const { settings } = await getStoredState();
+  const settings = savedSettings || (await getStoredState()).settings;
   if (!settings.showBadge || count === 0) {
     await chrome.action.setBadgeText({ tabId, text: "" });
     return;
@@ -1727,6 +1816,19 @@ async function broadcastLiveState(tabId, getState) {
   }
 }
 
+// src/app/background/refreshBadges.js
+async function refreshBadges(settings, activeTabId) {
+  let tabIds;
+  try {
+    const tabs = await chrome.tabs.query({ url: "https://www.youtube.com/*" });
+    tabIds = tabs.filter((tab) => tab.status !== "loading" || !settings.showBadge).map((tab) => tab.id).filter(Number.isInteger);
+  } catch {
+    tabIds = activeTabId ? [activeTabId] : [];
+  }
+  const counts = settings.showBadge ? await getTabCounts(tabIds) : /* @__PURE__ */ new Map();
+  await Promise.allSettled(tabIds.map((id) => updateBadge(id, counts.get(id) || 0, settings)));
+}
+
 // src/app/background/messageRouter.js
 var tabQueue = createKeyedQueue();
 var mutationQueue = createKeyedQueue();
@@ -1755,19 +1857,19 @@ async function queueContentMessage(tabId, message, task) {
     return response;
   });
 }
-async function getPopupState(tabId, waitForQueue = true) {
+async function getPopupState(tabId, waitForQueue = true, view) {
   if (waitForQueue) {
     await mutationQueue.wait("all");
     if (tabId) await tabQueue.wait(tabId);
   }
   const [state, diagnostics] = await Promise.all([
     getStoredState(),
-    getPopupDiagnostics(tabId)
+    getPopupDiagnostics(tabId, view)
   ]);
   return { ...state, ...diagnostics };
 }
 function broadcast(tabId) {
-  return broadcastLiveState(tabId, getPopupState);
+  return broadcastLiveState(tabId, (id) => getPopupState(id, false, "popup"));
 }
 function handleBlockingSettingsMessage(message, sender) {
   if (message.type === "get-blocking-rules" && isAllowedContentSender(sender)) {
@@ -1775,6 +1877,9 @@ function handleBlockingSettingsMessage(message, sender) {
   }
   if (message.type === "get-blocking-settings" && (isAllowedBlockingOptionsSender(sender) || isAllowedExtensionPageSender(sender))) {
     return getBlockingSettings().then((blockingSettings) => ({ ok: true, blockingSettings }));
+  }
+  if (message.type === "set-blocking-preset" && (isAllowedExtensionPageSender(sender) || isAllowedBlockingOptionsSender(sender)) && ["strict", "links", "custom"].includes(message.preset)) {
+    return setBlockingPreset(message.preset);
   }
   if (message.type === "set-blocking-paused" && isAllowedExtensionPageSender(sender) && typeof message.paused === "boolean" && (message.untilResumed === void 0 || typeof message.untilResumed === "boolean")) {
     return setBlockingPaused(message.paused, message.untilResumed);
@@ -1824,7 +1929,6 @@ function handleContentMessage(message, sender) {
         message.candidates,
         message.deliveryHealth
       );
-      if (result.accepted) await broadcast(tabId);
       return { ok: true, accepted: result.accepted, stale: result.stale };
     });
   }
@@ -1847,26 +1951,26 @@ function handleContentMessage(message, sender) {
 async function handleExtensionMessage(message, sender) {
   if (!isAllowedExtensionPageSender(sender)) return null;
   const tabId = Number.isInteger(message.tabId) ? message.tabId : null;
+  const replyState = () => getPopupState(tabId, true, message.view);
   if (message.type === "get-stats") {
-    return { ok: true, ...await getPopupState(tabId) };
+    return { ok: true, ...await replyState() };
   }
   if (message.type === "update-settings" && isPlainObject(message.settings)) {
     await mutationQueue.run("all", async () => {
-      await updateSettings(normalizeSettingsPatch(message.settings));
-      if (tabId) {
-        const diagnostics = await getPopupDiagnostics(tabId);
-        await updateBadge(tabId, diagnostics.currentPageBlocked);
-        await broadcast(tabId);
-      }
+      const patch = normalizeSettingsPatch(message.settings);
+      const settings = await updateSettings(patch);
+      if ("showBadge" in patch) await refreshBadges(settings, tabId);
+      if (tabId) await broadcast(tabId);
     });
-    return { ok: true, ...await getPopupState(tabId) };
+    return { ok: true, ...await replyState() };
   }
   if (message.type === "mark-diagnostic-issue" && tabId && message.issue?.type === "incorrectly-blocked" && isValidIssue(message.issue)) {
-    await queueTabMutation(tabId, async () => {
-      const result = await addUserIssue(tabId, message.issue);
-      if (result.accepted) await broadcast(tabId);
+    const result = await queueTabMutation(tabId, async () => {
+      const result2 = await addUserIssue(tabId, message.issue);
+      if (result2.accepted) await broadcast(tabId);
+      return result2;
     });
-    return { ok: true, ...await getPopupState(tabId) };
+    return { ok: result.accepted, stale: result.stale, ...await replyState() };
   }
   if (isValidManualCaptureRequest(message)) {
     const result = await captureMissedMixIssue(tabId, message, {
@@ -1891,7 +1995,7 @@ async function handleExtensionMessage(message, sender) {
     });
     await Promise.allSettled(tabIds.map((tabId2) => chrome.tabs.sendMessage(tabId2, { type: "reset-page-diagnostics" })));
     await Promise.all(tabIds.map(broadcast));
-    return { ok: true, ...await getPopupState(tabId) };
+    return { ok: true, ...await replyState() };
   }
   return null;
 }

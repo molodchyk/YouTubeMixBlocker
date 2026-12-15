@@ -32,6 +32,12 @@
 
 </details>
 
+## Find a missing song
+
+Open the toolbar popup on the search results page. If one hidden video can be identified, choose **Open video** beside its title. For several matches, expand **Hidden on this page** and pick the right one. A video opens in a new tab without starting the Mix. A recognized start time is preserved.
+
+To browse the results with Mix cards visible, choose **Clean links only**. Switch back to **Strict** or **Custom** when you are done. The extension remembers your last custom rules on this device. Choose **Blocking settings** to adjust the areas or preview **Show**, **Blur** and **Hide** for thumbnails.
+
 ## Help and privacy
 
 Open the extension on YouTube and select **Blocking settings** to adjust the rules. Administrators can use the [managed installation guide](docs/managed-installation.md) to freeze a chosen configuration on force-installed Chrome copies.

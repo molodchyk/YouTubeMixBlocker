@@ -164,8 +164,4 @@ export function scanForMixes(
   }
   summary.candidateRecordsDropped += candidateBudget.snapshot().dropped;
   queueScanDiagnostics(summary, candidates);
-
-  if (summary.blocked) {
-    console.log("Mixes removed in pass:", summary.blocked);
-  }
 }

@@ -87,7 +87,6 @@ async function onNavigation(reason = "navigation", force = false) {
 }
 
 function start() {
-  console.log("MixBlocker active", window.location.href);
   pageObserver = observePageChanges((roots, health) => {
     if (window.location.href !== lastPageUrl) {
       onNavigation("dom-url-change");

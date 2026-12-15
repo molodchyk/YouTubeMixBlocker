@@ -45,8 +45,8 @@
 }
 
 .details {
-  margin-block-start: 11px;
-  padding-block-start: 9px;
+  margin-block-start: 9px;
+  padding-block-start: 8px;
   border-block-start: 1px solid var(--border);
 }
 
@@ -78,8 +78,9 @@
 }
 
 .setting-row {
-  min-block-size: 32px;
+  min-block-size: 38px;
   color: var(--text-secondary);
+  cursor: pointer;
   overflow-wrap: anywhere;
 }
 

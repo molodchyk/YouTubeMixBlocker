@@ -22,9 +22,10 @@
           <h2 id="rulesHeading" data-i18n="blockingWhere">Hide Mix cards</h2>
           <p id="pauseNotice" role="status" hidden data-i18n="blockingPausedSettings">Blocking is paused. Changes take effect when blocking resumes.</p>
           <fieldset id="blockingRules" aria-labelledby="rulesHeading" disabled>
-            <div class="blocking-presets" role="group" data-i18n-aria-label="blockingPresets">
-              <button type="button" id="restoreStrict" aria-pressed="false" data-i18n="blockingModeStrict">Strict</button>
-              <button type="button" id="cleanLinksOnly" aria-pressed="false" data-i18n="blockingPresetLinksOnly">Clean links only</button>
+            <div class="blocking-presets preset-switch" role="group" data-i18n-aria-label="blockingPresets">
+              <button type="button" id="restoreStrict" data-preset="strict" aria-pressed="false" data-i18n="blockingModeStrict">Strict</button>
+              <button type="button" id="cleanLinksOnly" data-preset="links" aria-pressed="false" data-i18n="blockingPresetLinksOnly">Clean links only</button>
+              <button type="button" id="restoreCustom" data-preset="custom" aria-pressed="false" data-i18n="blockingModeCustom" hidden>Custom</button>
             </div>
             <label class="options-row"><span data-i18n="blockingHome">Home and other recommendations</span><input type="checkbox" data-rule="recommendations" checked></label>
             <label class="options-row"><span data-i18n="popupSearchResults">Search results</span><input type="checkbox" data-rule="search" checked></label>
@@ -69,11 +70,46 @@
                 <option value="hide" data-i18n="browsingImagesHide">Hide</option>
               </select>
             </div>
+            <div class="artwork-preview" id="imagePreview" data-mode="hide" aria-hidden="true">
+              <svg viewBox="0 0 320 144" preserveAspectRatio="xMidYMid slice" fill="none">
+                <defs>
+                  <linearGradient id="sky" x2="0" y2="1">
+                    <stop stop-color="#75c9d4"/><stop offset="1" stop-color="#ffe4ab"/>
+                  </linearGradient>
+                  <linearGradient id="lake" x2="0" y2="1">
+                    <stop stop-color="#85baba"/><stop offset="1" stop-color="#b5e3d3"/>
+                  </linearGradient>
+                  <path id="pine" d="M0 -32L-5 -19H-3L-9 -9H-6L-12 0H12L6 -9H9L3 -19H5Z"/>
+                </defs>
+                <path fill="url(#sky)" d="M0 0h320v100H0z"/>
+                <circle cx="221" cy="49" r="26" fill="#fff1b3"/>
+                <path fill="#6294a1" d="M0 48l18 7 28-14 40 22 32-19 31 12 13-6 55 27 52-28 25 6 26-21v58H0Z"/>
+                <path fill="#357e82" d="M0 63 65 21l44 38 25-8 76 41H0Z"/>
+                <path fill="#e6f4e3" d="m41 37 24-16 20 17-17-7-2 6-7-6Z"/>
+                <path fill="#235c62" d="M0 48c72 14 74 35 157 39h46c50-3 85-29 117-30v42H0Z"/>
+                <path fill="url(#lake)" d="M0 89h320v55H0z"/>
+                <path d="M205 94h30m-39 6h25m-2 7h30m-59 8h32m-32 8h72" stroke="#fff4c2" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+                <path fill="#ed7452" d="M123 109h49l-8 6h-33Z"/>
+                <path fill="#fffae6" d="m147 77-20 29h20Zm3 6v23h16Z"/>
+                <g fill="#153f43">
+                  <path d="M0 89c48 12 66 44 156 55H0Zm320 7c-20 24-47 41-80 48h80Z"/>
+                  <use href="#pine" transform="translate(15 114) scale(2.4)"/>
+                  <use href="#pine" transform="translate(44 124) scale(1.7)"/>
+                  <use href="#pine" transform="translate(65 135) scale(1.1)"/>
+                  <use href="#pine" transform="translate(300 126) scale(1.4)"/>
+                  <use href="#pine" transform="translate(316 117) scale(2)"/>
+                </g>
+                <path d="M165 27q5-1 7 3 2-5 8-5m1 11q4-1 6 2 1-3 5-4" stroke="#235c62" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>3:24</span>
+            </div>
             <p id="browsingImagesHint" data-i18n="browsingImagesHint">Covers video thumbnails, browsing previews and Playables artwork.</p>
             <p id="browsingImagesError" class="preference-error" role="status" hidden></p>
           </section>
-          <section class="options-panel" aria-labelledby="lockHeading">
-            <h2 id="lockHeading" data-i18n="blockingManaged">Managed installation</h2>
+          <section class="options-panel management" aria-labelledby="lockHeading">
+            <details id="management">
+            <summary class="drawer-heading" id="lockHeading" data-i18n="blockingManaged">Managed installation</summary>
+            <div class="management-body">
             <label class="options-row lock-row" id="prepareLockRow">
               <span data-i18n="blockingLockWhenForced">Lock blocking settings when force-installed</span>
               <input id="prepareLock" type="checkbox" aria-describedby="lockStatus" disabled>
@@ -83,6 +119,8 @@
               <button type="button" id="exportPolicy" data-i18n="blockingExportPolicy" aria-describedby="policyHint" disabled>Export blocking policy</button>
               <p id="policyHint" data-i18n="blockingExportHint">Download the active rules for an administrator to apply as a locked configuration on another profile or device.</p>
             </div>
+            </div>
+            </details>
           </section>
         </div>
       </div>

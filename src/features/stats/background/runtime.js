@@ -70,10 +70,10 @@ export function initializeStoredState() {
   return writeQueue;
 }
 
-export async function updateBadge(tabId, count) {
+export async function updateBadge(tabId, count, savedSettings) {
   if (!tabId) return;
 
-  const { settings } = await getStoredState();
+  const settings = savedSettings || (await getStoredState()).settings;
   if (!settings.showBadge || count === 0) {
     await chrome.action.setBadgeText({ tabId, text: "" });
     return;

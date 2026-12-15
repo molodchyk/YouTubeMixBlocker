@@ -11,12 +11,14 @@ export function applyTheme(theme) {
   document.documentElement.dataset.theme = theme || "system";
 }
 
-export function renderPopupStatus(elements, { active, pausedUntil, statsUnavailable }, getMessage) {
+export function renderPopupStatus(elements, { active, pausedUntil, statsUnavailable, preset }, getMessage) {
   const paused = Boolean(pausedUntil);
   elements.status.toggleAttribute("data-active", active && !paused && !statsUnavailable);
   elements.status.toggleAttribute("data-paused", paused);
   elements.currentPagePanel.toggleAttribute("data-blocking-paused", paused);
-  const countLabel = getMessage(paused ? "popupPreviouslyHidden" : "popupBlockedPlacements");
+  const linksOnly = preset === "links";
+  elements.currentPagePanel.toggleAttribute("data-links-only", linksOnly);
+  const countLabel = getMessage(paused || linksOnly ? "popupPreviouslyHidden" : "popupBlockedPlacements");
   if (elements.pageBlockedLabel.textContent !== countLabel) {
     elements.pageBlockedLabel.textContent = countLabel;
   }
@@ -32,7 +34,7 @@ export function renderPopupStatus(elements, { active, pausedUntil, statsUnavaila
     status = getMessage("blockingPausedUntil", "", [time]);
   } else {
     const key = statsUnavailable ? "popupStatsUnavailable" :
-      active ? "popupStatus" : "appDescription";
+      linksOnly ? "blockingCleanLinks" : active ? "popupStatus" : "appDescription";
     status = getMessage(key);
   }
   if (elements.status.textContent !== status) elements.status.textContent = status;

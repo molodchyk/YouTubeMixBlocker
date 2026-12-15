@@ -3,7 +3,31 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createPageLog, getStandaloneVideoUrl, hasCleanedWatchLink } from "./model.js";
+import { createPageLog, getQuickVideo, getStandaloneVideoUrl, hasCleanedWatchLink } from "./model.js";
+
+test("recovery keeps a verified video timestamp and drops the queue, tracking and other page data", () => {
+  const videoId = "v8jq3M_d-rk";
+  const base = `https://www.youtube.com/watch?v=${videoId}`;
+  for (const t of ["12", "51s", "2m30s", "1h12m", "1h2m3s"]) {
+    const url = `${base}&t=${t}&list=RDabc&index=3&si=tracking#private`;
+    assert.equal(getStandaloneVideoUrl({ videoId, url }), base + "&t=" + t);
+  }
+  for (const t of ["1s%26list%3DRDother", "hello", "-1", "3s&t=4s", "1h4h", "", "10000000"]) {
+    assert.equal(getStandaloneVideoUrl({ videoId, url: base + "&t=" + t }), base);
+  }
+  assert.equal(getStandaloneVideoUrl({ videoId, url: base + "&v=other" }), "");
+  assert.equal(getStandaloneVideoUrl({ videoId, url: "https://example.net/watch?v=" + videoId + "&t=25" }), base);
+});
+
+test("a quick recovery needs one distinct playable choice with a useful title", () => {
+  const video = { videoId: "v8jq3M_d-rk", card: { title: "Test track" } };
+  assert.equal(getQuickVideo([]), null);
+  assert.equal(getQuickVideo([{ videoId: video.videoId, listId: "RDMM" }]), null);
+  assert.deepEqual(getQuickVideo([{ listId: "RDMM" }, video, video]), {
+    url: "https://www.youtube.com/watch?v=v8jq3M_d-rk", title: "Test track"
+  });
+  assert.equal(getQuickVideo([video, { ...video, videoId: "t5xKlvRdc3q" }]), null);
+});
 
 test("bounds page-controlled active-tab fields in copied logs", () => {
   const log = createPageLog({

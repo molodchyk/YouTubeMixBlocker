@@ -8,9 +8,11 @@ The extension runs only on YouTube pages. It detects and removes YouTube Mix rec
 
 - `activeTab` - used only after the user opens the extension popup for the current YouTube tab, so the popup can show page-specific status and can request bounded visible-card evidence when the user explicitly reports a missed Mix.
 - `storage` - used to save local extension settings and counters and temporary per-tab diagnostic evidence.
-- `https://www.youtube.com/*` - used because the extension's single purpose is to detect and remove YouTube Mix recommendations and clean Mix watch URLs on YouTube pages.
+- `https://www.youtube.com/*` - used to recognize Mix recommendations and clean watch links on YouTube. When you change the badge setting, the extension updates its badge on open YouTube tabs.
 
 ## Stored Data
+
+The extension remembers your most recent custom combination of blocking rules locally so that you can return to it after trying a preset. The image preview in settings is a built-in illustration.
 
 Settings and lifetime counters are stored in `chrome.storage.local`. They remain on the user's device until the user resets them or removes the extension.
 

@@ -47,7 +47,6 @@ export async function cleanCurrentMixUrl(shouldClean = () => true) {
   );
   if (window.location.href !== originalUrl || !shouldClean()) return false;
 
-  console.log("Mix URL redirected:", cleanedUrl);
   window.location.replace(cleanedUrl);
   return true;
 }
@@ -57,7 +56,6 @@ export function cleanHistoryUrl(value, method) {
 
   if (cleanedUrl !== value) {
     reportUrlCleaned(value, cleanedUrl, `history.${method}`, `history.${method}`);
-    console.log("Mix URL cleaned:", cleanedUrl);
   }
 
   return cleanedUrl;

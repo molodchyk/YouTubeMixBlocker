@@ -12,3 +12,4 @@ export {
   initializeTabDiagnostics
 } from "./runtime.js";
 export { captureMissedMixIssue } from "./manualCapture.js";
+export { getTabCounts } from "./storage.js";

@@ -215,6 +215,60 @@ test("keeps a radio-linked search video before the duration overlay loads", () =
   }
 });
 
+test("only a previously confirmed action survives a temporary search thumbnail or title swap", () => {
+  for (const useTitle of [true, false]) {
+    const { card, title, thumbnail, nodes } = searchVideo();
+    const remaining = useTitle ? title : thumbnail;
+    const missing = useTitle ? "ytd-thumbnail a#thumbnail[href]" : "a#video-title[href]";
+    const inspect = link => getBlockEligibility(link, card, { assumeTriggerVisible: true });
+    const signal = ["renderer:single-search-video"];
+    assert.deepEqual(inspect(remaining).standaloneSignals, signal);
+    nodes.delete(missing);
+    assert.deepEqual(inspect(remaining).standaloneSignals, signal);
+    assert.deepEqual(inspect(remaining).standaloneSignals, signal);
+    assert.equal(inspect(remaining).eligible, false);
+    nodes.set("ytd-channel-name", {});
+    assert.deepEqual(inspect(remaining).standaloneSignals, []);
+  }
+});
+
+test("recycling or contradictory evidence invalidates a confirmed search pair", () => {
+  for (const change of ["mix", "collection", "new-link", "different-id", "no-channel", "mismatch"]) {
+    const { card, title, thumbnail, nodes } = searchVideo();
+    const inspect = link => getBlockEligibility(link, card, { assumeTriggerVisible: true });
+    const channel = nodes.get("ytd-channel-name");
+    const href = title.href;
+    inspect(title);
+    nodes.delete("ytd-thumbnail a#thumbnail[href]");
+    let remaining = title;
+    const query = card.querySelector;
+    if (change === "mix") nodes.set('[data-is-mix="true"]', {});
+    if (change === "collection") card.querySelector = s => s.includes("yt-collection-thumbnail-view-model") ? {} : query(s);
+    if (change === "new-link") nodes.set("a#video-title[href]", remaining = { href });
+    if (change === "different-id") title.href = "https://www.youtube.com/watch?v=other&list=RDother";
+    if (change === "no-channel") nodes.delete("ytd-channel-name");
+    if (change === "mismatch") {
+      thumbnail.href = "https://www.youtube.com/watch?v=other&list=RDother";
+      nodes.set("ytd-thumbnail a#thumbnail[href]", thumbnail);
+    }
+    assert.deepEqual(inspect(remaining).standaloneSignals, [], change);
+    card.querySelector = query;
+    title.href = href;
+    nodes.set("ytd-channel-name", channel);
+    nodes.set("a#video-title[href]", title);
+    nodes.delete("ytd-thumbnail a#thumbnail[href]");
+    nodes.delete('[data-is-mix="true"]');
+    assert.deepEqual(inspect(title).standaloneSignals, [], change);
+  }
+});
+
+test("opening a diagnostic capture does not train the search decision", () => {
+  const { card, title, nodes } = searchVideo();
+  assert.deepEqual(collectStandaloneVideoSignals(card, title), ["renderer:single-search-video"]);
+  nodes.delete("ytd-thumbnail a#thumbnail[href]");
+  assert.deepEqual(getBlockEligibility(title, card, { assumeTriggerVisible: true }).standaloneSignals, []);
+});
+
 test("requires matching video, radio seed, channel and both actions", () => {
   const { card, title, thumbnail, nodes } = searchVideo();
   const get = () => collectStandaloneVideoSignals(card, thumbnail);

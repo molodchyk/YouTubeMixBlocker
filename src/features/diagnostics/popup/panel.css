@@ -2,21 +2,26 @@
   border: 1px solid var(--border);
   border-radius: 13px;
   background: var(--panel);
+  min-inline-size: 0;
 }
 
 .page-overview {
   display: grid;
-  gap: 9px;
-  padding: 12px 13px 11px;
+  gap: 6px;
+  padding: 11px 13px 6px;
   border-radius: 12px 12px 0 0;
-  background: linear-gradient(165deg, var(--accent-soft), var(--panel) 70%);
+  background: linear-gradient(145deg, var(--accent-soft), var(--panel) 86%);
 }
 
 .page-primary {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  margin-block-start: 3px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+}
+
+.page-primary h2 {
+  overflow-wrap: anywhere;
 }
 
 .page-primary span {
@@ -27,7 +32,7 @@
 }
 
 .page-primary strong {
-  order: -1;
+  grid-area: 1 / 2 / 3 / 3;
   color: var(--accent);
   font-size: 34px;
   font-weight: 710;
@@ -56,9 +61,64 @@
 }
 
 .report-button {
-  border-color: var(--accent-border);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: 32px;
+  padding: 4px 0;
+  text-align: start;
+  border-color: transparent;
   color: var(--accent);
-  background: var(--accent-soft);
+  background: transparent;
+  font-size: 12px;
+}
+
+.report-button:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+}
+
+.quick-video {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block-start: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  color: var(--text-primary);
+  background: var(--panel);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.quick-video:hover {
+  background: var(--button-background-hover);
+}
+
+.quick-video bdi {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-weight: 590;
+  min-inline-size: 0;
+}
+
+.quick-video span {
+  margin-inline-start: auto;
+  max-inline-size: 47%;
+  color: var(--accent);
+  font-weight: 680;
+  font-size: 12px;
+}
+
+.quick-video span::before {
+  content: "";
+  display: inline-block;
+  margin-inline-end: 6px;
+  border-block: 4px solid transparent;
+  border-left: 6px solid currentColor;
 }
 
 .page-debug {
@@ -135,6 +195,7 @@
   margin: 0;
   padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   list-style: none;
 }
 
@@ -181,6 +242,13 @@
   min-block-size: 32px;
   padding: 3px 7px;
   font-size: 12px;
+}
+
+.page-item-report[data-marked] {
+  cursor: default;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
 }
 
 .page-log {

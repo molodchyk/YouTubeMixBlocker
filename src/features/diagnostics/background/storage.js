@@ -31,6 +31,19 @@ async function getSession(keys) {
   return chrome.storage.session.get(keys);
 }
 
+// One read for the requested tabs, without loading every tab's page evidence.
+export async function getTabCounts(tabIds) {
+  await writeQueue.catch(() => {});
+  const missing = tabIds.filter(id => !cache.has(id));
+  const stored = missing.length
+    ? await getSession([...missing.map(countKey), LEGACY_COUNTS_KEY]).catch(() => ({}))
+    : {};
+  return new Map(tabIds.map(id => {
+    const count = Number(cache.get(id)?.count ?? stored[countKey(id)] ?? stored[LEGACY_COUNTS_KEY]?.[id]);
+    return [id, Number.isSafeInteger(count) && count > 0 ? count : 0];
+  }));
+}
+
 export async function getPageDiagnostics(tabId) {
   if (!tabId) return createDefaultPageDiagnostics();
   if (cache.has(tabId)) return normalizePageDiagnostics(cache.get(tabId));

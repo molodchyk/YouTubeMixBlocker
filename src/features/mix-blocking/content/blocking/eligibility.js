@@ -13,6 +13,7 @@ import {
   TITLE_CARD_LINK_SELECTOR
 } from "../evidence.js";
 import { findEndScreenSuggestion } from "../surface.js";
+import { forgetSearchVideo, isRadioLinkedSearchVideo } from "./searchVideo.js";
 
 export const RD_MARKER_SELECTOR =
   '[class*="content-id-RD"]:not([class*="content-id-' + MUSIC_PLAYLIST_PREFIX + '"])';
@@ -93,34 +94,23 @@ export function collectExplicitMixSignals(element) {
   return signals;
 }
 
-// Search results can receive a radio URL on both actions before YouTube
-// loads a duration badge. Hiding them can prevent that badge from loading.
-function isRadioLinkedSearchVideo(element, videoId, listId) {
-  if (!videoId || listId !== "RD" + videoId || !element?.matches?.("ytd-video-renderer")) {
-    return false;
-  }
-  if (!element.querySelector("ytd-channel-name")) return false;
-  const title = element.querySelector("a#video-title[href]");
-  const thumbnail = element.querySelector("ytd-thumbnail a#thumbnail[href]");
-  return [title, thumbnail].every(action => {
-    if (!action) return false;
-    const details = getMixUrlDetails(action.href);
-    return details.videoId === videoId && details.listId === listId;
-  });
-}
-
 export function collectStandaloneVideoSignals(
   element,
-  radioLink
+  radioLink,
+  { remember = false } = {}
 ) {
-  if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) return [];
+  if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) {
+    if (remember) forgetSearchVideo(element);
+    return [];
+  }
 
   const signals = VIDEO_THUMBNAIL_SIGNALS
     .filter(([, selector]) => matchesOrContains(element, selector))
     .map(([signal]) => signal);
 
-  const { videoId: radioVideoId, listId: radioListId } = getMixUrlDetails(radioLink.href);
-  if (!signals.length && isRadioLinkedSearchVideo(element, radioVideoId, radioListId)) {
+  const radio = getMixUrlDetails(radioLink.href);
+  const radioVideoId = radio.videoId;
+  if (!signals.length && isRadioLinkedSearchVideo(element, radioLink, radio, remember)) {
     signals.push("renderer:single-search-video");
   }
   if (radioVideoId && Array.from(element.querySelectorAll(VIDEO_LINK_SELECTOR)).some(link => {
@@ -194,9 +184,10 @@ export function getBlockEligibility(
   const triggerVisible = assumeTriggerVisible || isVisibleBox(link);
   const directTarget = link === targetElement && findEndScreenSuggestion(link) === link;
   const explicitSignals = collectExplicitMixSignals(targetElement);
+  if (explicitSignals.length) forgetSearchVideo(targetElement);
   const standaloneSignals = directTarget || explicitSignals.length > 0
     ? []
-    : collectStandaloneVideoSignals(targetElement, link);
+    : collectStandaloneVideoSignals(targetElement, link, { remember: true });
 
   return evaluateBlockEligibility({
     directTarget,

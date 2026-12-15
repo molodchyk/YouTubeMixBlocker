@@ -10,22 +10,38 @@
     <main class="popup-content">
       <header class="popup-header">
         <img class="brand-icon" src="../icon-64.png" width="36" height="36" alt="">
-        <div>
+        <div class="brand-copy">
           <h1 data-i18n="popupTitle">YouTube Mix Blocker</h1>
           <p id="status" class="popup-status" role="status" data-i18n="appDescription">Blocks YouTube Mixes and cleans Mix watch URLs.</p>
         </div>
+        <div id="pauseControls" class="pause-controls">
+          <button id="pauseBlocking" type="button" disabled data-i18n="blockingPauseManual">Pause</button>
+          <details id="pauseOptions" class="pause-options hidden">
+            <summary data-i18n-aria-label="blockingPauseOptionsLabel"></summary>
+            <button id="pauseFor15Minutes" type="button" disabled data-i18n="blockingPause">Pause 15 min</button>
+          </details>
+        </div>
       </header>
+
+      <div id="quickPresets" class="preset-switch" role="group" data-i18n-aria-label="blockingPresets" hidden>
+        <button type="button" data-preset="strict" aria-pressed="false" data-i18n="blockingModeStrict">Strict</button>
+        <button type="button" data-preset="links" aria-pressed="false" data-i18n="blockingPresetLinksOnly">Clean links only</button>
+        <button type="button" data-preset="custom" aria-pressed="false" data-i18n="blockingModeCustom" hidden>Custom</button>
+      </div>
+      <p id="pauseError" class="pause-error" role="status" hidden></p>
 
       <section id="currentPagePanel" class="page-panel hidden" aria-labelledby="currentPageHeading">
         <div class="page-overview">
-          <div>
+          <div class="page-primary">
             <h2 class="section-label" id="currentPageHeading" data-i18n="popupCurrentPage">Current page</h2>
-            <div class="page-primary">
-              <span id="pageBlockedLabel" data-i18n="popupBlockedPlacements">Mix cards hidden</span>
-              <strong id="pageBlockedPlacements">0</strong>
-            </div>
+            <span id="pageBlockedLabel" data-i18n="popupBlockedPlacements">Mix cards hidden</span>
+            <strong id="pageBlockedPlacements">0</strong>
           </div>
           <p id="cleanedWatchLink" class="cleaned-watch-link hidden" role="status" data-i18n="popupCleanedWatchLink">Mix removed from the video link</p>
+          <a id="quickVideo" class="quick-video" target="_blank" rel="noopener noreferrer" hidden>
+            <bdi id="quickVideoTitle" dir="auto"></bdi>
+            <span data-i18n="popupOpenVideo">Open video</span>
+          </a>
           <button id="reportMissedMix" class="report-button" type="button" data-i18n="popupMarkMissed">A visible Mix was missed</button>
           <p id="manualCaptureStatus" class="manual-capture-status hidden" role="status" aria-live="polite"></p>
         </div>
@@ -57,20 +73,13 @@
         </div>
       </section>
 
-      <div class="blocking-controls">
-        <button id="openBlockingSettings" class="blocking-settings-shortcut" type="button">
-          <span data-i18n="blockingSettingsTitle">Blocking settings</span>
-          <span id="blockingMode"></span>
-        </button>
-        <div id="pauseControls" class="pause-controls">
-          <button id="pauseBlocking" type="button" disabled data-i18n="blockingPauseManual">Pause</button>
-          <details id="pauseOptions" class="pause-options hidden">
-            <summary data-i18n-aria-label="blockingPauseOptionsLabel"></summary>
-            <button id="pauseFor15Minutes" type="button" disabled data-i18n="blockingPause">Pause 15 min</button>
-          </details>
-        </div>
-      </div>
-      <p id="pauseError" class="pause-error" role="status" hidden data-i18n="blockingSaveError">Couldn't save the change. Try again.</p>
+      <button id="openBlockingSettings" class="blocking-settings-shortcut" type="button">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+          <path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2.25"/><circle cx="12" cy="15" r="2.25"/>
+        </svg>
+        <span data-i18n="blockingSettingsTitle">Blocking settings</span>
+        <span id="blockingMode"></span>
+      </button>
 
       <section class="summary" aria-labelledby="lifetimeHeading">
         <h2 class="section-label" id="lifetimeHeading" data-i18n="popupAllTime">All time</h2>
@@ -109,6 +118,7 @@
           <label class="setting-row"><span data-i18n="popupShowBadge">Show badge count for this page</span><input id="showBadge" type="checkbox"></label>
           <label class="setting-row"><span data-i18n="popupShowDetails">Show area breakdown</span><input id="showDetailedCounters" type="checkbox"></label>
           <button id="resetCounters" class="reset-button" type="button" data-i18n="popupResetCounters">Reset counters</button>
+          <p id="settingsSaveError" role="status" class="pause-error" data-i18n="blockingSaveError" hidden>Couldn't save the change. Try again.</p>
         </div>
       </details>
     </main>

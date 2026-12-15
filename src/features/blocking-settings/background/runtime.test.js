@@ -3,9 +3,15 @@
 
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { getBlockingSettings, setBlockingPaused, updateBlockingSettings } from "./runtime.js";
+import {
+  getBlockingSettings,
+  setBlockingPaused,
+  setBlockingPreset,
+  updateBlockingSettings
+} from "./runtime.js";
 import {
   BLOCKING_PREFERENCES_KEY,
+  LINKS_ONLY_BLOCKING_RULES,
   STRICT_BLOCKING_RULES,
   createBlockingPolicy
 } from "../core/model.js";
@@ -34,6 +40,54 @@ beforeEach(() => {
 function forceInstall() {
   installation = { installType: "admin", mayDisable: false };
 }
+
+test("a popup preset round trip preserves every custom choice across a restart", async () => {
+  const custom = { ...STRICT_BLOCKING_RULES, search: false, hidePlaylistCards: true };
+  storage[BLOCKING_PREFERENCES_KEY] = { rules: custom, lockOnForceInstall: true };
+  assert.equal((await getBlockingSettings()).hasCustomPreset, true);
+  const links = await setBlockingPreset("links");
+  assert.deepEqual(links.blockingSettings.rules, LINKS_ONLY_BLOCKING_RULES);
+  assert.equal(links.blockingSettings.hasCustomPreset, true);
+  const fresh = await import("./runtime.js?presets");
+  await fresh.setBlockingPreset("strict");
+  const result = await fresh.setBlockingPreset("custom");
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.blockingSettings.rules, custom);
+  assert.equal(result.blockingSettings.lockOnForceInstall, true);
+});
+
+test("the most recent custom combination survives a pause and queued changes", async () => {
+  await updateBlockingSettings({ rules: { recommendations: false } });
+  await setBlockingPaused(true, true);
+  const [changed] = await Promise.all([
+    updateBlockingSettings({ rules: { endScreen: false, cleanMixLinks: false } }),
+    setBlockingPreset("links"),
+    setBlockingPreset("custom")
+  ]);
+  assert.deepEqual((await getBlockingSettings()).rules, changed.blockingSettings.rules);
+  assert.equal((await getBlockingSettings()).pausedUntil, PAUSED_UNTIL_RESUMED);
+});
+
+test("a preset change will not invent missing choices or restore a partial record", async () => {
+  storage[BLOCKING_PREFERENCES_KEY] = { rules: STRICT_BLOCKING_RULES, customRules: { search: false } };
+  for (const preset of ["custom", "unrecognised", null, { rules: {} }]) {
+    assert.equal((await setBlockingPreset(preset)).ok, false);
+  }
+  assert.deepEqual((await getBlockingSettings()).rules, STRICT_BLOCKING_RULES);
+});
+
+test("both locks reject presets, and releasing them keeps the saved choice", async () => {
+  const custom = { ...STRICT_BLOCKING_RULES, cleanMixLinks: false };
+  await updateBlockingSettings({ rules: custom, lockOnForceInstall: true });
+  await setBlockingPreset("links");
+  forceInstall();
+  assert.equal((await setBlockingPreset("custom")).ok, false);
+  policy = createBlockingPolicy(STRICT_BLOCKING_RULES);
+  assert.equal((await setBlockingPreset("links")).ok, false);
+  assert.deepEqual((await getBlockingSettings()).rules, STRICT_BLOCKING_RULES);
+  policy = { lockBlockingSettings: false };
+  assert.deepEqual((await setBlockingPreset("custom")).blockingSettings.rules, custom);
+});
 
 test("existing installs start Strict and can change independent rules", async () => {
   assert.deepEqual((await getBlockingSettings()).rules, STRICT_BLOCKING_RULES);

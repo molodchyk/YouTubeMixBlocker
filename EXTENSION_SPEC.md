@@ -19,6 +19,13 @@ This document records Chrome behavior that should stay stable across releases, e
 - End-screen recommendations in the video player.
 - Watch URL cleanup for URLs containing Mix playlist parameters.
 
+## Toolbar and settings
+
+- The popup and options page use the same presets. An editable custom combination is saved locally when changing presets. The Custom button restores the last saved combination. Administrator rules take precedence and disable preset changes.
+- Settings reflect the selected theme. An embedded illustration previews browsing image choices without contacting YouTube. Failed writes restore the saved choice and display an error.
+- When one titled, playable destination is available, the popup offers **Open video** above the hidden list. Each link requires an unambiguous 11-character video ID. The destination contains only that ID and an optional validated start time from the corresponding watch URL.
+- Live popup updates include the card labels, counters, issue state and link identities needed by the interface. A report copy waits for outstanding marks and capture, reloads the full report and checks the page session. A change to the badge setting refreshes open YouTube tabs.
+
 ## Blocking Settings
 
 - Strict defaults enable all Mix card surfaces and Mix link cleanup. The options page can change each rule independently and enable ordinary playlist card hiding.
@@ -48,7 +55,7 @@ This document records Chrome behavior that should stay stable across releases, e
   standalone title or thumbnail action for the same video establishes a standalone card when
   its renderer has no Mix or collection evidence. The card stays visible and
   its radio parameters can be cleaned during navigation. A matching plain link still counts when a thumbnail or preview transition hides it.
-- Before a search result loads its duration, a video renderer with a channel and matching title and thumbnail links to the same video and its own radio seed also counts as a single video. Explicit Mix markers and collection thumbnails take precedence.
+- A channel and two actions pointing to the same song and matching radio seed establish an individual search result before its duration appears. If one action disappears, keep that decision only for the same renderer, channel node, remaining action and video ID. Discard it on conflicting evidence. Explicit Mix and collection markers retain priority.
 - YouTube's inline video preview and its loader are outside the recommendation surfaces.
 - A lone hidden or secondary RD link must not remove an otherwise ordinary
   renderer. It is retained as a bounded unresolved diagnostic candidate with
@@ -80,7 +87,7 @@ This document records Chrome behavior that should stay stable across releases, e
 - Mutation-driven scans must coalesce overlapping renderer roots, cancel pending roots at a page-session boundary, avoid duplicate same-URL full scans, and report batching/drop counters without delaying relevant `href` or Mix-marker changes.
 - If YouTube recycles a soft-blocked renderer into an ordinary non-Mix card, the extension must restore the element's prior hidden/display state; if it recycles the renderer into a different Mix, that new decision must be scanned and recorded.
 - **Copy page log** is a voluntary clipboard export. It must never upload automatically and must retain a visible review-before-sharing notice.
-- **Open video** opens a plain YouTube watch URL for a hidden card with an unambiguous video ID. Reapplying blocking to the same Mix placement on the same renderer does not count it twice.
+- Reapplying blocking to the same Mix placement on the same renderer does not count it twice.
 - **Email feedback** shows Gmail and Outlook web links and a selectable developer address. The links pass a generic subject and prompt. The user chooses whether to paste the reviewed page log.
 
 ## Home Grid Behavior

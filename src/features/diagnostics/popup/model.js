@@ -110,9 +110,40 @@ export function getStandaloneVideoUrl(event) {
     event?.card?.primaryLink?.videoId
   ].filter(Boolean));
   const [id] = ids;
-  return ids.size === 1 && typeof id === "string" && /^[A-Za-z0-9_-]{11}$/.test(id)
-    ? `https://www.youtube.com/watch?v=${id}`
-    : "";
+  if (ids.size !== 1 || typeof id !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(id)) return "";
+  const destination = `https://www.youtube.com/watch?v=${id}`;
+  // Build a new destination. Only an unambiguous time on the same watch link is useful.
+  const raw = event.url || event.triggerLink?.url || event.card?.primaryLink?.url;
+  if (!raw) return destination;
+  try {
+    const url = new URL(raw, "https://www.youtube.com");
+    if (!["https:", "http:"].includes(url.protocol) || url.pathname !== "/watch" ||
+        !["youtube.com", "www.youtube.com"].includes(url.hostname)) return destination;
+    const videos = url.searchParams.getAll("v");
+    if (videos.some(value => value !== id)) return "";
+    const times = url.searchParams.getAll("t");
+    if (videos.length === 1 && times.length === 1 &&
+        /^(?:\d{1,7}|(?=\d)(?:\d{1,3}h)?(?:\d{1,4}m)?(?:\d{1,7}s)?)$/.test(times[0])) {
+      return destination + "&t=" + times[0];
+    }
+  } catch {
+    // Missing or truncated evidence never becomes a navigation target.
+  }
+  return destination;
+}
+
+export function getQuickVideo(events) {
+  let choice = null;
+  for (const event of events) {
+    const url = getStandaloneVideoUrl(event);
+    if (!url) continue;
+    if (choice && choice.url !== url) return null;
+    const title = getEventTitle(event);
+    if (!choice || choice.generic) {
+      choice = { url, title, generic: title === event.listId || title === "Mix" };
+    }
+  }
+  return choice && !choice.generic ? { url: choice.url, title: choice.title } : null;
 }
 
 export function isEventMarked(userIssues, eventId) {

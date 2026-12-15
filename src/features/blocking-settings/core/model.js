@@ -38,6 +38,27 @@ export function sameBlockingRules(first, second) {
     .every(key => first[key] === second[key]);
 }
 
+export function getBlockingPreset(rules) {
+  if (sameBlockingRules(rules, STRICT_BLOCKING_RULES)) return "strict";
+  if (sameBlockingRules(rules, LINKS_ONLY_BLOCKING_RULES)) return "links";
+  return "custom";
+}
+
+export function getCustomRules(value) {
+  const rules = readBlockingRulePatch(value);
+  if (Object.keys(rules).length !== Object.keys(STRICT_BLOCKING_RULES).length) return null;
+  return getBlockingPreset(rules) === "custom" ? rules : null;
+}
+
+export function getPresetRules(preset, preferences) {
+  if (preset === "strict") return STRICT_BLOCKING_RULES;
+  if (preset === "links") return LINKS_ONLY_BLOCKING_RULES;
+  if (preset === "custom") {
+    return getCustomRules(preferences.rules) || getCustomRules(preferences.customRules);
+  }
+  return null;
+}
+
 export function createBlockingPolicy(rules) {
   return { lockBlockingSettings: true, blockingRules: normalizeBlockingRules(rules) };
 }

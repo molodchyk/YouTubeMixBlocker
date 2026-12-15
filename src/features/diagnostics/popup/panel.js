@@ -3,6 +3,7 @@
 
 import {
   getEventTitle,
+  getQuickVideo,
   getStandaloneVideoUrl,
   hasCleanedWatchLink,
   isEventMarked
@@ -59,65 +60,101 @@ function renderSurfaceBreakdown(bySurface, elements, getMessage, formatNumber) {
   );
 }
 
-function createIssueButton(event, marked, getMessage, onIssue) {
+function createIssueButton(event, getMessage, onIssue) {
   const button = document.createElement("button");
   button.className = "page-item-report";
   button.type = "button";
-  button.disabled = marked;
-  button.textContent = marked
-    ? getMessage("popupIssueMarked")
-    : getMessage("popupMarkIncorrect");
-
-  button.addEventListener("click", () => {
-    onIssue({
-      type: "incorrectly-blocked",
-      targetEventId: event.eventId,
-      createdAt: new Date().toISOString()
-    });
+  button.addEventListener("click", async () => {
+    if (button.getAttribute("aria-disabled") === "true") return;
+    button.setAttribute("aria-disabled", "true");
+    try {
+      await onIssue({
+        type: "incorrectly-blocked",
+        targetEventId: event.eventId,
+        createdAt: new Date().toISOString()
+      });
+    } finally {
+      if (!button.hasAttribute("data-marked")) button.setAttribute("aria-disabled", "false");
+    }
   });
   return button;
 }
 
+const mountedRows = new WeakMap();
+
+function renderQuickVideo(events, elements) {
+  const { quickVideo, quickVideoTitle } = elements;
+  if (!quickVideo) return;
+  const choice = getQuickVideo(events);
+  quickVideo.hidden = !choice;
+  if (!choice) {
+    quickVideo.removeAttribute("href");
+    quickVideoTitle.textContent = "";
+    return;
+  }
+  quickVideo.href = choice.url;
+  quickVideoTitle.textContent = choice.title;
+}
+
 function renderBlockedEvents(events, userIssues, elements, getMessage, onIssue) {
-  elements.currentPageItems.replaceChildren();
+  // Keep the focused action and scroll position when a live counter update arrives.
+  const list = elements.currentPageItems;
+  const prior = mountedRows.get(list) || new Map();
+  const rows = new Map();
+  renderQuickVideo(events, elements);
 
-  events.forEach(event => {
-    const listItem = document.createElement("li");
-    const title = document.createElement("span");
-    const meta = document.createElement("span");
-    const actions = document.createElement("div");
-
-    title.className = "page-item-title";
-    title.textContent = getEventTitle(event);
-    listItem.append(title);
-
+  events.forEach((event, index) => {
+    const titleText = getEventTitle(event);
     const metaText = getEventMeta(event, getMessage);
-    if (metaText) {
-      meta.className = "page-item-meta";
-      meta.textContent = metaText;
-      listItem.append(meta);
-    }
-
-    actions.className = "page-item-actions";
     const videoUrl = getStandaloneVideoUrl(event);
-    if (videoUrl) {
-      const link = document.createElement("a");
-      link.className = "page-item-open";
-      link.href = videoUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = getMessage("popupOpenVideo");
-      actions.append(link);
+    const key = JSON.stringify([event.eventId || index, titleText, metaText, videoUrl]);
+    let row = prior.get(key);
+    if (!row) {
+      const item = document.createElement("li");
+      const title = document.createElement("bdi");
+      title.className = "page-item-title";
+      title.textContent = titleText;
+      item.append(title);
+      if (metaText) {
+        const meta = document.createElement("span");
+        meta.className = "page-item-meta";
+        meta.textContent = metaText;
+        item.append(meta);
+      }
+      const actions = document.createElement("div");
+      actions.className = "page-item-actions";
+      if (videoUrl) {
+        const link = document.createElement("a");
+        link.className = "page-item-open";
+        link.href = videoUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = getMessage("popupOpenVideo");
+        link.setAttribute("aria-label", link.textContent + " · " + titleText);
+        actions.append(link);
+      }
+      const button = createIssueButton(event, getMessage, onIssue);
+      actions.append(button);
+      item.append(actions);
+      row = { item, button };
     }
-    actions.append(createIssueButton(
-      event,
-      isEventMarked(userIssues, event.eventId),
-      getMessage,
-      onIssue
-    ));
-    listItem.append(actions);
-    elements.currentPageItems.append(listItem);
+    const marked = isEventMarked(userIssues, event.eventId);
+    const label = getMessage(marked ? "popupIssueMarked" : "popupMarkIncorrect");
+    if (row.button.textContent !== label) {
+      row.button.textContent = label;
+      row.button.setAttribute("aria-label", label + " · " + titleText);
+      row.button.toggleAttribute("data-marked", marked);
+      row.button.setAttribute("aria-disabled", String(marked));
+    }
+    rows.set(key, row);
   });
+  for (const [key, row] of prior) if (!rows.has(key)) row.item.remove();
+  let index = 0;
+  for (const { item } of rows.values()) {
+    const at = list.children[index++];
+    if (at !== item) list.insertBefore(item, at || null);
+  }
+  mountedRows.set(list, rows);
 }
 
 function renderManualCaptureStatus(

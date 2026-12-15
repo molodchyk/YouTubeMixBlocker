@@ -5,15 +5,18 @@
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f3f5f4;
+  --background: #f5f7f6;
   --panel: #ffffff;
   --panel-strong: #f3f6f5;
   --text-primary: #182521;
   --text-secondary: #3b4e47;
   --text-muted: #52665d;
   --border: #d7e1dc;
-  --accent: #1c624f;
-  --accent-soft: #e9f2ee;
+  --accent: #11634e;
+  --on-accent: #ffffff;
+  --accent-soft: #e3f3ec;
+  --track: #687f76;
+  --switch-knob: #ffffff;
   --accent-border: #bed6cd;
   --button-background: #fff;
   --button-background-hover: #edf4f0;
@@ -32,6 +35,9 @@
   --text-muted: #a8bfb2;
   --border: #35473d;
   --accent: #9bd8c0;
+  --on-accent: #0c3025;
+  --track: #889f94;
+  --switch-knob: #12211b;
   --accent-soft: #263b33;
   --accent-border: #4c685d;
   --button-background: #26362e;
@@ -52,6 +58,9 @@
     --text-muted: #a8bfb2;
     --border: #35473d;
     --accent: #9bd8c0;
+    --on-accent: #0c3025;
+    --track: #889f94;
+    --switch-knob: #12211b;
     --accent-soft: #263b33;
     --accent-border: #4c685d;
     --button-background: #26362e;
@@ -63,8 +72,9 @@
 }
 
 body {
-  inline-size: 360px;
+  inline-size: 384px;
   max-inline-size: 100vw;
+  /* The toolbar measures intrinsic width before it has a usable viewport. */
   min-inline-size: 320px;
   margin: 0;
   color: var(--text-primary);
@@ -74,14 +84,14 @@ body {
 
 .popup-content {
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: 8px;
+  padding: 10px 12px;
 }
 
 .popup-header {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   padding: 1px 2px 3px;
 }
 
@@ -91,12 +101,14 @@ body {
 
 .brand-icon {
   flex: 0 0 auto;
-  border-radius: 9px;
+  border-radius: 10px;
+  padding: 3px;
+  background: #101413;
 }
 
 h1 {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 720;
   line-height: 1.24;
   overflow-wrap: anywhere;
@@ -205,6 +217,102 @@ details[open] > .drawer-heading::after {
   transform: translateY(2px) rotate(225deg);
 }
 
+[hidden],
 .hidden {
   display: none !important;
+}
+
+/* Shared, native controls. No custom keyboard or form semantics required. */
+.preset-switch {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-strong);
+}
+
+.preset-switch button {
+  flex: 1 1 auto;
+  inline-size: auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 6px 9px;
+  min-block-size: 34px;
+  border-color: transparent;
+  color: var(--text-secondary);
+  background: transparent;
+  line-height: 1.28;
+}
+
+.preset-switch button:hover:not(:disabled) {
+  background: var(--panel);
+}
+
+.preset-switch button[aria-pressed="true"],
+.preset-switch button[aria-pressed="true"]:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 680;
+}
+
+.preset-switch button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.preset-switch button:focus-visible {
+  outline-offset: 1px;
+}
+
+@media (forced-colors: none) {
+  .options-row input[type="checkbox"],
+  .setting-row input[type="checkbox"] {
+    appearance: none;
+    flex: none;
+    inline-size: 36px;
+    block-size: 21px;
+    margin: 0;
+    padding: 3px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--track);
+    cursor: pointer;
+  }
+
+  input[type="checkbox"]::before {
+    content: "";
+    display: block;
+    inline-size: 15px;
+    block-size: 15px;
+    border-radius: 50%;
+    background: var(--switch-knob);
+  }
+
+  .options-row input[type="checkbox"]:checked,
+  .setting-row input[type="checkbox"]:checked {
+    background: var(--accent);
+  }
+
+  input[type="checkbox"]:checked::before {
+    margin-inline-start: auto;
+  }
+
+  input[type="checkbox"]:disabled {
+    opacity: .63;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button, .quick-video, input[type="checkbox"] {
+    transition: color .14s, background-color .14s, border-color .14s;
+  }
+}
+
+@media (forced-colors: active) {
+  .preset-switch button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
 }

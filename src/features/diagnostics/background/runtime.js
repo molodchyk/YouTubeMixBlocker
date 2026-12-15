@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import { summarizePage } from "./summary.js";
 import {
   getBlockedEvents,
   getUrlCleanEvents,
@@ -152,8 +153,9 @@ export async function addUserIssue(tabId, issue, candidates = []) {
   return { accepted: true, details: next };
 }
 
-export async function getPopupDiagnostics(tabId) {
+export async function getPopupDiagnostics(tabId, view) {
   const details = await getPageDiagnostics(tabId);
+  if (view === "popup") return summarizePage(details);
 
   return {
     diagnosticSchemaVersion: details.schemaVersion,
