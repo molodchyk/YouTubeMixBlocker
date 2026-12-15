@@ -79,6 +79,13 @@ export function observePageChanges(onElementsAdded, options = {}) {
     batchHealth.mutationsObserved += mutations.length;
 
     for (const mutation of mutations) {
+      // An existing card can lose its only marker without gaining a new node.
+      // Ask for the affected card only. A removal from a feed can span thousands of links.
+      if (mutation.removedNodes?.length && options.removalRoot) {
+        const root = options.removalRoot(mutation.target);
+        if (root) scheduleScan(root, { mutationType: mutation.type });
+      }
+
       if (
         mutation.type === "attributes" &&
         mutation.target?.nodeType === Node.ELEMENT_NODE

@@ -105,6 +105,27 @@ function childListMutation(...addedNodes) {
   };
 }
 
+test("rechecks a hidden card after a deletion without rescanning the surrounding feed", () => {
+  const environment = installObserverEnvironment();
+  try {
+    const deliveries = [];
+    const feed = createNode("feed");
+    const blocked = createNode("blocked", feed);
+    const cover = createNode("cover", blocked);
+    observePageChanges(roots => deliveries.push(roots), {
+      removalRoot: target => blocked.contains(target) ? blocked : null
+    });
+    const remove = target => ({
+      type: "childList", target, addedNodes: [], removedNodes: [createNode("old marker")]
+    });
+    environment.emit([remove(cover), remove(cover), remove(feed)]);
+    environment.flushOnlyTimer();
+    assert.deepEqual(deliveries, [[blocked]]);
+  } finally {
+    environment.restore();
+  }
+});
+
 test("uses one fixed 100 ms window and coalesces roots", () => {
   const environment = installObserverEnvironment();
 

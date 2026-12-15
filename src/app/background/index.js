@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import { listenForMobileAccess } from "./mobileScripts.js";
 import {
   forgetTabDiagnostics
 } from "../../features/diagnostics/background/index.js";
@@ -24,6 +25,7 @@ if (process.env.NODE_ENV !== "development" && !process.env.YMB_OPERA) {
   configureUninstallFeedback().catch(() => {});
 }
 registerMessageRouter();
+listenForMobileAccess(chrome);
 
 chrome.runtime.onInstalled.addListener(() => {
   getBlockingSettings().catch(() => {});

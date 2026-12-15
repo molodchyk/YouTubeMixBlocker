@@ -10,32 +10,43 @@ import {
   sendPopupMessage
 } from "../../platform/chrome/popup.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
+import { sizeTouchControls } from "../../platform/dom/touchControls.js";
 import { connectBlockingSettingsShortcut } from "../../features/blocking-settings/popup/shortcut.js";
 import { renderDiagnosticsPanel } from "../../features/diagnostics/popup/index.js";
 import { renderStatsPanel } from "../../features/stats/popup/index.js";
 import { getPopupElements } from "./elements.js";
 import { connectPopupPreferences } from "./preferences.js";
+import { connectSiteAction } from "./siteAction.js";
 import { createDiagnosticActions } from "./diagnosticActions.js";
 import { applyTheme, formatNumber, renderPopupStatus } from "./view.js";
 
+sizeTouchControls();
 const elements = getPopupElements();
-let activeTab = null;
 let activeTabId = null;
 let latestState = {};
 let pausedUntil = 0;
 let preset = "";
 let statsUnavailable = false;
+const siteAction = connectSiteAction({
+  button: document.getElementById("siteAction"),
+  label: document.getElementById("siteActionLabel"),
+  siteName: document.getElementById("siteName"),
+  settings: document.querySelector(".settings-drawer .settings"),
+  getMessage,
+  changed: renderStatus,
+  close: () => window.close()
+});
 
 function renderStatus() {
-  const active = isSupportedYouTubeTab(activeTab) &&
-    Boolean(latestState.diagnosticContext?.session?.id);
+  const active = siteAction.render(latestState.diagnosticContext?.session?.id) &&
+    isSupportedYouTubeTab(siteAction.tab);
+  elements.currentPagePanel.classList.toggle("hidden", !active);
   renderPopupStatus(elements, { active, pausedUntil, statsUnavailable, preset }, getMessage);
 }
 
 function render(state) {
   latestState = state || {};
   statsUnavailable = false;
-  elements.currentPagePanel.classList.toggle("hidden", !isSupportedYouTubeTab(activeTab));
   renderStatus();
 
   renderStatsPanel(latestState, elements, formatNumber, applyTheme);
@@ -51,7 +62,7 @@ function render(state) {
 const diagnosticActions = createDiagnosticActions({
   elements,
   getContext: () => ({
-    activeTab,
+    activeTab: siteAction.tab,
     activeTabId,
     latestState
   }),
@@ -64,8 +75,9 @@ function showStatsUnavailable() {
 }
 
 async function refresh() {
-  activeTab = await getActiveTab();
-  activeTabId = activeTab?.id || null;
+  const activeTab = await getActiveTab();
+  activeTabId = activeTab?.id ?? null;
+  await siteAction.initialize(activeTab);
   connectLiveStats(activeTabId, render);
 
   const state = await sendPopupMessage({

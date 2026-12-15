@@ -19,6 +19,14 @@
     "message": "Tiho aktiven",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Dovoli dostop",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Ponovno naloži zavihek",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Trenutna stran",
     "description": "Current page section heading."

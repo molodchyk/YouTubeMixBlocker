@@ -19,6 +19,14 @@
     "message": "શાંતિથી સક્રિય",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "ઍક્સેસની મંજૂરી આપો",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ટૅબ ફરી લોડ કરો",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "વર્તમાન પાનું",
     "description": "Current page section heading."

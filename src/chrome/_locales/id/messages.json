@@ -19,6 +19,14 @@
     "message": "Aktif diam-diam",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Izinkan akses",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Muat ulang tab",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Halaman saat ini",
     "description": "Current page section heading."

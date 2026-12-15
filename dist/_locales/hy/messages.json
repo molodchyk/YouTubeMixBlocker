@@ -19,6 +19,14 @@
     "message": "Լուռ ակտիվ է",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Թույլատրել մուտքը",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Վերաբեռնել ներդիրը",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Ընթացիկ էջ",
     "description": "Current page section heading."

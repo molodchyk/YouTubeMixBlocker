@@ -19,6 +19,14 @@
     "message": "Tahimik na aktibo",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Payagan ang access",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "I-reload ang tab",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Kasalukuyang page",
     "description": "Current page section heading."

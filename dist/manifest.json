@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "__MSG_appName__",
-  "version": "1.7.0",
-  "version_name": "1.7.0+c98cfbb83e9e",
+  "version": "1.8.0",
+  "version_name": "1.8.0+9ec89bd2c097",
   "default_locale": "en",
   "permissions": [
     "activeTab",
@@ -13,6 +13,12 @@
   },
   "host_permissions": [
     "https://www.youtube.com/*"
+  ],
+  "optional_permissions": [
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "https://m.youtube.com/*"
   ],
   "background": {
     "service_worker": "background.js",

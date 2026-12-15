@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
-
+import { YOUTUBE_HOSTS } from "../../shared/youtubeSites.js";
 import { getTabCounts } from "../../features/diagnostics/background/index.js";
 import { updateBadge } from "../../features/stats/background/index.js";
 
@@ -10,7 +10,7 @@ import { updateBadge } from "../../features/stats/background/index.js";
 export async function refreshBadges(settings, activeTabId) {
   let tabIds;
   try {
-    const tabs = await chrome.tabs.query({ url: "https://www.youtube.com/*" });
+    const tabs = await chrome.tabs.query({ url: YOUTUBE_HOSTS });
     tabIds = tabs.filter(tab => tab.status !== "loading" || !settings.showBadge)
       .map(tab => tab.id).filter(Number.isInteger);
   } catch {

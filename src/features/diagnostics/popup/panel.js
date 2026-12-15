@@ -217,7 +217,9 @@ export function renderDiagnosticsPanel(
   }
 ) {
   const events = Array.isArray(state.currentPageBlockedItems)
-    ? state.currentPageBlockedItems
+    ? state.currentPageBlockedItems.map(event => ({
+      ...event, pageUrl: state.diagnosticContext?.page?.url || event.pageUrl
+    }))
     : [];
   const userIssues = Array.isArray(state.currentPageUserIssues)
     ? state.currentPageUserIssues

@@ -10,8 +10,11 @@ The activeTab permission is used only after the user opens the extension popup f
 permission.storage:
 The storage permission saves local extension settings and lifetime counters. It also stores bounded per-tab diagnostic evidence in Chrome session storage, including the current YouTube URL, visible card text and links, selected page structure, extension/browser environment, scan totals, and user-added issue markers. Each tab's diagnostics are capped at 180,000 serialized bytes. This data stays on the user's device, is not automatically transmitted, is replaced on navigation, and is removed when the tab or browser session ends.
 
+permission.scripting:
+The extension requests scripting together with access to https://m.youtube.com/* only when the user chooses Allow access next to that site in the popup. This registers the locally bundled Mix filtering scripts and thumbnail stylesheet for future visits and applies them to the current mobile YouTube tab without reloading playback when possible. No remote code is used.
+
 host_permission:
-The extension needs access to https://www.youtube.com/* because its single purpose is to work on YouTube pages. It detects YouTube Mix recommendations, removes those Mix cards, and cleans Mix playlist parameters from YouTube watch URLs. It does not access non-YouTube websites.
+The extension needs https://www.youtube.com/* to detect YouTube Mix cards and remove Mix playlist parameters from watch URLs. Users can grant optional access to https://m.youtube.com/* in the popup. If the browser hides the current tab address, this mobile permission is available in popup Settings. No other website is included.
 
 optional_uninstall_feedback:
 After uninstalling the Chrome version, Chrome may open an optional post-uninstall feedback page at https://molodchyk.com/youtube-mix-blocker/uninstall/. The extension includes only generic source, version, and Chrome UI language parameters. It does not include user identifiers, browsing data, extension settings, local counters, YouTube page URLs, or YouTube content. Feedback submission is voluntary and is intended to be processed by Formspree.

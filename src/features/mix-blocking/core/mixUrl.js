@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import { DESKTOP_ORIGIN, isYouTubeLink } from "../../../shared/youtubeSites.js";
+
 export const PLAYLIST_LINK_SELECTOR = "a[href*='list='], a[href*='%']";
 
 // YouTube Music also uses the RD namespace for its numbered editorial
@@ -19,17 +21,12 @@ function classifyList(url) {
   return { listId, isMix };
 }
 
-function isYouTubeWebUrl(url) {
-  return ["http:", "https:"].includes(url.protocol) &&
-    ["youtube.com", "www.youtube.com"].includes(url.hostname);
-}
-
 export function getWatchOrPlaylistLink(value, baseUrl) {
   if (typeof value !== "string" || !value.split("#", 1)[0].includes("?")) return NO_LIST;
   try {
     const url = new URL(value, baseUrl);
     if (
-      !isYouTubeWebUrl(url) ||
+      !isYouTubeLink(url) ||
       !["/watch", "/playlist"].includes(url.pathname)
     ) return NO_LIST;
     return classifyList(url);
@@ -44,7 +41,7 @@ export function getWatchOrPlaylistListId(value, baseUrl) {
 
 export function getMixListId(value, baseUrl) {
   try {
-    const { listId, isMix } = classifyList(new URL(value, baseUrl || "https://www.youtube.com/"));
+    const { listId, isMix } = getWatchOrPlaylistLink(value, baseUrl || DESKTOP_ORIGIN);
     return isMix ? listId : "";
   } catch (_error) {
     return "";
@@ -93,7 +90,7 @@ export function getCleanMixUrl(value, baseUrl) {
     const url = new URL(rawValue, baseUrl);
 
     if (
-      !isYouTubeWebUrl(url) ||
+      !isYouTubeLink(url) ||
       url.pathname !== "/watch" ||
       !url.searchParams.get("v") ||
       !classifyList(url).isMix

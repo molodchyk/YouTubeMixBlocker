@@ -19,6 +19,14 @@
     "message": "静かに動作中",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "アクセスを許可",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "タブを再読み込み",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "現在のページ",
     "description": "Current page section heading."

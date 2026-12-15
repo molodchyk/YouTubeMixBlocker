@@ -19,6 +19,14 @@
     "message": "ဖွင့်ထားသည်",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "ဝင်ရောက်ခွင့်ပြုရန်",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "တဘ်ကို ပြန်လည်ရယူရန်",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "လက်ရှိစာမျက်နှာ",
     "description": "Current page section heading."

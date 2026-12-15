@@ -1,6 +1,92 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+// src/shared/youtubeSites.js
+var DESKTOP_ORIGIN = "https://www.youtube.com";
+var MOBILE_ORIGIN = "https://m.youtube.com";
+var YOUTUBE_HOSTS = [DESKTOP_ORIGIN + "/*", MOBILE_ORIGIN + "/*"];
+function isYouTubePage(url) {
+  return !url.username && !url.password && !url.port && (url.protocol === "https:" && (url.origin === DESKTOP_ORIGIN || url.origin === MOBILE_ORIGIN) || url.protocol === "http:" && url.hostname === "www.youtube.com");
+}
+function parseYouTubePage(value) {
+  try {
+    const url = new URL(value);
+    return isYouTubePage(url) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+// src/platform/chrome/mobileAccess.js
+var MOBILE_ACCESS = {
+  origins: [MOBILE_ORIGIN + "/*"],
+  permissions: ["scripting"]
+};
+
+// src/app/background/mobileScripts.js
+var scripts = [
+  {
+    id: "ymb-mobile-images",
+    matches: MOBILE_ACCESS.origins,
+    persistAcrossSessions: true,
+    js: ["browsing-images.js"],
+    css: ["browsing-images.css"],
+    runAt: "document_start"
+  },
+  {
+    id: "ymb-mobile-content",
+    matches: MOBILE_ACCESS.origins,
+    persistAcrossSessions: true,
+    js: ["content.js"],
+    runAt: "document_idle"
+  }
+];
+var ids = scripts.map((script) => script.id);
+async function enableCurrentDocument({ scripting, tabs }) {
+  const [tab] = await tabs.query({
+    active: true,
+    lastFocusedWindow: true,
+    url: MOBILE_ACCESS.origins
+  });
+  if (!Number.isInteger(tab?.id) || parseYouTubePage(tab.url)?.origin !== MOBILE_ORIGIN) return;
+  const [probe] = await scripting.executeScript({
+    target: { tabId: tab.id },
+    func: (origin) => location.origin === origin && !globalThis[/* @__PURE__ */ Symbol.for("ymb.content")],
+    args: [MOBILE_ORIGIN]
+  });
+  if (!probe?.result || !probe.documentId || probe.frameId !== 0) return;
+  const target = { tabId: tab.id, documentIds: [probe.documentId] };
+  await scripting.insertCSS({ target, files: scripts[0].css });
+  await scripting.executeScript({ target, files: scripts.flatMap((script) => script.js) });
+}
+async function reconcile(api, attach) {
+  if (!await api.permissions.contains({ permissions: MOBILE_ACCESS.permissions })) return;
+  const allowed = await api.permissions.contains(MOBILE_ACCESS);
+  const existing = await api.scripting.getRegisteredContentScripts({ ids });
+  if (!allowed) {
+    if (existing.length) {
+      await api.scripting.unregisterContentScripts({ ids: existing.map((script) => script.id) });
+    }
+    return;
+  }
+  const missing = scripts.filter((script) => !existing.some((item) => item.id === script.id));
+  if (missing.length) await api.scripting.registerContentScripts(missing);
+  if (attach && await api.permissions.contains(MOBILE_ACCESS)) await enableCurrentDocument(api);
+}
+function listenForMobileAccess(api) {
+  let pending = Promise.resolve();
+  function sync(attach = false) {
+    pending = pending.then(() => reconcile(api, attach)).catch(() => {
+    });
+    return pending;
+  }
+  const affected = (change) => change?.origins?.includes(MOBILE_ACCESS.origins[0]) || change?.permissions?.includes("scripting");
+  api.runtime.onInstalled.addListener(() => sync());
+  api.runtime.onStartup.addListener(() => sync());
+  api.permissions.onAdded.addListener((change) => affected(change) && sync(true));
+  api.permissions.onRemoved.addListener((change) => affected(change) && sync());
+}
+
 // src/features/diagnostics/background/summary.js
 function summarizeCard(event) {
   const { eventId, surface, videoId, listId, label, triggerLink, card } = event;
@@ -254,7 +340,7 @@ function reconcileIssueCandidateReferences(details) {
   const retained = new Set(
     details.unblockedCandidates.map((candidate) => candidate.fingerprint)
   );
-  const reconcile = (issue) => {
+  const reconcile2 = (issue) => {
     if (!issue || typeof issue !== "object") return;
     const fingerprints = Array.isArray(issue.candidateFingerprints) ? issue.candidateFingerprints : [];
     issue.candidateFingerprints = [...new Set(
@@ -267,8 +353,8 @@ function reconcileIssueCandidateReferences(details) {
       };
     }
   };
-  details.userIssues.forEach(reconcile);
-  details.events.forEach((event) => reconcile(event?.issue));
+  details.userIssues.forEach(reconcile2);
+  details.events.forEach((event) => reconcile2(event?.issue));
 }
 function compactContext(details) {
   details.session = details.session && {
@@ -1163,17 +1249,8 @@ function clearAllDiagnostics() {
 }
 
 // src/features/diagnostics/core/pageIdentity.js
-var YOUTUBE_HOSTNAME = "www.youtube.com";
 function canonicalizeDiagnosticPageUrl(value) {
-  try {
-    const url = new URL(value);
-    if (!["http:", "https:"].includes(url.protocol) || url.hostname !== YOUTUBE_HOSTNAME) {
-      return "";
-    }
-    return url.href;
-  } catch (_error) {
-    return "";
-  }
+  return parseYouTubePage(value)?.href || "";
 }
 
 // src/features/diagnostics/background/manualCapture.js
@@ -1705,12 +1782,7 @@ function isAllowedContentSender(sender) {
   if (!Number.isInteger(sender.tab?.id) || (sender.frameId ?? 0) !== 0 || typeof sender.url !== "string") {
     return false;
   }
-  try {
-    const url = new URL(sender.url);
-    return ["http:", "https:"].includes(url.protocol) && url.hostname === "www.youtube.com";
-  } catch (_error) {
-    return false;
-  }
+  return Boolean(canonicalizeDiagnosticPageUrl(sender.url));
 }
 function getOwnExtensionDocument(sender) {
   if (sender.id !== chrome.runtime.id) return null;
@@ -1722,7 +1794,7 @@ function getOwnExtensionDocument(sender) {
   }
 }
 function isAllowedExtensionPageSender(sender) {
-  return !sender.tab && Boolean(getOwnExtensionDocument(sender));
+  return (sender.frameId ?? 0) === 0 && getOwnExtensionDocument(sender)?.href === `chrome-extension://${chrome.runtime.id}/popup/popup.html`;
 }
 function isAllowedBlockingOptionsSender(sender) {
   return (sender.frameId ?? 0) === 0 && getOwnExtensionDocument(sender)?.pathname === "/options/options.html";
@@ -1820,7 +1892,7 @@ async function broadcastLiveState(tabId, getState) {
 async function refreshBadges(settings, activeTabId) {
   let tabIds;
   try {
-    const tabs = await chrome.tabs.query({ url: "https://www.youtube.com/*" });
+    const tabs = await chrome.tabs.query({ url: YOUTUBE_HOSTS });
     tabIds = tabs.filter((tab) => tab.status !== "loading" || !settings.showBadge).map((tab) => tab.id).filter(Number.isInteger);
   } catch {
     tabIds = activeTabId ? [activeTabId] : [];
@@ -1834,9 +1906,9 @@ var tabQueue = createKeyedQueue();
 var mutationQueue = createKeyedQueue();
 var processedMessageIds = /* @__PURE__ */ new Map();
 function rememberMessage(tabId, messageId) {
-  const ids = processedMessageIds.get(tabId) || [];
-  ids.push(messageId);
-  processedMessageIds.set(tabId, ids.slice(-200));
+  const ids2 = processedMessageIds.get(tabId) || [];
+  ids2.push(messageId);
+  processedMessageIds.set(tabId, ids2.slice(-200));
 }
 function wasProcessed(tabId, messageId) {
   return processedMessageIds.get(tabId)?.includes(messageId) || false;
@@ -2020,6 +2092,7 @@ if (true) {
   });
 }
 registerMessageRouter();
+listenForMobileAccess(chrome);
 chrome.runtime.onInstalled.addListener(() => {
   getBlockingSettings().catch(() => {
   });

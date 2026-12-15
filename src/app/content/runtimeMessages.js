@@ -36,6 +36,11 @@ export function registerContentRuntimeMessages({ onReset }) {
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (sender.id !== chrome.runtime.id) return false;
 
+    if (message?.type === "get-page-session") {
+      sendResponse({ sessionId: getDiagnosticSessionId() });
+      return false;
+    }
+
     if (message?.type === "reset-page-diagnostics") {
       onReset();
       return false;

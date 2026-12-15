@@ -2,6 +2,24 @@
 
 This file tracks what the Chrome extension is currently supposed to do, what is implemented, what has been tested, and what still needs attention.
 
+## 1.8.0 checks on 15 December 2026
+
+Mobile YouTube support uses the exact optional site `https://m.youtube.com/*` and the optional scripting permission. The required desktop matches, API permissions and site access stay the same as in 1.7.0. The automated checks cover grant, cancellation, revocation, startup registration, a tab navigating during a grant and duplicate script injection.
+
+A reduced replay of 100 recorded mobile search results across five language settings kept all 96 individual videos and recognized all four Mixes. A rule based on radio links alone would have lost 95 of the videos. Three pairs had identical song and Mix links. The replay simulates the layout and missing-thumbnail transitions. It cannot measure how common those results are on YouTube.
+
+Chrome for Testing 159 returned the same permission warning for 1.7.0 and 1.8.0. A build with a required mobile host added that host to the warning. A same-ID unpacked reload kept the extension enabled, with the original counters, dark theme and image preferences. The desktop toolbar did not prompt for mobile access. The mobile site remained untouched before a grant. This exercise cannot by itself predict the result of a signed store update.
+
+The toolbar access row fit both tested widths across 69 locales. With a pre-granted test manifest, Chrome registered only the two mobile scripts. On local fixtures, Open video kept the 45-second start. The mobile Autoplay preference left playlist playback and ordinary recommendations intact.
+
+Isolated Chrome upgrades from 1.5.4 and 1.6.3 also retained the counters and appearance. Chrome 159 and Opera 142 both reproduced two cases with 1.7.0. A reused search card stayed hidden after its last Mix label disappeared, and a card moved into the playback queue remained hidden. In 1.8.0 the first card became visible without another insertion, and the second stayed visible in the queue. Returning it to the feed restored filtering. These tests used local pages.
+
+On a physical Android 17 phone running Vivaldi 8.3, the German popup loaded the counters and preset before and after the site grant. Declining left mobile access off. Allowing on a second attempt prompted only for m.youtube.com and applied the rules to the current page without a reload. The same ordinary video with “Mix” in its title stayed visible, while the popup reported one hidden radio card. On a second search and a return to the first, the browser remembered the grant. Blocking settings opened directly. This signed-out test used the unpacked release files and the native browser UI.
+
+In an isolated Chromium 158 guest, two locally signed 1.7.0 installations updated to 1.8.0. Each pair kept its own ID and used a local update URL. All 83 non-manifest files matched the corresponding release packages. The optional build stayed enabled with its desktop-only grants, counters, theme and image settings. An absent end-screen count initialized to zero. The same test with the mobile host required switched the extension off. Chromium recorded `DISABLE_PERMISSIONS_INCREASE` only for that build. The test used Chromium's external installation flow and test keys. It did not use a Google store-to-store update.
+
+Android playback was checked separately. In Vivaldi, an earlier test build kept 39 individual videos visible on each of two searches, filtered both radio cards and played a timed link from 45 to 67 seconds without the Mix queue. The final package has byte-identical playback and image scripts. Its popup and background message check were tested on the physical phone. Firefox for Android opened the expected song with the same shortcut code, and a replay of the final bundled Chrome popup returned the same mobile video URL. A final uninterrupted Vivaldi playback run ended early when the test machine ran low on memory.
+
 ## 1.7.0 checks on 15 December 2026
 
 Chrome 159 reproduced the loss of the start time and a temporary thumbnail change hiding an ordinary search result on 1.6.3. In the 1.7.0 local fixture the same result stayed visible, a later explicit Mix marker hid it and the toolbar opened the individual watch URL at 45 seconds. Two-tab badge updates, custom-rule restoration, issue marking and a local report copy also passed. All 69 Chrome runtime catalogs passed the popup and settings layout checks.

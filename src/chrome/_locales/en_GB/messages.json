@@ -19,6 +19,14 @@
     "message": "Quietly active",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Allow access",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Reload tab",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Current page",
     "description": "Current page section heading."

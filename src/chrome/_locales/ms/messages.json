@@ -19,6 +19,14 @@
     "message": "Senyap aktif",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Benarkan akses",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Muat semula tab",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Halaman semasa",
     "description": "Current page section heading."

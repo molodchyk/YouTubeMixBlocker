@@ -6,7 +6,7 @@ import test from "node:test";
 
 import { registerMessageRouter } from "./messageRouter.js";
 
-function fixture() {
+function fixture(withPopupTab = false) {
   const local = {};
   const memory = { "tabBlockedCount:8": 3, tabBlockedCounts: { "9": 6 } };
   const writes = [], badges = [], reads = [], queries = [];
@@ -14,15 +14,17 @@ function fixture() {
   const storage = values => ({
     async get(keys) {
       if (values === memory) reads.push(keys);
-      return Object.fromEntries((keys || Object.keys(values))
+      return Object.fromEntries((typeof keys === "string" ? [keys] : keys || Object.keys(values))
         .filter(key => key in values).map(key => [key, structuredClone(values[key])]));
     },
     async set(patch) { Object.assign(values, structuredClone(patch)); },
     async remove(keys) { for (const key of [keys].flat()) delete values[key]; }
   });
   const popup = { id: "local", url: "chrome-extension://local/popup/popup.html" };
+  if (withPopupTab) Object.assign(popup, { frameId: 0, tab: { id: 21 } });
   const content = { tab: { id: 7 }, url: "https://www.youtube.com/results?search_query=Misty" };
   globalThis.chrome = {
+    management: { async getSelf() { return { installType: "normal", mayDisable: true }; } },
     runtime: {
       id: popup.id, getURL: path => "chrome-extension://local" + path,
       onConnect: { addListener: fn => { connect = fn; } },
@@ -55,6 +57,26 @@ function fixture() {
   });
   return { send, content, writes, disconnect, badges, reads, queries, local };
 }
+
+test("a Vivaldi Android popup loads settings and receives live stats for the YouTube tab", async t => {
+  const previous = globalThis.chrome;
+  const { send, content, writes, disconnect } = fixture(true);
+  t.after(() => { disconnect(); globalThis.chrome = previous; });
+  content.url = "https://m.youtube.com/results?search_query=lofi+mix";
+  const settings = await send({ type: "get-blocking-settings" });
+  assert.equal(settings.ok, true, settings.error);
+  assert.equal(settings.blockingSettings.rules.search, true);
+  const page = { url: content.url, pathname: "/results" };
+  await send({
+    type: "page-changed", messageId: "mobile-init",
+    diagnostics: { schemaVersion: 2, session: { id: "mobile" }, page }
+  }, content);
+  const stats = await send({ type: "get-stats", view: "popup" });
+  assert.equal(stats.ok, true);
+  assert.equal(writes.length, 1);
+  assert.equal((await send({ type: "get-stats", view: "popup" }, content)).ok, false);
+  assert.equal((await send({ type: "get-blocking-settings" }, content)).ok, false);
+});
 
 test("browser route separates live counters from fresh copy and updates every open badge", async t => {
   const previous = globalThis.chrome;
@@ -93,7 +115,7 @@ test("browser route separates live counters from fresh copy and updates every op
   assert.deepEqual(queries, []);
   assert.deepEqual(badges, []);
   assert.equal((await update({ showBadge: true })).ok, true);
-  assert.deepEqual(queries, [{ url: "https://www.youtube.com/*" }]);
+  assert.deepEqual(queries, [{ url: ["https://www.youtube.com/*", "https://m.youtube.com/*"] }]);
   assert.deepEqual(badges, [[7, "1"], [8, "3"], [9, "6"]]);
   assert.deepEqual(reads, [["tabBlockedCount:8", "tabBlockedCount:9", "tabBlockedCount:11", "tabBlockedCounts"]]);
   badges.length = 0;

@@ -2,6 +2,7 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import { watchLocalPreference } from "../../../platform/chrome/localPreference.js";
+import { claimDocumentPart } from "../../../platform/chrome/mobileAccess.js";
 import { BROWSING_IMAGES_KEY, normalizeBrowsingImages } from "../preferences.js";
 
 let mode;
@@ -19,5 +20,7 @@ function updateImageMode(value) {
   applyImageMode();
 }
 
-if (!document.documentElement) observer.observe(document, { childList: true });
-watchLocalPreference(BROWSING_IMAGES_KEY, updateImageMode, () => updateImageMode());
+if (claimDocumentPart("images")) {
+  if (!document.documentElement) observer.observe(document, { childList: true });
+  watchLocalPreference(BROWSING_IMAGES_KEY, updateImageMode, () => updateImageMode());
+}

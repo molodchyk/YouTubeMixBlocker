@@ -19,6 +19,14 @@
     "message": "Səssizcə aktivdir",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Girişə icazə ver",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Vərəqi yenidən yüklə",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Cari səhifə",
     "description": "Current page section heading."

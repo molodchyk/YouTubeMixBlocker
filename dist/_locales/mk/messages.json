@@ -19,6 +19,14 @@
     "message": "Тивко активно",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Дозволи пристап",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Вчитај го јазичето повторно",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Тековна страница",
     "description": "Current page section heading."

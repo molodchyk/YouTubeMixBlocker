@@ -19,6 +19,14 @@
     "message": "Isilik aktibo",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Baimendu sarbidea",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Berritu fitxa",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Uneko orria",
     "description": "Current page section heading."

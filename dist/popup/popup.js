@@ -1,6 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+// src/shared/youtubeSites.js
+var DESKTOP_ORIGIN = "https://www.youtube.com";
+var MOBILE_ORIGIN = "https://m.youtube.com";
+var YOUTUBE_HOSTS = [DESKTOP_ORIGIN + "/*", MOBILE_ORIGIN + "/*"];
+function isYouTubePage(url) {
+  return !url.username && !url.password && !url.port && (url.protocol === "https:" && (url.origin === DESKTOP_ORIGIN || url.origin === MOBILE_ORIGIN) || url.protocol === "http:" && url.hostname === "www.youtube.com");
+}
+function parseYouTubePage(value) {
+  try {
+    const url = new URL(value);
+    return isYouTubePage(url) ? url : null;
+  } catch {
+    return null;
+  }
+}
+function isYouTubeLink(url) {
+  return isYouTubePage(url) || !url.username && !url.password && !url.port && url.hostname === "youtube.com" && (url.protocol === "https:" || url.protocol === "http:");
+}
+
 // src/platform/chrome/popup.js
 async function getActiveTab() {
   const tabs = await chrome.tabs.query({
@@ -22,12 +41,7 @@ function getUiLanguage() {
   return getMessage("appLocale", chrome.i18n.getUILanguage?.() || "en");
 }
 function isSupportedYouTubeTab(tab) {
-  try {
-    const url = new URL(tab?.url || "");
-    return ["http:", "https:"].includes(url.protocol) && url.hostname === "www.youtube.com";
-  } catch (_error) {
-    return false;
-  }
+  return Boolean(parseYouTubePage(tab?.url));
 }
 function connectLiveStats(tabId, onMessage) {
   if (!Number.isInteger(tabId)) return null;
@@ -56,6 +70,12 @@ function localizeDocument({ getMessage: getMessage2, uiLanguage }) {
     const message = getMessage2(element.dataset.i18nAriaLabel);
     if (message) element.setAttribute("aria-label", message);
   });
+}
+
+// src/platform/dom/touchControls.js
+function sizeTouchControls(view = window) {
+  const touch = view.navigator.maxTouchPoints > 0 || view.matchMedia("(pointer: coarse)").matches;
+  view.document.documentElement.toggleAttribute("data-touch", touch);
 }
 
 // src/features/blocking-settings/core/model.js
@@ -231,16 +251,16 @@ function connectBlockingSettingsShortcut({
 function boundedText(value, limit) {
   return String(value || "").slice(0, limit);
 }
-function createBoundedActiveTab(activeTab2) {
-  if (!activeTab2) return null;
+function createBoundedActiveTab(activeTab) {
+  if (!activeTab) return null;
   return {
-    title: boundedText(activeTab2.title, 240),
-    url: boundedText(activeTab2.url, 1e3)
+    title: boundedText(activeTab.title, 240),
+    url: boundedText(activeTab.url, 1e3)
   };
 }
 function createPageLog({
   state,
-  activeTab: activeTab2,
+  activeTab,
   manifest,
   createdAt = (/* @__PURE__ */ new Date()).toISOString()
 }) {
@@ -268,7 +288,7 @@ function createPageLog({
       versionName: manifest?.version_name || manifest?.version || "",
       distribution: "unknown"
     },
-    activeTab: createBoundedActiveTab(activeTab2),
+    activeTab: createBoundedActiveTab(activeTab),
     session: context.session || null,
     environment: {
       browser: context.browser || null,
@@ -320,12 +340,14 @@ function getStandaloneVideoUrl(event) {
   ].filter(Boolean));
   const [id] = ids;
   if (ids.size !== 1 || typeof id !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(id)) return "";
-  const destination = `https://www.youtube.com/watch?v=${id}`;
   const raw = event.url || event.triggerLink?.url || event.card?.primaryLink?.url;
+  const page = parseYouTubePage(event.pageUrl) || parseYouTubePage(raw);
+  const origin = page?.origin === MOBILE_ORIGIN ? MOBILE_ORIGIN : DESKTOP_ORIGIN;
+  const destination = `${origin}/watch?v=${id}`;
   if (!raw) return destination;
   try {
-    const url = new URL(raw, "https://www.youtube.com");
-    if (!["https:", "http:"].includes(url.protocol) || url.pathname !== "/watch" || !["youtube.com", "www.youtube.com"].includes(url.hostname)) return destination;
+    const url = new URL(raw, origin);
+    if (!isYouTubeLink(url) || url.pathname !== "/watch") return destination;
     const videos = url.searchParams.getAll("v");
     if (videos.some((value) => value !== id)) return "";
     const times = url.searchParams.getAll("t");
@@ -356,10 +378,10 @@ function isEventMarked(userIssues, eventId) {
 // src/features/diagnostics/popup/clipboard.js
 async function writePageLogToClipboard({
   state,
-  activeTab: activeTab2,
+  activeTab,
   manifest
 }) {
-  const log = createPageLog({ state, activeTab: activeTab2, manifest });
+  const log = createPageLog({ state, activeTab, manifest });
   await navigator.clipboard.writeText(JSON.stringify(log, null, 2));
 }
 
@@ -534,7 +556,10 @@ function renderDiagnosticsPanel(state, elements2, {
   captureMessageKey = "",
   onIssue
 }) {
-  const events = Array.isArray(state.currentPageBlockedItems) ? state.currentPageBlockedItems : [];
+  const events = Array.isArray(state.currentPageBlockedItems) ? state.currentPageBlockedItems.map((event) => ({
+    ...event,
+    pageUrl: state.diagnosticContext?.page?.url || event.pageUrl
+  })) : [];
   const userIssues = Array.isArray(state.currentPageUserIssues) ? state.currentPageUserIssues : [];
   const bySurface = state.currentPageBlockedBySurface || {};
   elements2.currentPageBlocked.textContent = formatNumber2(state.currentPageBlocked);
@@ -654,6 +679,129 @@ function connectPopupPreferences({ elements: elements2, applyTheme: applyTheme2,
       save({ type: "reset-stats" });
     }
   });
+}
+
+// src/platform/chrome/mobileAccess.js
+var MOBILE_ACCESS = {
+  origins: [MOBILE_ORIGIN + "/*"],
+  permissions: ["scripting"]
+};
+
+// src/platform/chrome/siteAccess.js
+function requestedSite(tab) {
+  const page = parseYouTubePage(tab?.url);
+  if (!Number.isInteger(tab?.id) || page?.protocol !== "https:") return null;
+  if (page.origin === MOBILE_ORIGIN) return MOBILE_ACCESS;
+  return { origins: [page.origin + "/*"] };
+}
+async function checkSiteAccess(tab, mobileSetting = false) {
+  const site = mobileSetting ? MOBILE_ACCESS : requestedSite(tab);
+  if (!site || !chrome.permissions?.contains) return null;
+  try {
+    return await chrome.permissions.contains(site);
+  } catch {
+    return null;
+  }
+}
+async function pageSessionMatches(tab, sessionId) {
+  if (!requestedSite(tab) || !sessionId) return false;
+  try {
+    const reply = await chrome.tabs.sendMessage(
+      tab.id,
+      { type: "get-page-session" },
+      { frameId: 0 }
+    );
+    return reply?.sessionId === sessionId;
+  } catch {
+    return false;
+  }
+}
+function requestSiteAccess(tab, mobileSetting = false) {
+  const site = mobileSetting ? MOBILE_ACCESS : requestedSite(tab);
+  return site && chrome.permissions?.request ? chrome.permissions.request(site) : false;
+}
+async function readGrantedMobileTab(tab) {
+  const current = await chrome.tabs.get(tab.id);
+  return parseYouTubePage(current?.url)?.origin === MOBILE_ORIGIN ? current : null;
+}
+async function reloadYouTubeTab(tab) {
+  if (!requestedSite(tab)) return false;
+  const current = await chrome.tabs.get(tab.id);
+  if (!current || current.url !== tab.url || current.status === "loading") return false;
+  await chrome.tabs.reload(tab.id);
+  return true;
+}
+
+// src/app/popup/siteAction.js
+function connectSiteAction({ button, label, siteName, settings, getMessage: getMessage2, changed, close }) {
+  let tab = null;
+  let mobileSetting = false;
+  let access = null;
+  let action = "";
+  let probe = null;
+  function render2(sessionId) {
+    if (access === true && sessionId && probe?.id !== sessionId) {
+      const current = { id: sessionId, matches: null };
+      probe = current;
+      pageSessionMatches(tab, sessionId).then((matches) => {
+        if (probe !== current) return;
+        current.matches = matches;
+        changed();
+      });
+    } else if (!sessionId || access === false) {
+      probe = null;
+    }
+    const ready = Boolean(sessionId) && access !== false && (access === null || probe?.matches === true);
+    const checking = probe?.matches === null;
+    action = access === false ? "allow" : access && !ready && !checking && tab?.status === "complete" ? "reload" : "";
+    button.hidden = !action;
+    if (action) {
+      siteName.textContent = mobileSetting ? "m.youtube.com" : parseYouTubePage(tab.url).hostname;
+      label.textContent = getMessage2(action === "allow" ? "popupAllowSite" : "popupReloadTab");
+    }
+    return ready;
+  }
+  button.addEventListener("click", async () => {
+    if (button.disabled || !action) return;
+    button.disabled = true;
+    try {
+      if (action === "allow") {
+        if (await requestSiteAccess(tab, mobileSetting)) {
+          if (mobileSetting) {
+            tab = await readGrantedMobileTab(tab);
+            mobileSetting = false;
+          }
+          access = true;
+          changed();
+        }
+      } else {
+        await reloadYouTubeTab(tab);
+        close();
+      }
+    } catch {
+      access = await checkSiteAccess(tab, mobileSetting);
+      changed();
+    } finally {
+      button.disabled = false;
+    }
+  });
+  return {
+    // Permission can reveal the URL while this popup is still open. Keep the
+    // status and diagnostic actions on the same verified tab as the button.
+    get tab() {
+      return tab;
+    },
+    render: render2,
+    async initialize(activeTab) {
+      tab = activeTab;
+      mobileSetting = Boolean(settings && Number.isInteger(tab?.id) && !tab.url);
+      access = await checkSiteAccess(tab, mobileSetting);
+      if (mobileSetting) {
+        if (access === false) settings.prepend(button);
+        else access = null;
+      }
+    }
+  };
 }
 
 // src/app/popup/diagnosticActions.js
@@ -831,21 +979,30 @@ function renderPopupStatus(elements2, { active, pausedUntil: pausedUntil2, stats
 }
 
 // src/app/popup/index.js
+sizeTouchControls();
 var elements = getPopupElements();
-var activeTab = null;
 var activeTabId = null;
 var latestState = {};
 var pausedUntil = 0;
 var preset = "";
 var statsUnavailable = false;
+var siteAction = connectSiteAction({
+  button: document.getElementById("siteAction"),
+  label: document.getElementById("siteActionLabel"),
+  siteName: document.getElementById("siteName"),
+  settings: document.querySelector(".settings-drawer .settings"),
+  getMessage,
+  changed: renderStatus,
+  close: () => window.close()
+});
 function renderStatus() {
-  const active = isSupportedYouTubeTab(activeTab) && Boolean(latestState.diagnosticContext?.session?.id);
+  const active = siteAction.render(latestState.diagnosticContext?.session?.id) && isSupportedYouTubeTab(siteAction.tab);
+  elements.currentPagePanel.classList.toggle("hidden", !active);
   renderPopupStatus(elements, { active, pausedUntil, statsUnavailable, preset }, getMessage);
 }
 function render(state) {
   latestState = state || {};
   statsUnavailable = false;
-  elements.currentPagePanel.classList.toggle("hidden", !isSupportedYouTubeTab(activeTab));
   renderStatus();
   renderStatsPanel(latestState, elements, formatNumber, applyTheme);
   renderDiagnosticsPanel(latestState, elements, {
@@ -860,7 +1017,7 @@ function render(state) {
 var diagnosticActions = createDiagnosticActions({
   elements,
   getContext: () => ({
-    activeTab,
+    activeTab: siteAction.tab,
     activeTabId,
     latestState
   }),
@@ -871,8 +1028,9 @@ function showStatsUnavailable() {
   renderStatus();
 }
 async function refresh() {
-  activeTab = await getActiveTab();
-  activeTabId = activeTab?.id || null;
+  const activeTab = await getActiveTab();
+  activeTabId = activeTab?.id ?? null;
+  await siteAction.initialize(activeTab);
   connectLiveStats(activeTabId, render);
   const state = await sendPopupMessage({
     type: "get-stats",

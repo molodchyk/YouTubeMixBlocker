@@ -19,6 +19,14 @@
     "message": "നിശബ്ദമായി സജീവമായി",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "ആക്‌സസ് അനുവദിക്കുക",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ടാബ് വീണ്ടും ലോഡ് ചെയ്യുക",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "നിലവിലെ പേജ്",
     "description": "Current page section heading."

@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { createBuildId } from "./release/build-id.mjs";
+import { MOBILE_ACCESS } from "../src/platform/chrome/mobileAccess.js";
 
 const scriptPath = fileURLToPath(import.meta.url);
 const root = path.resolve(path.dirname(scriptPath), "..");
@@ -31,6 +32,8 @@ function createManifest(version, buildId, development, opera) {
     permissions,
     ...(!opera && { storage: { managed_schema: "managed-blocking-schema.json" } }),
     host_permissions: ["https://www.youtube.com/*"],
+    optional_permissions: MOBILE_ACCESS.permissions,
+    optional_host_permissions: MOBILE_ACCESS.origins,
     background: {
       service_worker: development ? "dev-background.js" : "background.js",
       type: "module"

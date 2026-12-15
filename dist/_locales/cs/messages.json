@@ -19,6 +19,14 @@
     "message": "Tiše aktivní",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Povolit přístup",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Znovu načíst panel",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Aktuální stránka",
     "description": "Current page section heading."

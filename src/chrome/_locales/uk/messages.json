@@ -19,6 +19,14 @@
     "message": "Тихо активний",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Надати доступ",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Оновити вкладку",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Поточна сторінка",
     "description": "Current page section heading."

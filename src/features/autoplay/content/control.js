@@ -3,17 +3,25 @@
 
 import { watchLocalPreference } from "../../../platform/chrome/localPreference.js";
 import { AUTOPLAY_OFF_KEY, isAutoplayOff } from "../preferences.js";
+import { MOBILE_ORIGIN } from "../../../shared/youtubeSites.js";
 
-const AUTOPLAY_BUTTON = "#movie_player button.ytp-autonav-toggle";
+const DESKTOP_SWITCH = "#movie_player button.ytp-autonav-toggle";
+const MOBILE_SWITCH =
+  "#player-container-id ytm-watch-player-controls player-autonav-toggle > button.ytwAutonavToggleButtonHost";
 
 function standaloneVideoId(url) {
   const { pathname, searchParams } = new URL(url);
-  return pathname === "/watch" && !searchParams.get("list")
+  return pathname === "/watch" && !searchParams.has("list")
     ? searchParams.get("v") || ""
     : "";
 }
 
 export function connectAutoplayControl() {
+  // Mobile YouTube puts its native toggle outside #movie_player. Check the
+  // actual pressed state, never the translated label or the icon.
+  const mobile = new URL(window.location.href).origin === MOBILE_ORIGIN;
+  const selector = mobile ? MOBILE_SWITCH : DESKTOP_SWITCH;
+  const stateAttribute = mobile ? "aria-pressed" : "aria-checked";
   let enabled = false;
   let lastUrl;
   let videoId = "";
@@ -25,7 +33,7 @@ export function connectAutoplayControl() {
   function watchButton(nextButton) {
     observer.disconnect();
     button = nextButton;
-    indicator = button?.matches("[aria-checked]") ? button
+    indicator = mobile || button?.matches("[aria-checked]") ? button
       : button?.querySelector(".ytp-autonav-toggle-button");
     attempted = false;
     if (!button) return;
@@ -34,7 +42,7 @@ export function connectAutoplayControl() {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["aria-checked", "aria-disabled", "aria-label", "disabled", "style"]
+      attributeFilter: [stateAttribute, "aria-disabled", "aria-label", "disabled", "style"]
     });
   }
 
@@ -51,13 +59,14 @@ export function connectAutoplayControl() {
     }
     if (!videoId) return;
 
-    if (!indicator?.isConnected) watchButton(document.querySelector(AUTOPLAY_BUTTON));
-    if (indicator?.getAttribute("aria-checked") !== "true") {
+    if (!indicator?.isConnected) watchButton(document.querySelector(selector));
+    if (indicator?.getAttribute(stateAttribute) !== "true") {
       attempted = false;
       return;
     }
     if (
       attempted ||
+      (mobile && !button.matches(MOBILE_SWITCH)) ||
       !button.hasAttribute("aria-label") ||
       button.matches(":disabled, [aria-disabled='true']") ||
       !button.getClientRects().length

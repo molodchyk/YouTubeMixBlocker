@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import { DESKTOP_ORIGIN, MOBILE_ORIGIN, isYouTubeLink, parseYouTubePage } from "../../../shared/youtubeSites.js";
+
 function boundedText(value, limit) {
   return String(value || "").slice(0, limit);
 }
@@ -111,14 +113,15 @@ export function getStandaloneVideoUrl(event) {
   ].filter(Boolean));
   const [id] = ids;
   if (ids.size !== 1 || typeof id !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(id)) return "";
-  const destination = `https://www.youtube.com/watch?v=${id}`;
   // Build a new destination. Only an unambiguous time on the same watch link is useful.
   const raw = event.url || event.triggerLink?.url || event.card?.primaryLink?.url;
+  const page = parseYouTubePage(event.pageUrl) || parseYouTubePage(raw);
+  const origin = page?.origin === MOBILE_ORIGIN ? MOBILE_ORIGIN : DESKTOP_ORIGIN;
+  const destination = `${origin}/watch?v=${id}`;
   if (!raw) return destination;
   try {
-    const url = new URL(raw, "https://www.youtube.com");
-    if (!["https:", "http:"].includes(url.protocol) || url.pathname !== "/watch" ||
-        !["youtube.com", "www.youtube.com"].includes(url.hostname)) return destination;
+    const url = new URL(raw, origin);
+    if (!isYouTubeLink(url) || url.pathname !== "/watch") return destination;
     const videos = url.searchParams.getAll("v");
     if (videos.some(value => value !== id)) return "";
     const times = url.searchParams.getAll("t");

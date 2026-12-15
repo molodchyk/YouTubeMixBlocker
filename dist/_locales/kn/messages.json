@@ -19,6 +19,14 @@
     "message": "ಸದ್ದಿಲ್ಲದೆ ಸಕ್ರಿಯ",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "ಪ್ರವೇಶಕ್ಕೆ ಅನುಮತಿಸಿ",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ಟ್ಯಾಬ್ ಮರುಲೋಡ್ ಮಾಡಿ",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "ಪ್ರಸ್ತುತ ಪುಟ",
     "description": "Current page section heading."

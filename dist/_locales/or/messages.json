@@ -19,6 +19,14 @@
     "message": "ସକ୍ରିୟ",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "ଆକ୍ସେସ୍ ଅନୁମତି ଦିଅନ୍ତୁ",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ଟ୍ୟାବ୍ ପୁଣି ଲୋଡ୍ କରନ୍ତୁ",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "ବର୍ତ୍ତମାନର ପୃଷ୍ଠା",
     "description": "Current page section heading."

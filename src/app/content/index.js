@@ -2,6 +2,7 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import { sendRuntimeMessage } from "../../platform/chrome/runtime.js";
+import { claimDocumentPart } from "../../platform/chrome/mobileAccess.js";
 import { connectAutoplayControl } from "../../features/autoplay/content/control.js";
 import {
   PAUSED_BLOCKING_RULES,
@@ -12,6 +13,7 @@ import {
 import { createPauseTimer, getActivePause } from "../../features/blocking-settings/core/pause.js";
 import { startDiagnosticPageSession } from "../../features/diagnostics/content/index.js";
 import {
+  findBlockedRoot,
   isRelevantMixScanRoot,
   normalizeMixScanRoot,
   resetBlockedMixKeys,
@@ -36,7 +38,7 @@ let appliedRules;
 let pausedUntil = 0;
 let rulesRequest = 0;
 const navigationScanGate = createNavigationScanGate();
-const syncAutoplay = connectAutoplayControl();
+let syncAutoplay;
 const getRules = () => (
   pausedUntil && getActivePause(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules
 );
@@ -98,6 +100,7 @@ function start() {
     scanForMixes(roots, health, getRules);
   }, {
     normalizeRoot: normalizeMixScanRoot,
+    removalRoot: findBlockedRoot,
     isRelevantRoot: isRelevantMixScanRoot
   });
   watchNavigation(onNavigation, (url, method) => (
@@ -134,10 +137,13 @@ async function refreshRules() {
   applyBlockingRules();
 }
 
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (blockingSettingsChanged(changes, area)) refreshRules();
-});
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && pausedUntil) applyBlockingRules();
-});
-refreshRules();
+if (claimDocumentPart("content")) {
+  syncAutoplay = connectAutoplayControl();
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (blockingSettingsChanged(changes, area)) refreshRules();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && pausedUntil) applyBlockingRules();
+  });
+  refreshRules();
+}

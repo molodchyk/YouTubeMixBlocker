@@ -2,12 +2,13 @@
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
 import { findRendererContainer } from "./targetResolver.js";
+import { MOBILE_RADIO_OVERLAY, RADIO_RENDERERS } from "./renderers.js";
 
 const POTENTIAL_MIX_SELECTOR = [
   "a[href]",
   "[data-mix-blocked=\"true\"]",
-  "ytd-radio-renderer",
-  "ytd-compact-radio-renderer",
+  RADIO_RENDERERS,
+  MOBILE_RADIO_OVERLAY,
   "[data-is-mix=\"true\"]",
   "[list-type=\"mix\" i]",
   "yt-collection-thumbnail-view-model",
@@ -20,8 +21,8 @@ const POTENTIAL_MIX_SELECTOR = [
 ].join(", ");
 
 const MIX_MARKER_SELECTOR = [
-  "ytd-radio-renderer",
-  "ytd-compact-radio-renderer",
+  RADIO_RENDERERS,
+  MOBILE_RADIO_OVERLAY,
   "[data-is-mix]",
   "[list-type]",
   "yt-collection-thumbnail-view-model",
@@ -30,9 +31,13 @@ const MIX_MARKER_SELECTOR = [
   "[class*=\"content-id-RD\"]"
 ].join(", ");
 
+export function findBlockedRoot(element) {
+  return element?.closest?.("[data-mix-blocked='true']") || null;
+}
+
 export function normalizeMixScanRoot(element) {
   if (!element || element === document) return element;
-  return element.closest?.("[data-mix-blocked='true']") ||
+  return findBlockedRoot(element) ||
     findRendererContainer(element) ||
     element;
 }

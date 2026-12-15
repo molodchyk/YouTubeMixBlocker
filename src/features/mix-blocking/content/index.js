@@ -7,6 +7,7 @@ export {
 } from "./blocking/blocker.js";
 export { captureManualMissedMix } from "./manual/capture.js";
 export {
+  findBlockedRoot,
   isRelevantMixScanRoot,
   normalizeMixScanRoot
 } from "./scanRoots.js";

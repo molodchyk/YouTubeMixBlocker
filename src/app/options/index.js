@@ -12,6 +12,7 @@ import {
 } from "../../features/blocking-settings/core/pause.js";
 import { getMessage, getUiLanguage } from "../../platform/chrome/popup.js";
 import { localizeDocument } from "../../platform/dom/localization.js";
+import { sizeTouchControls } from "../../platform/dom/touchControls.js";
 import { AUTOPLAY_OFF_KEY, isAutoplayOff } from "../../features/autoplay/preferences.js";
 import {
   BROWSING_IMAGES_KEY,
@@ -19,6 +20,7 @@ import {
 } from "../../features/browsing-images/preferences.js";
 import { connectPreferenceControl, downloadPolicy, watchTheme } from "./preferences.js";
 
+sizeTouchControls();
 const ruleFields = document.getElementById("blockingRules");
 const ruleInputs = ruleFields.querySelectorAll("[data-rule]");
 const presetButtons = ruleFields.querySelectorAll("[data-preset]");

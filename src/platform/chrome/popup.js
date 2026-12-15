@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2023-2026 Oleksandr Molodchyk
 
+import { parseYouTubePage } from "../../shared/youtubeSites.js";
+
 export async function getActiveTab() {
   const tabs = await chrome.tabs.query({
     active: true,
@@ -28,13 +30,7 @@ export function getUiLanguage() {
 }
 
 export function isSupportedYouTubeTab(tab) {
-  try {
-    const url = new URL(tab?.url || "");
-    return ["http:", "https:"].includes(url.protocol) &&
-      url.hostname === "www.youtube.com";
-  } catch (_error) {
-    return false;
-  }
+  return Boolean(parseYouTubePage(tab?.url));
 }
 
 export function connectLiveStats(tabId, onMessage) {

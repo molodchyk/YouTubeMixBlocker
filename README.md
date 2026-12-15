@@ -32,6 +32,22 @@
 
 </details>
 
+## Choose your browser
+
+Install the [Chrome Web Store edition](https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga) in Chrome. The same store also serves [Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/) and [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) on desktop. Firefox has its own [Mozilla Add-ons edition](https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/).
+
+### Mobile YouTube
+
+On **Vivaldi for Android**, use the same store listing so updates arrive through the store. [Vivaldi’s installation guide](https://help.vivaldi.com/android/android-tools/extensions-on-android/) explains how to turn on **Desktop site** for the store.
+
+1. Choose **Add to Vivaldi** on the store page and confirm the installation.
+2. Open [mobile YouTube](https://m.youtube.com/) in a browser tab. Open **Extensions** and select **YouTube Mix Blocker**.
+3. Tap **Allow access** beside **m.youtube.com** and confirm the browser prompt. If the browser hides the page address, look under **Settings** in the popup for the same button. If an older tab shows **Reload tab**, use it when you are ready to restart that page.
+
+On **Firefox for Android**, install the [Firefox edition](https://github.com/molodchyk/YouTubeMixBlockerFirefox#use-it-on-android). Both editions work in browser tabs. The native YouTube app runs separately.
+
+If you use only desktop YouTube, no mobile permission is needed.
+
 ## Find a missing song
 
 Open the toolbar popup on the search results page. If one hidden video can be identified, choose **Open video** beside its title. For several matches, expand **Hidden on this page** and pick the right one. A video opens in a new tab without starting the Mix. A recognized start time is preserved.

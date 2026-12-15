@@ -14,6 +14,28 @@
   overflow-wrap: anywhere;
 }
 
+#siteAction:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-block-size: 44px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  text-align: start;
+}
+
+#siteName {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+#siteActionLabel {
+  margin-inline-start: auto;
+}
+
 .blocking-settings-shortcut {
   display: flex;
   flex-wrap: wrap;
@@ -171,4 +193,14 @@
   }
   .brand-copy { flex-basis: 110px; }
   .popup-header h1 { font-size: 15px; }
+}
+
+/* Give the two halves of Pause independent touch targets. */
+:root[data-touch] .popup-content :is(button, .quick-video, .drawer-heading, .page-item-open),
+:root[data-touch] .pause-options summary {
+  min-block-size: 44px;
+}
+
+:root[data-touch] .pause-options summary {
+  inline-size: 44px;
 }

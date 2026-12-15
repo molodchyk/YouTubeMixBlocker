@@ -19,6 +19,14 @@
     "message": "ทำงานอย่างเงียบ ๆ",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "อนุญาตให้เข้าถึง",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "โหลดแท็บอีกครั้ง",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "หน้าปัจจุบัน",
     "description": "Current page section heading."

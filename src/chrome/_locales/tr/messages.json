@@ -19,6 +19,14 @@
     "message": "Sessizce aktif",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Erişime izin ver",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Sekmeyi yeniden yükle",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Geçerli sayfa",
     "description": "Current page section heading."

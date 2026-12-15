@@ -60,6 +60,11 @@ function createPauseTimer(onEnd) {
   };
 }
 
+// src/shared/youtubeSites.js
+var DESKTOP_ORIGIN = "https://www.youtube.com";
+var MOBILE_ORIGIN = "https://m.youtube.com";
+var YOUTUBE_HOSTS = [DESKTOP_ORIGIN + "/*", MOBILE_ORIGIN + "/*"];
+
 // src/platform/chrome/popup.js
 function getMessage(key, fallback = "", substitutions) {
   return chrome.i18n.getMessage(key, substitutions) || fallback || key;
@@ -83,6 +88,12 @@ function localizeDocument({ getMessage: getMessage2, uiLanguage }) {
     const message = getMessage2(element.dataset.i18nAriaLabel);
     if (message) element.setAttribute("aria-label", message);
   });
+}
+
+// src/platform/dom/touchControls.js
+function sizeTouchControls(view = window) {
+  const touch = view.navigator.maxTouchPoints > 0 || view.matchMedia("(pointer: coarse)").matches;
+  view.document.documentElement.toggleAttribute("data-touch", touch);
 }
 
 // src/features/autoplay/preferences.js
@@ -164,6 +175,7 @@ function connectPreferenceControl({ control, error: error2, key, normalize, prev
 }
 
 // src/app/options/index.js
+sizeTouchControls();
 var ruleFields = document.getElementById("blockingRules");
 var ruleInputs = ruleFields.querySelectorAll("[data-rule]");
 var presetButtons = ruleFields.querySelectorAll("[data-preset]");

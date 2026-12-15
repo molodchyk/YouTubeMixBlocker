@@ -19,6 +19,14 @@
     "message": "Tranquillement actif",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Autoriser l’accès",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Recharger l’onglet",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Page actuelle",
     "description": "Current page section heading."

@@ -17,7 +17,7 @@ import {
   handleMixLink,
   restoreRecycledBlockedRenderers
 } from "./blocking/blocker.js";
-import { getCurrentSurface, isInVideoPreview } from "./surface.js";
+import { getCurrentSurface, isInPlaybackQueue, isInVideoPreview } from "./surface.js";
 import { findPotentialCard } from "./targetResolver.js";
 
 function findPotentialUnblockedCandidates(roots, budget) {
@@ -33,7 +33,7 @@ function findPotentialUnblockedCandidates(roots, budget) {
   });
 
   elements.forEach(element => {
-    if (isInVideoPreview(element)) return;
+    if (isInVideoPreview(element) || isInPlaybackQueue(element)) return;
     const signals = collectExplicitMixSignals(element);
     if (signals.length === 0) return;
 
@@ -136,8 +136,11 @@ export function scanForMixes(
     recycledRenderersRestored
   };
 
+  // A new scan must see newly inserted markers, even on a reused card.
+  const standaloneVideos = new WeakSet();
   links.forEach(link => {
     const result = handleMixLink(link, {
+      standaloneVideos,
       captureCandidate: candidateBudget.hasCapacity(),
       rules
     });

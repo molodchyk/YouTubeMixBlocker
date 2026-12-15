@@ -525,3 +525,7 @@ label.options-row,
     padding-inline: 5px;
   }
 }
+:root[data-touch] .blocking-presets button,
+:root[data-touch] .policy-export button {
+  min-block-size: 44px;
+}

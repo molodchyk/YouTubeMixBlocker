@@ -19,6 +19,14 @@
     "message": "Leise aktiv",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Zugriff erlauben",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Tab neu laden",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Aktuelle Seite",
     "description": "Current page section heading."

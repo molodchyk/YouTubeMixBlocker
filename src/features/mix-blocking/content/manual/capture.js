@@ -19,6 +19,7 @@ import {
 import {
   findEndScreenSuggestion,
   getCurrentSurface,
+  isInPlaybackQueue,
   isInVideoPreview
 } from "../surface.js";
 import { findPotentialCard } from "../targetResolver.js";
@@ -60,7 +61,7 @@ function collectVisibleCards() {
   const records = [];
 
   sources.forEach(source => {
-    if (isInVideoPreview(source)) return;
+    if (isInVideoPreview(source) || isInPlaybackQueue(source)) return;
     const card = findPotentialCard(source) ||
       (source.matches?.(MANUAL_CARD_SELECTOR) ? source : null);
     if (

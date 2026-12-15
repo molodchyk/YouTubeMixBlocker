@@ -4,9 +4,8 @@
 import { findEndScreenSuggestion } from "./surface.js";
 import { getCardLinkKind, getPrimaryCardLink } from "./evidence.js";
 import { getMixUrlDetails, getWatchOrPlaylistLink } from "../core/mixUrl.js";
+import { CARD_RENDERERS } from "./renderers.js";
 
-export const PLAYLIST_RENDERER_SELECTOR =
-  "ytd-playlist-renderer, ytd-grid-playlist-renderer, ytd-compact-playlist-renderer";
 const SEMANTIC_CARD_SELECTOR = "article, [role='listitem']";
 
 function findSemanticMixCard(link) {
@@ -53,14 +52,7 @@ export function findRendererContainer(element) {
   const richGridItem = element.closest("ytd-rich-item-renderer");
   if (richGridItem && window.location.pathname !== "/watch") return richGridItem;
 
-  return element.closest(
-    "yt-lockup-view-model, " +
-    "ytd-radio-renderer, " +
-    "ytd-compact-radio-renderer, " +
-    "ytd-video-renderer, " +
-    "ytd-compact-video-renderer, " +
-    "ytd-grid-video-renderer, " + PLAYLIST_RENDERER_SELECTOR
-  );
+  return element.closest(CARD_RENDERERS);
 }
 
 function getResolution(element) {

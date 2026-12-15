@@ -19,6 +19,14 @@
     "message": "Activa en silenci",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Permet l’accés",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Torna a carregar la pestanya",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Pàgina actual",
     "description": "Current page section heading."

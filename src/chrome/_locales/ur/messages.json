@@ -19,6 +19,14 @@
     "message": "خاموشی سے فعال",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "رسائی کی اجازت دیں",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ٹیب دوبارہ لوڈ کریں",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "موجودہ صفحہ",
     "description": "Current page section heading."

@@ -13,6 +13,9 @@ This document records Chrome behavior that should stay stable across releases, e
 
 ## Supported Surfaces
 
+- Keep the required desktop matches unchanged. Request access to `https://m.youtube.com/*` and `scripting` together only when a user selects the named mobile grant. Show it directly on mobile YouTube or in popup Settings if the browser withholds the tab address.
+- After approval, register the packaged image scripts at document start and filtering at document idle. If the current document can be identified, apply both without reloading the player. Never start a second copy of either component in that document.
+
 - Search results pages: `/results`.
 - Home and recommendation surfaces.
 - Watch-page sidebar recommendations: `/watch`.
@@ -81,7 +84,7 @@ This document records Chrome behavior that should stay stable across releases, e
 - Diagnostics are stored only in per-tab `chrome.storage.session` records, capped by count and a 180,000-byte per-tab budget, replaced on YouTube navigation, and deleted when the tab closes or counters are reset.
 - Events and scan batches carry a page-session ID; the background rejects stale-page evidence and deduplicates bounded message retries.
 - Live state is sent only to a popup Port subscribed to the same tab.
-- The popup must show the current-page section only on `www.youtube.com`, including an explicit zero/empty state on YouTube.
+- The popup must show the current-page section only for a matching session on desktop or authorized mobile YouTube. Keep an explicit empty state when that page has no blocked cards. Hide stale page actions if the user revoked access.
 - A user can mark one exact blocked event as a possible false positive or request a fresh, bounded capture of visible cards for a missed Mix.
 - A missed-Mix capture must verify the page session before capture and persistence, use stable cross-capture fingerprints, retain only capture-local fingerprints, include shallow structure for retained generic visible-card context when known Mix signals are absent, and remain retryable after empty/unavailable results.
 - Mutation-driven scans must coalesce overlapping renderer roots, cancel pending roots at a page-session boundary, avoid duplicate same-URL full scans, and report batching/drop counters without delaying relevant `href` or Mix-marker changes.

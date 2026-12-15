@@ -19,6 +19,14 @@
     "message": "조용히 활성화됨",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "접근 허용",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "탭 새로 고침",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "현재 페이지",
     "description": "Current page section heading."

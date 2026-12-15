@@ -19,6 +19,14 @@
     "message": "Hiljaisesti aktiivinen",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Salli pääsy",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Lataa välilehti uudelleen",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Nykyinen sivu",
     "description": "Current page section heading."

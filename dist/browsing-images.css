@@ -18,6 +18,7 @@
 /* Preserve layout geometry and the interactive card above the artwork. */
 :root:not([data-ymb-browsing-images="normal"]) :is(
   :is(ytd-thumbnail, ytm-thumbnail, yt-thumbnail-view-model, yt-collection-thumbnail-view-model) img,
+  :is(ytm-media-item, ytm-compact-media-item) :is(ytm-thumbnail-cover img, img.video-thumbnail-img, .media-channel img),
   :is(.ytLockupViewModelContentImage, .yt-lockup-view-model__content-image) img,
   :is(ytd-expandable-metadata-renderer, ytd-macro-markers-list-item-renderer) #thumbnail img,
   :is(ytd-rich-grid-media, ytd-video-renderer, yt-lockup-view-model) :is(#avatar, #channel-thumbnail, yt-avatar-shape) img,
@@ -33,6 +34,7 @@
 
 :root:not([data-ymb-browsing-images="normal"]) :is(
   ytd-thumbnail #thumbnail,
+  :is(ytm-media-item, ytm-compact-media-item) :is(ytm-thumbnail-cover, .video-thumbnail-bg),
   yt-thumbnail-view-model,
   yt-collection-thumbnail-view-model,
   :is(ytd-thumbnail, ytm-thumbnail, yt-thumbnail-view-model, yt-collection-thumbnail-view-model) yt-image,

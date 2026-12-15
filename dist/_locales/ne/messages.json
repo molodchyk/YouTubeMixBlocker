@@ -19,6 +19,14 @@
     "message": "शान्त रूपमा सक्रिय",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "पहुँच दिनुहोस्",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ट्याब फेरि लोड गर्नुहोस्",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "हालको पृष्ठ",
     "description": "Current page section heading."

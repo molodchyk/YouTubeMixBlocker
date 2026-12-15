@@ -19,6 +19,14 @@
     "message": "Csendesen aktív",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Hozzáférés engedélyezése",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Lap újratöltése",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Jelenlegi oldal",
     "description": "Current page section heading."

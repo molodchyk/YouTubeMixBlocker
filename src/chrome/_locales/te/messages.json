@@ -19,6 +19,14 @@
     "message": "నిశ్శబ్దంగా చురుకుగా",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "యాక్సెస్‌ను అనుమతించండి",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ట్యాబ్‌ను మళ్లీ లోడ్ చేయండి",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "ప్రస్తుత పేజీ",
     "description": "Current page section heading."

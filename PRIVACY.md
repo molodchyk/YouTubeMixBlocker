@@ -10,6 +10,12 @@ The extension runs only on YouTube pages. It detects and removes YouTube Mix rec
 - `storage` - used to save local extension settings and counters and temporary per-tab diagnostic evidence.
 - `https://www.youtube.com/*` - used to recognize Mix recommendations and clean watch links on YouTube. When you change the badge setting, the extension updates its badge on open YouTube tabs.
 
+### Optional mobile site access
+
+Choosing **Allow access** beside `m.youtube.com` asks the browser for `https://m.youtube.com/*` and the `scripting` permission together. If the browser hides the current tab address, the same control appears in **Settings** in the popup. The extension uses these permissions to run the packaged scripts and thumbnail stylesheet on mobile YouTube, including the open page when possible. It registers those files locally for future visits. No code is downloaded from YouTube.
+
+The mobile site uses the same local settings, counters and diagnostic limits as desktop YouTube. You can decline the request or revoke mobile site access in your browser’s extension settings. Reload any existing mobile YouTube tabs after revoking access. Desktop blocking does not require either optional permission.
+
 ## Stored Data
 
 The extension remembers your most recent custom combination of blocking rules locally so that you can return to it after trying a preset. The image preview in settings is a built-in illustration.

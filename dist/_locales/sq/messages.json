@@ -19,6 +19,14 @@
     "message": "Aktiv në heshtje",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Lejo qasjen",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Ringarko skedën",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Faqja aktuale",
     "description": "Current page section heading."

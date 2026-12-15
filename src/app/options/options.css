@@ -234,3 +234,8 @@ label.options-row, .options-row label { cursor: pointer; }
   .options-header > div { min-inline-size: 0; overflow-wrap: anywhere; }
   .blocking-presets button { padding-inline: 5px; }
 }
+
+:root[data-touch] .blocking-presets button,
+:root[data-touch] .policy-export button {
+  min-block-size: 44px;
+}

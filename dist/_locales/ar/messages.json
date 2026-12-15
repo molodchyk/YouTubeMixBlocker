@@ -19,6 +19,14 @@
     "message": "نشط بهدوء",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "السماح بالوصول",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "إعادة تحميل علامة التبويب",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "الصفحة الحالية",
     "description": "Current page section heading."

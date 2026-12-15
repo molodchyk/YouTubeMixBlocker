@@ -14,9 +14,11 @@ import {
   restoreRecycledBlockedRenderers
 } from "./state.js";
 import {
+  collectExplicitMixSignals,
   getBlockEligibility,
   isPreviouslyHandledMix
 } from "./eligibility.js";
+import { MOBILE_VIDEO_RENDERERS } from "../renderers.js";
 import { isPlaylistCardAction } from "./playlist.js";
 import { resolveRemovalTarget } from "../targetResolver.js";
 import {
@@ -35,6 +37,7 @@ const noMatch = Object.freeze({
   unresolved: false,
   candidate: null
 });
+const standaloneVideo = Object.freeze({ ...noMatch, matched: true, standaloneRdLink: true });
 
 export function resetBlockedMixKeys() {
   blockedMixKeys.clear();
@@ -97,6 +100,7 @@ function applyBlock(target, surface, mixKey, triggerLink, eligibility, kind = "m
 
 export function handleMixLink(link, {
   captureCandidate = true,
+  standaloneVideos,
   rules = STRICT_BLOCKING_RULES
 } = {}) {
   const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), window.location.href);
@@ -105,7 +109,6 @@ export function handleMixLink(link, {
   if (!rules[surface] || isInVideoPreview(link) || isInPlaybackQueue(link)) return noMatch;
 
   const target = resolveRemovalTarget(link, surface);
-  const mixKey = getMixKey(link.href, window.location.href);
 
   if (!target) {
     if (!isMix) return noMatch;
@@ -121,6 +124,16 @@ export function handleMixLink(link, {
     };
   }
 
+  // Mobile search normally has three identical radio actions per song. Its
+  // renderer settles the decision without reading layout unless a marker wins.
+  if (isMix && standaloneVideos?.has(target.element)) return standaloneVideo;
+  if (isMix && target.element.matches?.(MOBILE_VIDEO_RENDERERS) &&
+      !collectExplicitMixSignals(target.element).length) {
+    standaloneVideos?.add(target.element);
+    return standaloneVideo;
+  }
+
+  const mixKey = getMixKey(link.href, window.location.href);
   const blockedMixKey = getBlockedRendererMixKey(target.element);
   const rendererMarked = target.element.hasAttribute("data-mix-blocked");
   const rendererReported = reportedPlacements.has(target.element);

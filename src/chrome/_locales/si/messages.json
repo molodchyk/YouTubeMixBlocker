@@ -19,6 +19,14 @@
     "message": "නිහඬව සක්‍රීයයි",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "ප්‍රවේශයට ඉඩ දෙන්න",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ටැබය නැවත පූරණය කරන්න",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "වත්මන් පිටුව",
     "description": "Current page section heading."

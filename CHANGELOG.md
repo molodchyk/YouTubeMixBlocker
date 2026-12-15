@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 1.8.0
+
+- Adds optional support for mobile YouTube. Open the extension on `m.youtube.com`, choose **Allow access** and confirm the browser prompt. The required desktop permissions stay the same.
+- Keeps the song visible when YouTube gives a song and its Mix identical links. When a reused card loses its last Mix marker, it can reappear without waiting for another result to load.
+- Preserves playback queues and video start times. **Open video** stays on the mobile site, and thumbnail controls leave the player alone.
+- Checks the current page before displaying its counters and offers a reload for tabs opened before the extension had access.
+
 ## Version 1.7.0
 
 - Keeps an ordinary song visible if its thumbnail or title link disappears briefly while the search result is loading. Numbered YouTube Music playlists keep their queue.

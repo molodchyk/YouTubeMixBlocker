@@ -19,6 +19,14 @@
     "message": "Jim faol",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Kirishga ruxsat berish",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Varaqni qayta yuklash",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Joriy sahifa",
     "description": "Current page section heading."

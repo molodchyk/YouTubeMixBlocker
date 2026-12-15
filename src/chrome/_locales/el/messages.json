@@ -19,6 +19,14 @@
     "message": "Ήσυχα ενεργός",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Να επιτρέπεται η πρόσβαση",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Επαναφόρτωση καρτέλας",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Τρέχουσα σελίδα",
     "description": "Current page section heading."

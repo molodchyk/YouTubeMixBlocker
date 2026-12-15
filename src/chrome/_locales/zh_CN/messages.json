@@ -19,6 +19,14 @@
     "message": "静默运行中",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "允许访问",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "重新加载标签页",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "当前页面",
     "description": "Current page section heading."

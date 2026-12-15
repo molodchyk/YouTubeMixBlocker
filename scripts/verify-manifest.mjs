@@ -39,6 +39,8 @@ const expectedManifestKeys = [
   "icons",
   "manifest_version",
   "name",
+  "optional_host_permissions",
+  "optional_permissions",
   "options_ui",
   "permissions",
   "storage",
@@ -196,6 +198,10 @@ function verifyManifest(manifest) {
   assertDeepEqual(manifest.description, "__MSG_appDescription__", "description");
   assertDeepEqual(manifest.default_locale, "en", "default_locale");
   assertDeepEqual(manifest.permissions, ["activeTab", "storage"], "permissions");
+  assertDeepEqual(manifest.optional_permissions, ["scripting"], "optional_permissions");
+  assertDeepEqual(
+    manifest.optional_host_permissions, ["https://m.youtube.com/*"], "optional_host_permissions"
+  );
   assertDeepEqual(manifest.storage, { managed_schema: "managed-blocking-schema.json" }, "storage");
   assertDeepEqual(manifest.options_ui, { page: "options/options.html", open_in_tab: true }, "options_ui");
   assertDeepEqual(

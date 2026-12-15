@@ -19,6 +19,14 @@
     "message": "ਚੁੱਪਚਾਪ ਸਰਗਰਮ",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "ਟੈਬ ਮੁੜ ਲੋਡ ਕਰੋ",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "ਮੌਜੂਦਾ ਸਫ਼ਾ",
     "description": "Current page section heading."

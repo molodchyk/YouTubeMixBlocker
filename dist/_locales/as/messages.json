@@ -19,6 +19,14 @@
     "message": "সক্ৰিয়",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "প্ৰৱেশৰ অনুমতি দিয়ক",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "টেবটো পুনৰ লোড কৰক",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "বৰ্তমানৰ পৃষ্ঠা",
     "description": "Current page section heading."

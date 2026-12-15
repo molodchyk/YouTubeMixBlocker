@@ -19,6 +19,14 @@
     "message": "Stille aktiv",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Tillad adgang",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Genindlæs faneblad",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Aktuel side",
     "description": "Current page section heading."

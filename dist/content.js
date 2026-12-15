@@ -65,6 +65,37 @@
     );
   }
 
+  // src/shared/youtubeSites.js
+  var DESKTOP_ORIGIN = "https://www.youtube.com";
+  var MOBILE_ORIGIN = "https://m.youtube.com";
+  var YOUTUBE_HOSTS = [DESKTOP_ORIGIN + "/*", MOBILE_ORIGIN + "/*"];
+  function isYouTubePage(url) {
+    return !url.username && !url.password && !url.port && (url.protocol === "https:" && (url.origin === DESKTOP_ORIGIN || url.origin === MOBILE_ORIGIN) || url.protocol === "http:" && url.hostname === "www.youtube.com");
+  }
+  function parseYouTubePage(value) {
+    try {
+      const url = new URL(value);
+      return isYouTubePage(url) ? url : null;
+    } catch {
+      return null;
+    }
+  }
+  function isYouTubeLink(url) {
+    return isYouTubePage(url) || !url.username && !url.password && !url.port && url.hostname === "youtube.com" && (url.protocol === "https:" || url.protocol === "http:");
+  }
+
+  // src/platform/chrome/mobileAccess.js
+  var MOBILE_ACCESS = {
+    origins: [MOBILE_ORIGIN + "/*"],
+    permissions: ["scripting"]
+  };
+  function claimDocumentPart(part, world = globalThis) {
+    const marker = /* @__PURE__ */ Symbol.for("ymb." + part);
+    if (!parseYouTubePage(world.location?.href) || world[marker]) return false;
+    world[marker] = true;
+    return true;
+  }
+
   // src/platform/chrome/localPreference.js
   function watchLocalPreference(key, onChange, onError) {
     let receivedChange = false;
@@ -85,12 +116,16 @@
   var isAutoplayOff = (value) => value === true;
 
   // src/features/autoplay/content/control.js
-  var AUTOPLAY_BUTTON = "#movie_player button.ytp-autonav-toggle";
+  var DESKTOP_SWITCH = "#movie_player button.ytp-autonav-toggle";
+  var MOBILE_SWITCH = "#player-container-id ytm-watch-player-controls player-autonav-toggle > button.ytwAutonavToggleButtonHost";
   function standaloneVideoId(url) {
     const { pathname, searchParams } = new URL(url);
-    return pathname === "/watch" && !searchParams.get("list") ? searchParams.get("v") || "" : "";
+    return pathname === "/watch" && !searchParams.has("list") ? searchParams.get("v") || "" : "";
   }
   function connectAutoplayControl() {
+    const mobile = new URL(window.location.href).origin === MOBILE_ORIGIN;
+    const selector = mobile ? MOBILE_SWITCH : DESKTOP_SWITCH;
+    const stateAttribute = mobile ? "aria-pressed" : "aria-checked";
     let enabled = false;
     let lastUrl;
     let videoId = "";
@@ -101,14 +136,14 @@
     function watchButton(nextButton) {
       observer.disconnect();
       button = nextButton;
-      indicator = button?.matches("[aria-checked]") ? button : button?.querySelector(".ytp-autonav-toggle-button");
+      indicator = mobile || button?.matches("[aria-checked]") ? button : button?.querySelector(".ytp-autonav-toggle-button");
       attempted = false;
       if (!button) return;
       observer.observe(button, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["aria-checked", "aria-disabled", "aria-label", "disabled", "style"]
+        attributeFilter: [stateAttribute, "aria-disabled", "aria-label", "disabled", "style"]
       });
     }
     function apply() {
@@ -123,12 +158,12 @@
         }
       }
       if (!videoId) return;
-      if (!indicator?.isConnected) watchButton(document.querySelector(AUTOPLAY_BUTTON));
-      if (indicator?.getAttribute("aria-checked") !== "true") {
+      if (!indicator?.isConnected) watchButton(document.querySelector(selector));
+      if (indicator?.getAttribute(stateAttribute) !== "true") {
         attempted = false;
         return;
       }
-      if (attempted || !button.hasAttribute("aria-label") || button.matches(":disabled, [aria-disabled='true']") || !button.getClientRects().length) return;
+      if (attempted || mobile && !button.matches(MOBILE_SWITCH) || !button.hasAttribute("aria-label") || button.matches(":disabled, [aria-disabled='true']") || !button.getClientRects().length) return;
       attempted = true;
       button.click();
     }
@@ -421,14 +456,11 @@
     const isMix = isMixListId(listId, url.searchParams.get("start_radio") === "1");
     return { listId, isMix };
   }
-  function isYouTubeWebUrl(url) {
-    return ["http:", "https:"].includes(url.protocol) && ["youtube.com", "www.youtube.com"].includes(url.hostname);
-  }
   function getWatchOrPlaylistLink(value, baseUrl) {
     if (typeof value !== "string" || !value.split("#", 1)[0].includes("?")) return NO_LIST;
     try {
       const url = new URL(value, baseUrl);
-      if (!isYouTubeWebUrl(url) || !["/watch", "/playlist"].includes(url.pathname)) return NO_LIST;
+      if (!isYouTubeLink(url) || !["/watch", "/playlist"].includes(url.pathname)) return NO_LIST;
       return classifyList(url);
     } catch (_error) {
       return NO_LIST;
@@ -436,7 +468,7 @@
   }
   function getMixListId(value, baseUrl) {
     try {
-      const { listId, isMix } = classifyList(new URL(value, baseUrl || "https://www.youtube.com/"));
+      const { listId, isMix } = getWatchOrPlaylistLink(value, baseUrl || DESKTOP_ORIGIN);
       return isMix ? listId : "";
     } catch (_error) {
       return "";
@@ -476,7 +508,7 @@
     try {
       const rawValue = String(value);
       const url = new URL(rawValue, baseUrl);
-      if (!isYouTubeWebUrl(url) || url.pathname !== "/watch" || !url.searchParams.get("v") || !classifyList(url).isMix) return value;
+      if (!isYouTubeLink(url) || url.pathname !== "/watch" || !url.searchParams.get("v") || !classifyList(url).isMix) return value;
       url.searchParams.delete("list");
       url.searchParams.delete("start_radio");
       url.searchParams.delete("index");
@@ -640,12 +672,16 @@
   var TITLE_CARD_LINK_SELECTOR = [
     "a#video-title-link[href]",
     "a#video-title[href]",
+    ".media-item-metadata > a[href]",
+    ".compact-media-item-metadata > a[href]",
     "h3 a[href]",
     "a.ytLockupMetadataViewModelTitle[href]",
     "a.yt-lockup-metadata-view-model__title[href]"
   ].join(", ");
   var THUMBNAIL_CARD_LINK_SELECTOR = [
     "a#thumbnail[href]",
+    "a.media-item-thumbnail-container[href]",
+    "a.compact-media-item-image[href]",
     "a.ytLockupViewModelContentImage[href]",
     "a.yt-lockup-view-model__content-image[href]"
   ].join(", ");
@@ -698,6 +734,7 @@
     const badges = [];
     const selector = [
       "ytd-badge-supported-renderer",
+      ".radioBottomOverlayText",
       ".badge-shape-wiz__text",
       ".ytBadgeShapeText",
       '[class*="BadgeShapeText"]',
@@ -734,12 +771,15 @@
       title: getFirstText(card, [
         "#video-title",
         "#video-title-link",
+        ".media-item-headline",
+        ".compact-media-item-headline",
         "h3",
         ".yt-lockup-metadata-view-model__title",
         '[class*="title"]'
       ]),
       channel: getFirstText(card, [
         "ytd-channel-name",
+        ".ytmBadgeAndBylineRendererItemByline",
         "#channel-name",
         ".ytd-channel-name",
         ".yt-content-metadata-view-model__metadata-row",
@@ -808,7 +848,9 @@
     return Boolean(element.closest("ytd-video-preview, ytd-video-preview-loader"));
   }
   function isInPlaybackQueue(element) {
-    return Boolean(element.closest("ytd-playlist-panel-renderer, .ytp-playlist-menu"));
+    return Boolean(element.closest?.(
+      "ytd-playlist-panel-renderer, .ytp-playlist-menu, ytm-playlist-panel-renderer, ytm-playlist-panel-video-renderer, ytm-playlist-video-renderer"
+    ));
   }
   function getLinkSurface(link) {
     return findEndScreenSuggestion(link) ? "endScreen" : getCurrentSurface();
@@ -873,7 +915,7 @@
   }
 
   // src/features/mix-blocking/content/decisionRecord.js
-  var BLOCK_RULE_VERSION = 7;
+  var BLOCK_RULE_VERSION = 8;
   function createBlockDecisionRecord(link, surface, target, eligibility = null) {
     const details = getMixUrlDetails(link.href, window.location.href);
     const label = getTextSummary(
@@ -982,6 +1024,37 @@
     };
   }
 
+  // src/features/mix-blocking/content/renderers.js
+  var RADIO_RENDERERS = [
+    "ytd-radio-renderer",
+    "ytd-compact-radio-renderer",
+    "ytm-radio-renderer",
+    "ytm-compact-radio-renderer"
+  ].join(", ");
+  var MOBILE_VIDEO_RENDERERS = [
+    "ytm-video-with-context-renderer",
+    "ytm-compact-video-renderer",
+    "ytm-video-renderer"
+  ].join(", ");
+  var PLAYLIST_RENDERER_SELECTOR = [
+    "ytd-playlist-renderer",
+    "ytd-grid-playlist-renderer",
+    "ytd-compact-playlist-renderer",
+    "ytm-playlist-renderer",
+    "ytm-compact-playlist-renderer"
+  ].join(", ");
+  var CARD_RENDERERS = [
+    "yt-lockup-view-model",
+    "ytm-lockup-view-model",
+    RADIO_RENDERERS,
+    MOBILE_VIDEO_RENDERERS,
+    PLAYLIST_RENDERER_SELECTOR,
+    "ytd-video-renderer",
+    "ytd-compact-video-renderer",
+    "ytd-grid-video-renderer"
+  ].join(", ");
+  var MOBILE_RADIO_OVERLAY = ".radioBottomOverlayHost";
+
   // src/features/mix-blocking/content/blocking/searchVideo.js
   var confirmed = /* @__PURE__ */ new WeakMap();
   function forgetSearchVideo(element) {
@@ -1020,7 +1093,8 @@
     ["attribute:list-type=mix", '[list-type="mix" i]'],
     ["dom:content-id-RD", RD_MARKER_SELECTOR],
     ["overlay:mix", '[class*="listlabel-mix"]'],
-    ["renderer:radio", "ytd-radio-renderer, ytd-compact-radio-renderer"]
+    ["renderer:radio", RADIO_RENDERERS],
+    ["overlay:mobile-radio", MOBILE_RADIO_OVERLAY]
   ];
   var SYSTEM_MIX_LABEL_SELECTOR = [
     "yt-collections-stack",
@@ -1074,6 +1148,7 @@
     return signals;
   }
   function collectStandaloneVideoSignals(element, radioLink, { remember = false } = {}) {
+    if (element?.matches?.(MOBILE_VIDEO_RENDERERS)) return ["renderer:mobile-video"];
     if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) {
       if (remember) forgetSearchVideo(element);
       return [];
@@ -1150,74 +1225,6 @@
       linkKind,
       triggerVisible
     });
-  }
-
-  // src/features/mix-blocking/content/targetResolver.js
-  var PLAYLIST_RENDERER_SELECTOR = "ytd-playlist-renderer, ytd-grid-playlist-renderer, ytd-compact-playlist-renderer";
-  var SEMANTIC_CARD_SELECTOR = "article, [role='listitem']";
-  function findSemanticMixCard(link) {
-    const card = link.closest(SEMANTIC_CARD_SELECTOR);
-    if (!card || card.querySelector(SEMANTIC_CARD_SELECTOR)) return null;
-    if (!card.matches("[data-is-mix='true'], [list-type='mix' i]")) return null;
-    if (getCardLinkKind(link, getPrimaryCardLink(card)) === "secondary") return null;
-    const url = window.location.href;
-    const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), url);
-    if (!isMix) return null;
-    const actions = card.querySelectorAll("a[href]");
-    if (actions.length > 12) return null;
-    const videoIds = /* @__PURE__ */ new Set();
-    for (const action of actions) {
-      const details = getMixUrlDetails(action.href, url);
-      if (!details.videoId && !details.listId) continue;
-      const target = getWatchOrPlaylistLink(action.getAttribute("href"), url);
-      if (!target.isMix || target.listId !== listId) return null;
-      if (details.videoId) videoIds.add(details.videoId);
-      if (videoIds.size > 1) return null;
-    }
-    return card;
-  }
-  function findHeuristicContainer(link) {
-    let element = link;
-    while (element && element !== document.body) {
-      const hasImage = element.querySelector?.("img");
-      const linkCount = element.querySelectorAll?.("a[href]").length || 0;
-      if (hasImage && linkCount > 1) return element;
-      element = element.parentElement;
-    }
-    return null;
-  }
-  function findRendererContainer(element) {
-    const endScreenSuggestion = findEndScreenSuggestion(element);
-    if (endScreenSuggestion) return endScreenSuggestion;
-    const richGridItem = element.closest("ytd-rich-item-renderer");
-    if (richGridItem && window.location.pathname !== "/watch") return richGridItem;
-    return element.closest(
-      "yt-lockup-view-model, ytd-radio-renderer, ytd-compact-radio-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, " + PLAYLIST_RENDERER_SELECTOR
-    );
-  }
-  function getResolution(element) {
-    if (findEndScreenSuggestion(element)) return "end-screen-suggestion";
-    if (element.tagName.toLowerCase() === "ytd-rich-item-renderer") {
-      return "home-rich-grid-renderer";
-    }
-    return "known-youtube-renderer";
-  }
-  function getAction(surface) {
-    if (surface === "endScreen") return "hide-end-screen-suggestion";
-    return "soft-collapse-renderer";
-  }
-  function resolveRemovalTarget(link, surface) {
-    const knownRenderer = findRendererContainer(link);
-    const renderer = knownRenderer || findSemanticMixCard(link);
-    if (!renderer) return null;
-    return {
-      element: renderer,
-      resolution: knownRenderer ? getResolution(renderer) : "semantic-mix-card",
-      action: getAction(surface)
-    };
-  }
-  function findPotentialCard(element) {
-    return findRendererContainer(element) || findHeuristicContainer(element);
   }
 
   // src/features/mix-blocking/content/blocking/playlist.js
@@ -1320,6 +1327,7 @@
     if (element.getAttribute("data-ymb-block-action") !== SOFT_COLLAPSE_ACTION) {
       return false;
     }
+    if (isInPlaybackQueue(element)) return true;
     const blockedMixKey = getBlockedRendererMixKey(element);
     const playlist = originalStates.get(element)?.kind === "playlist";
     const matchingLinks = getLinks(element).filter((link) => {
@@ -1428,6 +1436,71 @@
     return restored;
   }
 
+  // src/features/mix-blocking/content/targetResolver.js
+  var SEMANTIC_CARD_SELECTOR = "article, [role='listitem']";
+  function findSemanticMixCard(link) {
+    const card = link.closest(SEMANTIC_CARD_SELECTOR);
+    if (!card || card.querySelector(SEMANTIC_CARD_SELECTOR)) return null;
+    if (!card.matches("[data-is-mix='true'], [list-type='mix' i]")) return null;
+    if (getCardLinkKind(link, getPrimaryCardLink(card)) === "secondary") return null;
+    const url = window.location.href;
+    const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), url);
+    if (!isMix) return null;
+    const actions = card.querySelectorAll("a[href]");
+    if (actions.length > 12) return null;
+    const videoIds = /* @__PURE__ */ new Set();
+    for (const action of actions) {
+      const details = getMixUrlDetails(action.href, url);
+      if (!details.videoId && !details.listId) continue;
+      const target = getWatchOrPlaylistLink(action.getAttribute("href"), url);
+      if (!target.isMix || target.listId !== listId) return null;
+      if (details.videoId) videoIds.add(details.videoId);
+      if (videoIds.size > 1) return null;
+    }
+    return card;
+  }
+  function findHeuristicContainer(link) {
+    let element = link;
+    while (element && element !== document.body) {
+      const hasImage = element.querySelector?.("img");
+      const linkCount = element.querySelectorAll?.("a[href]").length || 0;
+      if (hasImage && linkCount > 1) return element;
+      element = element.parentElement;
+    }
+    return null;
+  }
+  function findRendererContainer(element) {
+    const endScreenSuggestion = findEndScreenSuggestion(element);
+    if (endScreenSuggestion) return endScreenSuggestion;
+    const richGridItem = element.closest("ytd-rich-item-renderer");
+    if (richGridItem && window.location.pathname !== "/watch") return richGridItem;
+    return element.closest(CARD_RENDERERS);
+  }
+  function getResolution(element) {
+    if (findEndScreenSuggestion(element)) return "end-screen-suggestion";
+    if (element.tagName.toLowerCase() === "ytd-rich-item-renderer") {
+      return "home-rich-grid-renderer";
+    }
+    return "known-youtube-renderer";
+  }
+  function getAction(surface) {
+    if (surface === "endScreen") return "hide-end-screen-suggestion";
+    return "soft-collapse-renderer";
+  }
+  function resolveRemovalTarget(link, surface) {
+    const knownRenderer = findRendererContainer(link);
+    const renderer = knownRenderer || findSemanticMixCard(link);
+    if (!renderer) return null;
+    return {
+      element: renderer,
+      resolution: knownRenderer ? getResolution(renderer) : "semantic-mix-card",
+      action: getAction(surface)
+    };
+  }
+  function findPotentialCard(element) {
+    return findRendererContainer(element) || findHeuristicContainer(element);
+  }
+
   // src/features/mix-blocking/content/blocking/blocker.js
   var blockedMixKeys = /* @__PURE__ */ new Set();
   var reportedPlacements = /* @__PURE__ */ new WeakMap();
@@ -1438,6 +1511,7 @@
     unresolved: false,
     candidate: null
   });
+  var standaloneVideo = Object.freeze({ ...noMatch, matched: true, standaloneRdLink: true });
   function resetBlockedMixKeys() {
     blockedMixKeys.clear();
     reportedPlacements = /* @__PURE__ */ new WeakMap();
@@ -1491,6 +1565,7 @@
   }
   function handleMixLink(link, {
     captureCandidate = true,
+    standaloneVideos,
     rules = STRICT_BLOCKING_RULES
   } = {}) {
     const { listId, isMix } = getWatchOrPlaylistLink(link.getAttribute("href"), window.location.href);
@@ -1498,7 +1573,6 @@
     const surface = getLinkSurface(link);
     if (!rules[surface] || isInVideoPreview(link) || isInPlaybackQueue(link)) return noMatch;
     const target = resolveRemovalTarget(link, surface);
-    const mixKey = getMixKey(link.href, window.location.href);
     if (!target) {
       if (!isMix) return noMatch;
       return {
@@ -1510,6 +1584,12 @@
         candidateDropped: !captureCandidate
       };
     }
+    if (isMix && standaloneVideos?.has(target.element)) return standaloneVideo;
+    if (isMix && target.element.matches?.(MOBILE_VIDEO_RENDERERS) && !collectExplicitMixSignals(target.element).length) {
+      standaloneVideos?.add(target.element);
+      return standaloneVideo;
+    }
+    const mixKey = getMixKey(link.href, window.location.href);
     const blockedMixKey = getBlockedRendererMixKey(target.element);
     const rendererMarked = target.element.hasAttribute("data-mix-blocked");
     const rendererReported = reportedPlacements.has(target.element);
@@ -1640,18 +1720,13 @@
   // src/features/mix-blocking/content/manual/analysis.js
   var MANUAL_CARD_SELECTOR = [
     "ytd-rich-item-renderer",
-    "yt-lockup-view-model",
-    "ytd-radio-renderer",
-    "ytd-compact-radio-renderer",
-    "ytd-video-renderer",
-    "ytd-compact-video-renderer",
-    "ytd-grid-video-renderer",
-    "ytd-playlist-renderer",
-    "ytd-compact-playlist-renderer",
+    CARD_RENDERERS,
     "a.ytp-modern-videowall-still",
     "a.ytp-videowall-still"
   ].join(", ");
   var MANUAL_SIGNAL_SELECTOR = [
+    RADIO_RENDERERS,
+    MOBILE_RADIO_OVERLAY,
     'a[href*="list=RD"]',
     '[data-is-mix="true"]',
     '[list-type="mix" i]',
@@ -1673,6 +1748,7 @@
     '[class*="CollectionStack"]'
   ].join(", ");
   var MIX_OVERLAY_SELECTOR = [
+    MOBILE_RADIO_OVERLAY,
     '[data-is-mix="true"]',
     '[list-type="mix" i]',
     '[class*="listlabel-mix"]',
@@ -1754,7 +1830,8 @@
       ["dom:content-id-RD", findMatch(card, RD_MARKER_SELECTOR)],
       ["attribute:data-is-mix", findMatch(card, '[data-is-mix="true"]')],
       ["attribute:list-type=mix", findMatch(card, '[list-type="mix" i]')],
-      ["renderer:radio", card.matches?.("ytd-radio-renderer, ytd-compact-radio-renderer") ? card : card.querySelector("ytd-radio-renderer, ytd-compact-radio-renderer")],
+      ["renderer:radio", findMatch(card, RADIO_RENDERERS)],
+      ["overlay:mobile-radio", findMatch(card, MOBILE_RADIO_OVERLAY)],
       ["label:system-mix", systemLabel],
       ["renderer:collection", findMatch(card, COLLECTION_SELECTOR)]
     ];
@@ -1775,7 +1852,7 @@
       hasRdMarker: matchesOrContains2(card, RD_MARKER_SELECTOR),
       hasDataMix: matchesOrContains2(card, '[data-is-mix="true"]'),
       hasMixListType: matchesOrContains2(card, '[list-type="mix" i]'),
-      hasRadioRenderer: /radio-renderer/i.test(identityText) || matchesOrContains2(card, "ytd-radio-renderer, ytd-compact-radio-renderer"),
+      hasRadioRenderer: /radio-renderer/i.test(identityText) || matchesOrContains2(card, RADIO_RENDERERS),
       hasMixOverlay: matchesOrContains2(card, MIX_OVERLAY_SELECTOR),
       hasExactSystemMixLabel: Boolean(systemMixLabel),
       hasMixText: /\bmix\b/i.test(`${cardText} ${accessibleText}`),
@@ -1816,7 +1893,7 @@
     const cards = /* @__PURE__ */ new Set();
     const records = [];
     sources.forEach((source) => {
-      if (isInVideoPreview(source)) return;
+      if (isInVideoPreview(source) || isInPlaybackQueue(source)) return;
       const card = findPotentialCard(source) || (source.matches?.(MANUAL_CARD_SELECTOR) ? source : null);
       if (!card || cards.has(card) || card.closest?.('[data-mix-blocked="true"]')) {
         return;
@@ -1977,8 +2054,8 @@
   var POTENTIAL_MIX_SELECTOR = [
     "a[href]",
     '[data-mix-blocked="true"]',
-    "ytd-radio-renderer",
-    "ytd-compact-radio-renderer",
+    RADIO_RENDERERS,
+    MOBILE_RADIO_OVERLAY,
     '[data-is-mix="true"]',
     '[list-type="mix" i]',
     "yt-collection-thumbnail-view-model",
@@ -1990,8 +2067,8 @@
     "ytd-thumbnail-overlay-side-panel-renderer"
   ].join(", ");
   var MIX_MARKER_SELECTOR = [
-    "ytd-radio-renderer",
-    "ytd-compact-radio-renderer",
+    RADIO_RENDERERS,
+    MOBILE_RADIO_OVERLAY,
     "[data-is-mix]",
     "[list-type]",
     "yt-collection-thumbnail-view-model",
@@ -1999,9 +2076,12 @@
     '[class*="listlabel-mix"]',
     '[class*="content-id-RD"]'
   ].join(", ");
+  function findBlockedRoot(element) {
+    return element?.closest?.("[data-mix-blocked='true']") || null;
+  }
   function normalizeMixScanRoot(element) {
     if (!element || element === document) return element;
-    return element.closest?.("[data-mix-blocked='true']") || findRendererContainer(element) || element;
+    return findBlockedRoot(element) || findRendererContainer(element) || element;
   }
   function isRelevantMixScanRoot(root, context = {}) {
     if (!root?.querySelectorAll) return false;
@@ -2064,7 +2144,7 @@
       root.querySelectorAll(EXPLICIT_MIX_SIGNAL_SELECTOR).forEach((element) => elements.add(element));
     });
     elements.forEach((element) => {
-      if (isInVideoPreview(element)) return;
+      if (isInVideoPreview(element) || isInPlaybackQueue(element)) return;
       const signals = collectExplicitMixSignals(element);
       if (signals.length === 0) return;
       const card = findPotentialCard(element);
@@ -2147,8 +2227,10 @@
       candidateRecordsDropped: 0,
       recycledRenderersRestored
     };
+    const standaloneVideos = /* @__PURE__ */ new WeakSet();
     links.forEach((link) => {
       const result = handleMixLink(link, {
+        standaloneVideos,
         captureCandidate: candidateBudget.hasCapacity(),
         rules
       });
@@ -2302,6 +2384,10 @@
     const observer = new MutationObserver((mutations) => {
       batchHealth.mutationsObserved += mutations.length;
       for (const mutation of mutations) {
+        if (mutation.removedNodes?.length && options.removalRoot) {
+          const root = options.removalRoot(mutation.target);
+          if (root) scheduleScan(root, { mutationType: mutation.type });
+        }
         if (mutation.type === "attributes" && mutation.target?.nodeType === Node.ELEMENT_NODE) {
           scheduleScan(mutation.target, {
             mutationType: mutation.type,
@@ -2435,17 +2521,8 @@
   }
 
   // src/features/diagnostics/core/pageIdentity.js
-  var YOUTUBE_HOSTNAME = "www.youtube.com";
   function canonicalizeDiagnosticPageUrl(value) {
-    try {
-      const url = new URL(value);
-      if (!["http:", "https:"].includes(url.protocol) || url.hostname !== YOUTUBE_HOSTNAME) {
-        return "";
-      }
-      return url.href;
-    } catch (_error) {
-      return "";
-    }
+    return parseYouTubePage(value)?.href || "";
   }
 
   // src/app/content/runtimeMessages.js
@@ -2466,6 +2543,10 @@
   function registerContentRuntimeMessages({ onReset }) {
     chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       if (sender.id !== chrome.runtime.id) return false;
+      if (message?.type === "get-page-session") {
+        sendResponse({ sessionId: getDiagnosticSessionId() });
+        return false;
+      }
       if (message?.type === "reset-page-diagnostics") {
         onReset();
         return false;
@@ -2501,7 +2582,7 @@
   var pausedUntil = 0;
   var rulesRequest = 0;
   var navigationScanGate = createNavigationScanGate();
-  var syncAutoplay = connectAutoplayControl();
+  var syncAutoplay;
   var getRules = () => pausedUntil && getActivePause(pausedUntil) ? PAUSED_BLOCKING_RULES : configuredRules;
   var schedulePauseEnd = createPauseTimer(applyBlockingRules);
   function reportPageChanged(reason, force = false) {
@@ -2551,6 +2632,7 @@
       scanForMixes(roots, health, getRules);
     }, {
       normalizeRoot: normalizeMixScanRoot,
+      removalRoot: findBlockedRoot,
       isRelevantRoot: isRelevantMixScanRoot
     });
     watchNavigation(onNavigation, (url, method) => getRules().cleanMixLinks ? cleanHistoryUrl(url, method) : url);
@@ -2578,11 +2660,14 @@
     pausedUntil = response?.pausedUntil;
     applyBlockingRules();
   }
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (blockingSettingsChanged(changes, area)) refreshRules();
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && pausedUntil) applyBlockingRules();
-  });
-  refreshRules();
+  if (claimDocumentPart("content")) {
+    syncAutoplay = connectAutoplayControl();
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (blockingSettingsChanged(changes, area)) refreshRules();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && pausedUntil) applyBlockingRules();
+    });
+    refreshRules();
+  }
 })();

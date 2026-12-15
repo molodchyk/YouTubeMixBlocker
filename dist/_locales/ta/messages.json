@@ -19,6 +19,14 @@
     "message": "அமைதியாக சுறுசுறுப்பாக இருக்கும்",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "அணுகலை அனுமதி",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "தாவலை மீண்டும் ஏற்று",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "தற்போதைய பக்கம்",
     "description": "Current page section heading."

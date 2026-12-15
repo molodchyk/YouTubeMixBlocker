@@ -32,6 +32,27 @@ test("separates YouTube content senders from extension-page senders", () => {
   assert.equal(isAllowedExtensionPageSender(popupSender), true);
 });
 
+test("Vivaldi Android opens our top-level action with a tab, desktop Chrome without one", () => {
+  const popup = {
+    id: "extension-id",
+    url: "chrome-extension://extension-id/popup/popup.html",
+    frameId: 0,
+    tab: { id: 8 }
+  };
+  assert.equal(isAllowedExtensionPageSender(popup), true);
+  assert.equal(isAllowedExtensionPageSender({ ...popup, tab: undefined }), true);
+  for (const change of [
+    { frameId: 1 }, { id: "other-extension" },
+    { url: "chrome-extension://other-extension/popup/popup.html" },
+    { url: "https://m.youtube.com/popup/popup.html" },
+    { url: "chrome-extension://extension-id/options/options.html", tab: undefined },
+    { url: popup.url + ".extra" }, { url: popup.url + "?other" },
+    { url: "chrome-extension://name@extension-id/popup/popup.html" }
+  ]) {
+    assert.equal(isAllowedExtensionPageSender({ ...popup, ...change }), false);
+  }
+});
+
 test("allows a top-level options tab to edit blocking settings", () => {
   const options = {
     id: "extension-id",

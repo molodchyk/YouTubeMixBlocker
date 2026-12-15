@@ -2,7 +2,7 @@
 
 ## Automated Checks
 
-Run these commands before preparing a Chrome Web Store package:
+Run these commands with Node.js and PowerShell 7 (`pwsh`) available on the command line.
 
 ```powershell
 npm run sync:chrome-locales
@@ -23,10 +23,14 @@ npm run verify:store-screenshot-layout
 - Confirm the Chrome Web Store detailed-description files live under `store-listing/chrome-web-store/listing/` and include the GPL-3.0 source footer.
 - Confirm the optional uninstall feedback page at `https://molodchyk.com/youtube-mix-blocker/uninstall/` is deployed and posts to the intended Formspree endpoint before publishing a build that opens it.
 - Upload `release/youtube-mix-blocker-chrome-<version>.zip` after rebuilding it with `npm run package`. Confirm that the manifest version is higher than the last published version.
-- `npm run package` removes older `release/youtube-mix-blocker-chrome-*.zip` files before writing the latest CWS upload zip.
+- `npm run package` checks the manifest, verifies the archive against the build, then moves prior Chrome packages to `release/archive/`. The previous bytes remain available. Unrelated ZIP files stay where they are.
 - `npm run verify:release` permits no release zip, but when the current-version zip exists it requires its paths and every file byte to match `dist/`. Run `npm run package` again after the final source/build change, then rerun the verifier.
 
 ## Manual Chrome Checks
+
+- Compare the previous and candidate required permissions and static content matches. Verify the same extension ID stays enabled after updating and that saved settings and counters remain.
+- In a mobile-capable browser, check the page without a grant, the user-initiated prompt, cancellation, approval, a second visit and removal of access. The only optional permissions are `scripting` and `https://m.youtube.com/*`.
+- Use a mobile song and Mix with equal watch URLs. Verify that only the Mix is hidden, the song opens without the Mix queue, an editorial playlist keeps its queue and thumbnail choices leave the player alone.
 
 - Load `dist/` unpacked in Chrome and confirm the popup opens, counters render, and Mix blocking still runs on YouTube.
 - On YouTube with zero handled cards, confirm the current-page empty state and diagnostic controls remain visible.

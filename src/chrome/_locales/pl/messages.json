@@ -19,6 +19,14 @@
     "message": "Cicho aktywne",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Zezwól na dostęp",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Odśwież kartę",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Bieżąca strona",
     "description": "Current page section heading."

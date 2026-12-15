@@ -36,13 +36,7 @@ export function isAllowedContentSender(sender) {
     return false;
   }
 
-  try {
-    const url = new URL(sender.url);
-    return ["http:", "https:"].includes(url.protocol) &&
-      url.hostname === "www.youtube.com";
-  } catch (_error) {
-    return false;
-  }
+  return Boolean(canonicalizeDiagnosticPageUrl(sender.url));
 }
 
 function getOwnExtensionDocument(sender) {
@@ -58,7 +52,10 @@ function getOwnExtensionDocument(sender) {
 }
 
 export function isAllowedExtensionPageSender(sender) {
-  return !sender.tab && Boolean(getOwnExtensionDocument(sender));
+  // Vivaldi for Android gives the toolbar popup its own tab. Identify the
+  // extension's top-level action document directly on both platforms.
+  return (sender.frameId ?? 0) === 0 &&
+    getOwnExtensionDocument(sender)?.href === `chrome-extension://${chrome.runtime.id}/popup/popup.html`;
 }
 
 export function isAllowedBlockingOptionsSender(sender) {

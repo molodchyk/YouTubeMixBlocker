@@ -2,6 +2,12 @@
 
 This file records observed YouTube DOM shapes that matter for Mix blocking. YouTube changes markup often, so selectors should stay as narrow and behavior-based as possible.
 
+## Mobile search
+
+On 15 December 2026 a signed-out search showed a song in `ytm-video-with-context-renderer` and a Mix in `ytm-compact-radio-renderer`. Both used the same radio URL for the thumbnail, title and additional tap target. Keep the song visible even before the duration appears. An explicit radio renderer or `.radioBottomOverlayHost` on a card takes precedence. Recheck a hidden card when the last marker is removed.
+
+Target only the individual card. Leave surrounding shelves, the player and items in the playback queue available. A playlist with an `RDCLAK5uy_` identifier and no explicit radio request keeps its queue.
+
 ## Mix URL Signal
 
 Mix card links carry their own `list=RD...` parameters on YouTube watch or playlist destinations. The raw anchor must identify the list so a fragment link cannot inherit the surrounding page’s Mix.

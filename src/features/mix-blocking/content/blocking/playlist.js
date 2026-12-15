@@ -3,7 +3,7 @@
 
 import { isVisibleBox } from "../../../../platform/dom/elementState.js";
 import { getCardLinkKind, getPrimaryCardLink } from "../evidence.js";
-import { PLAYLIST_RENDERER_SELECTOR } from "../targetResolver.js";
+import { PLAYLIST_RENDERER_SELECTOR } from "../renderers.js";
 
 const COLLECTION_CARD_SELECTOR = PLAYLIST_RENDERER_SELECTOR + ", yt-collection-thumbnail-view-model";
 

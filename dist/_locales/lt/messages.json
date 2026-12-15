@@ -19,6 +19,14 @@
     "message": "Tyliai aktyvus",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Leisti prieigą",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Įkelti kortelę iš naujo",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Dabartinis puslapis",
     "description": "Current page section heading."

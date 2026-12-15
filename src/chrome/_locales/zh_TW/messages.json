@@ -19,6 +19,14 @@
     "message": "安靜運作中",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "允許存取",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "重新載入分頁",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "目前頁面",
     "description": "Current page section heading."

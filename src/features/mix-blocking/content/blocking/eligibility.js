@@ -13,6 +13,7 @@ import {
   TITLE_CARD_LINK_SELECTOR
 } from "../evidence.js";
 import { findEndScreenSuggestion } from "../surface.js";
+import { MOBILE_RADIO_OVERLAY, MOBILE_VIDEO_RENDERERS, RADIO_RENDERERS } from "../renderers.js";
 import { forgetSearchVideo, isRadioLinkedSearchVideo } from "./searchVideo.js";
 
 export const RD_MARKER_SELECTOR =
@@ -23,7 +24,8 @@ const EXPLICIT_ATTRIBUTE_SELECTORS = [
   ["attribute:list-type=mix", "[list-type=\"mix\" i]"],
   ["dom:content-id-RD", RD_MARKER_SELECTOR],
   ["overlay:mix", "[class*=\"listlabel-mix\"]"],
-  ["renderer:radio", "ytd-radio-renderer, ytd-compact-radio-renderer"]
+  ["renderer:radio", RADIO_RENDERERS],
+  ["overlay:mobile-radio", MOBILE_RADIO_OVERLAY]
 ];
 
 const SYSTEM_MIX_LABEL_SELECTOR = [
@@ -99,6 +101,9 @@ export function collectStandaloneVideoSignals(
   radioLink,
   { remember = false } = {}
 ) {
+  // On mobile even the title, thumbnail and extra tap target of an ordinary
+  // song can all start the same RD queue. An explicit radio marker wins above.
+  if (element?.matches?.(MOBILE_VIDEO_RENDERERS)) return ["renderer:mobile-video"];
   if (matchesOrContains(element, COLLECTION_THUMBNAIL_SELECTOR)) {
     if (remember) forgetSearchVideo(element);
     return [];

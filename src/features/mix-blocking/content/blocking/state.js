@@ -8,6 +8,7 @@ import {
 } from "../../core/mixUrl.js";
 import { getBlockEligibility } from "./eligibility.js";
 import { isPlaylistCardAction } from "./playlist.js";
+import { isInPlaybackQueue } from "../surface.js";
 
 const BLOCKED_SELECTOR = "[data-mix-blocked=\"true\"]";
 const originalStates = new WeakMap();
@@ -113,6 +114,7 @@ function shouldRestoreSoftRenderer(element, baseUrl) {
     return false;
   }
 
+  if (isInPlaybackQueue(element)) return true;
   const blockedMixKey = getBlockedRendererMixKey(element);
   const playlist = originalStates.get(element)?.kind === "playlist";
   const matchingLinks = getLinks(element).filter(link => {

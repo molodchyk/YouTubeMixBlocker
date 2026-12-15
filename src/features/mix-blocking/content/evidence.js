@@ -16,6 +16,8 @@ import { getMixUrlDetails } from "../core/mixUrl.js";
 export const TITLE_CARD_LINK_SELECTOR = [
   "a#video-title-link[href]",
   "a#video-title[href]",
+  ".media-item-metadata > a[href]",
+  ".compact-media-item-metadata > a[href]",
   "h3 a[href]",
   "a.ytLockupMetadataViewModelTitle[href]",
   "a.yt-lockup-metadata-view-model__title[href]"
@@ -23,6 +25,8 @@ export const TITLE_CARD_LINK_SELECTOR = [
 
 export const THUMBNAIL_CARD_LINK_SELECTOR = [
   "a#thumbnail[href]",
+  "a.media-item-thumbnail-container[href]",
+  "a.compact-media-item-image[href]",
   "a.ytLockupViewModelContentImage[href]",
   "a.yt-lockup-view-model__content-image[href]"
 ].join(", ");
@@ -86,6 +90,7 @@ function getCardBadges(card) {
   const badges = [];
   const selector = [
     "ytd-badge-supported-renderer",
+    ".radioBottomOverlayText",
     ".badge-shape-wiz__text",
     ".ytBadgeShapeText",
     "[class*=\"BadgeShapeText\"]",
@@ -132,12 +137,15 @@ export function createCardSnapshot(card, triggerLink, options = {}) {
     title: getFirstText(card, [
       "#video-title",
       "#video-title-link",
+      ".media-item-headline",
+      ".compact-media-item-headline",
       "h3",
       ".yt-lockup-metadata-view-model__title",
       "[class*=\"title\"]"
     ]),
     channel: getFirstText(card, [
       "ytd-channel-name",
+      ".ytmBadgeAndBylineRendererItemByline",
       "#channel-name",
       ".ytd-channel-name",
       ".yt-content-metadata-view-model__metadata-row",

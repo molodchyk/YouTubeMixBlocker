@@ -19,6 +19,14 @@
     "message": "Inatumika kimya kimya",
     "description": "Popup status text."
   },
+  "popupAllowSite": {
+    "message": "Ruhusu ufikiaji",
+    "description": "Button beside the current YouTube host when site access is missing."
+  },
+  "popupReloadTab": {
+    "message": "Pakia kichupo upya",
+    "description": "Button to reload a YouTube tab opened before the extension had access."
+  },
   "popupCurrentPage": {
     "message": "Ukurasa wa sasa",
     "description": "Current page section heading."

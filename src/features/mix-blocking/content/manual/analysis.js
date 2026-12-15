@@ -10,22 +10,18 @@ import { analyzeManualCandidate } from "../../core/manualCandidate.js";
 import { isMixUrl } from "../../core/mixUrl.js";
 import { collectStandaloneVideoSignals, RD_MARKER_SELECTOR } from "../blocking/eligibility.js";
 import { findEndScreenSuggestion } from "../surface.js";
+import { CARD_RENDERERS, MOBILE_RADIO_OVERLAY, RADIO_RENDERERS } from "../renderers.js";
 
 export const MANUAL_CARD_SELECTOR = [
   "ytd-rich-item-renderer",
-  "yt-lockup-view-model",
-  "ytd-radio-renderer",
-  "ytd-compact-radio-renderer",
-  "ytd-video-renderer",
-  "ytd-compact-video-renderer",
-  "ytd-grid-video-renderer",
-  "ytd-playlist-renderer",
-  "ytd-compact-playlist-renderer",
+  CARD_RENDERERS,
   "a.ytp-modern-videowall-still",
   "a.ytp-videowall-still"
 ].join(", ");
 
 export const MANUAL_SIGNAL_SELECTOR = [
+  RADIO_RENDERERS,
+  MOBILE_RADIO_OVERLAY,
   "a[href*=\"list=RD\"]",
   "[data-is-mix=\"true\"]",
   "[list-type=\"mix\" i]",
@@ -49,6 +45,7 @@ const COLLECTION_SELECTOR = [
 ].join(", ");
 
 const MIX_OVERLAY_SELECTOR = [
+  MOBILE_RADIO_OVERLAY,
   "[data-is-mix=\"true\"]",
   "[list-type=\"mix\" i]",
   "[class*=\"listlabel-mix\"]",
@@ -146,9 +143,8 @@ function collectMatchedSignals(card, radioLink, systemLabel) {
     ["dom:content-id-RD", findMatch(card, RD_MARKER_SELECTOR)],
     ["attribute:data-is-mix", findMatch(card, "[data-is-mix=\"true\"]")],
     ["attribute:list-type=mix", findMatch(card, "[list-type=\"mix\" i]")],
-    ["renderer:radio", card.matches?.("ytd-radio-renderer, ytd-compact-radio-renderer")
-      ? card
-      : card.querySelector("ytd-radio-renderer, ytd-compact-radio-renderer")],
+    ["renderer:radio", findMatch(card, RADIO_RENDERERS)],
+    ["overlay:mobile-radio", findMatch(card, MOBILE_RADIO_OVERLAY)],
     ["label:system-mix", systemLabel],
     ["renderer:collection", findMatch(card, COLLECTION_SELECTOR)]
   ];
@@ -177,7 +173,7 @@ export function analyzeManualCard(card) {
     hasDataMix: matchesOrContains(card, "[data-is-mix=\"true\"]"),
     hasMixListType: matchesOrContains(card, "[list-type=\"mix\" i]"),
     hasRadioRenderer: /radio-renderer/i.test(identityText) ||
-      matchesOrContains(card, "ytd-radio-renderer, ytd-compact-radio-renderer"),
+      matchesOrContains(card, RADIO_RENDERERS),
     hasMixOverlay: matchesOrContains(card, MIX_OVERLAY_SELECTOR),
     hasExactSystemMixLabel: Boolean(systemMixLabel),
     hasMixText: /\bmix\b/i.test(`${cardText} ${accessibleText}`),
