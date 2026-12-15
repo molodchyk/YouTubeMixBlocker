@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "__MSG_appName__",
-  "version": "1.8.0",
-  "version_name": "1.8.0+9ec89bd2c097",
+  "version": "1.8.1",
+  "version_name": "1.8.1+b3d9ea8cefd0",
   "default_locale": "en",
   "permissions": [
     "activeTab",

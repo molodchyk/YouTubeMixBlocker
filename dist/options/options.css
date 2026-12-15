@@ -204,6 +204,7 @@ details[open] > .drawer-heading::after {
 }
 .preset-switch {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 3px;
   padding: 3px;
@@ -212,16 +213,23 @@ details[open] > .drawer-heading::after {
   background: var(--panel-strong);
 }
 .preset-switch button {
-  flex: 1 1 auto;
+  flex: 1 1 min-content;
   inline-size: auto;
-  min-inline-size: 0;
+  min-inline-size: min(44px, 100%);
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  font-weight: 650;
   margin: 0;
   padding: 6px 9px;
   min-block-size: 34px;
   border-color: transparent;
   color: var(--text-secondary);
   background: transparent;
-  line-height: 1.28;
+  line-height: normal;
+}
+.preset-switch button[data-preset=links] {
+  flex-grow: 4;
 }
 .preset-switch button:hover:not(:disabled) {
   background: var(--panel);
@@ -230,7 +238,6 @@ details[open] > .drawer-heading::after {
 .preset-switch button[aria-pressed=true]:hover {
   color: var(--on-accent);
   background: var(--accent);
-  font-weight: 680;
 }
 .preset-switch button[aria-disabled=true] {
   cursor: default;

@@ -37,6 +37,7 @@
 }
 
 .blocking-settings-shortcut {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -44,6 +45,7 @@
   min-inline-size: 0;
   gap: 4px 9px;
   padding: 10px 13px;
+  padding-inline-end: 32px;
   border-color: var(--border);
   border-radius: 12px;
   text-align: start;
@@ -56,13 +58,16 @@
 .blocking-settings-shortcut > span:first-of-type {
   flex: 1 1 auto;
   min-inline-size: 0;
+  overflow-wrap: break-word;
 }
 
 .blocking-settings-shortcut::after {
   content: "";
+  position: absolute;
+  inset-inline-end: 14px;
+  inset-block-start: calc(50% - 4px);
   inline-size: 7px;
   block-size: 7px;
-  margin-inline-end: 2px;
   border-inline-end: 1.5px solid var(--text-muted);
   border-block-start: 1.5px solid var(--text-muted);
   transform: rotate(45deg);

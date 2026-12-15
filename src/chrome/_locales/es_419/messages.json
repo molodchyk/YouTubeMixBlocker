@@ -16,7 +16,7 @@
     "description": "Popup heading."
   },
   "popupStatus": {
-    "message": "silenciosamente activo",
+    "message": "Bloqueo activo",
     "description": "Popup status text."
   },
   "popupAllowSite": {
@@ -32,39 +32,39 @@
     "description": "Current page section heading."
   },
   "popupAllTime": {
-    "message": "Todo el tiempo",
+    "message": "Totales",
     "description": "All-time counter section heading."
   },
   "popupAllTimeByArea": {
-    "message": "Todo el tiempo por zona",
+    "message": "Tarjetas ocultas por sección",
     "description": "All-time surface breakdown section heading."
   },
   "popupMixCardsBlocked": {
-    "message": "Tarjetas Mix ocultas",
+    "message": "Tarjetas de Mix ocultas",
     "description": "Total blocked Mix card counter label."
   },
   "popupMixUrlsCleaned": {
-    "message": "Mezclar URL limpiadas",
+    "message": "Enlaces limpiados",
     "description": "Cleaned Mix URL counter label."
   },
   "popupCleanedWatchLink": {
-    "message": "Se quitó la mezcla del enlace del video",
+    "message": "Se quitó el Mix del enlace del video",
     "description": "Status for a video link whose Mix playlist was removed on the current page."
   },
   "popupThisPage": {
-    "message": "Listas Mix ocultas",
+    "message": "Listas de Mix distintas",
     "description": "Counts distinct Mix playlist IDs hidden on the current page."
   },
   "popupBlockedPlacements": {
-    "message": "Tarjetas Mix ocultas",
+    "message": "Tarjetas de Mix ocultas",
     "description": "Counts every Mix card hidden on the current page, including repeat appearances of the same Mix list."
   },
   "popupPageEvidence": {
-    "message": "Oculto en esta página",
+    "message": "Tarjetas ocultas en esta página",
     "description": "Expandable current page evidence section label."
   },
   "popupUniqueMixLists": {
-    "message": "Listas Mix ocultas",
+    "message": "Listas de Mix distintas",
     "description": "Short label for distinct Mix playlist IDs hidden on the current page."
   },
   "popupRecommendations": {
@@ -72,11 +72,11 @@
     "description": "Recommendations counter label."
   },
   "popupSearchResults": {
-    "message": "Resultados de la búsqueda",
+    "message": "Resultados de búsqueda",
     "description": "Search results counter label."
   },
   "popupWatchSidebar": {
-    "message": "Ver barra lateral",
+    "message": "Barra lateral del video",
     "description": "Watch page sidebar counter label."
   },
   "popupEndScreen": {
@@ -84,7 +84,7 @@
     "description": "End-of-video player suggestions counter label."
   },
   "popupShowBadge": {
-    "message": "Mostrar recuento de insignias para esta página",
+    "message": "Mostrar el recuento de esta página en el icono",
     "description": "Setting label for optional badge counter."
   },
   "popupTheme": {
@@ -96,7 +96,7 @@
     "description": "Use the system theme."
   },
   "popupThemeLight": {
-    "message": "Luz",
+    "message": "Claro",
     "description": "Use light theme."
   },
   "popupThemeDark": {
@@ -104,7 +104,7 @@
     "description": "Use dark theme."
   },
   "popupShowDetails": {
-    "message": "Mostrar desglose por zona",
+    "message": "Mostrar el desglose por sección",
     "description": "Setting label for the optional all-time area breakdown."
   },
   "popupResetCounters": {
@@ -161,7 +161,7 @@
     "description": "Marks one blocked card as a possible false positive in the diagnostic report."
   },
   "popupMarkMissed": {
-    "message": "Un Mix visible no se ocultó",
+    "message": "Sigo viendo un Mix",
     "description": "Captures visible page evidence for a Mix that the extension did not block."
   },
   "popupCapturingEvidence": {
@@ -293,7 +293,7 @@
     "message": "Tarjetas de Mix ocultadas anteriormente"
   },
   "blockingPresets": {
-    "message": "Ajustes de bloqueo predefinidos"
+    "message": "Modos de bloqueo"
   },
   "blockingPresetLinksOnly": {
     "message": "Solo limpiar enlaces"

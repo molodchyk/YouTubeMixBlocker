@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.8.1
+
+- Keeps blocking modes readable in the popup and settings. If the names need more space, the buttons can move to a new row.
+- Clarifies the counters, video sidebar and light theme labels in Spanish for Spain and Latin America.
+
 ## Version 1.8.0
 
 - Adds optional support for mobile YouTube. Open the extension on `m.youtube.com`, choose **Allow access** and confirm the browser prompt. The required desktop permissions stay the same.

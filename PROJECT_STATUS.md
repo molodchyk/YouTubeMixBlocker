@@ -2,6 +2,14 @@
 
 This file tracks what the Chrome extension is currently supposed to do, what is implemented, what has been tested, and what still needs attention.
 
+## 1.8.1 checks on 15 December 2026
+
+The previous layout could split both **Estricto** and **Personalizado** at 320 CSS pixels even when there was no horizontal overflow. Measuring word positions in the packaged popup and settings reproduced this in both Spanish catalogs. The revised layout lets buttons wrap and uses the font’s own line height. The settings arrow stays at the end of the row in both text directions.
+
+The layout check exercised all 69 catalogs at 320, 360, 384 and 720 CSS pixels with two or three modes visible. It checked the selected state, word boundaries, button bounds and touch target size. Scripts that normally allow breaks between characters were checked for overflow separately. All 2,208 cases passed in Chromium 159. These measurements use the packaged HTML and CSS with local test data.
+
+Filtering, permissions and storage are unchanged from 1.8.0. The comparison covered every file in the extension package.
+
 ## 1.8.0 checks on 15 December 2026
 
 Mobile YouTube support uses the exact optional site `https://m.youtube.com/*` and the optional scripting permission. The required desktop matches, API permissions and site access stay the same as in 1.7.0. The automated checks cover grant, cancellation, revocation, startup registration, a tab navigating during a grant and duplicate script injection.

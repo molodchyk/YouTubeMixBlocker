@@ -26,6 +26,13 @@ npm run verify:store-screenshot-layout
 - `npm run package` checks the manifest, verifies the archive against the build, then moves prior Chrome packages to `release/archive/`. The previous bytes remain available. Unrelated ZIP files stay where they are.
 - `npm run verify:release` permits no release zip, but when the current-version zip exists it requires its paths and every file byte to match `dist/`. Run `npm run package` again after the final source/build change, then rerun the verifier.
 
+## Localized blocking modes
+
+- Save a custom rule so all three mode buttons are visible. Check the popup and settings at 320 and 360 CSS pixels, then at the normal desktop width.
+- In Spanish for Spain and Latin America, check that **Estricto** and **Personalizado** stay whole. **Solo limpiar enlaces** can wrap at spaces. A button can move to a new row when needed.
+- Switch modes with the keyboard. Check that focus stays visible, the selected button is clear and the layout stays stable. Repeat in a right-to-left language and with touch controls.
+- Inspect the words as well as the box sizes. A split word can fit inside a button without triggering a horizontal overflow check.
+
 ## Manual Chrome Checks
 
 - Compare the previous and candidate required permissions and static content matches. Verify the same extension ID stays enabled after updating and that saved settings and counters remain.
